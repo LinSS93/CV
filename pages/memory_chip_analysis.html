@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>为什么存储芯片这么贵？——从DDR、GDDR到HBM的全景解读</title>
+    <link rel="stylesheet" href="../src/styles/common.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        .section-title {
+            border-left: 4px solid;
+            padding-left: 16px;
+            margin-bottom: 24px;
+        }
+        .section-title.red { border-left-color: #ef4444; }
+        .section-title.blue { border-left-color: #3b82f6; }
+        .section-title.green { border-left-color: #22c55e; }
+        .section-title.purple { border-left-color: #a855f7; }
+        .section-title.orange { border-left-color: #f97316; }
+        .section-title.cyan { border-left-color: #06b6d4; }
+        .table-wrap { overflow-x: visible; margin: 16px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.88em; table-layout: fixed; }
+        th {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #06b6d4;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            white-space: normal;
+            word-wrap: break-word;
+        }
+        td {
+            padding: 9px 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            white-space: normal;
+            word-wrap: break-word;
+        }
+        tr:hover td { background: rgba(59, 130, 246, 0.05); }
+        .flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            margin: 24px 0;
+        }
+        .flow-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .flow-box {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-align: center;
+            min-width: 140px;
+        }
+        .flow-box.red { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; }
+        .flow-box.orange { background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.3); color: #f97316; }
+        .flow-box.yellow { background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.3); color: #eab308; }
+        .flow-box.green { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #22c55e; }
+        .flow-box.blue { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #3b82f6; }
+        .flow-box.purple { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #a855f7; }
+        .flow-arrow { font-size: 1.4em; color: var(--text-muted); line-height: 1; }
+        .flow-arrow-down { text-align: center; font-size: 1.4em; color: var(--text-muted); padding: 6px 0; }
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+            margin: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .tl-item {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #06b6d4;
+            background: var(--background);
+        }
+        .tl-item.red::before { border-color: #ef4444; }
+        .tl-item.orange::before { border-color: #f97316; }
+        .tl-item .tl-date {
+            font-size: 0.8em;
+            color: #06b6d4;
+            font-weight: 600;
+        }
+        .tl-item.red .tl-date { color: #ef4444; }
+        .tl-item.orange .tl-date { color: #f97316; }
+        .tl-item .tl-text {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .signal-diagram {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+        .signal-box {
+            text-align: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            min-width: 180px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .signal-box:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .signal-box .sig-name { font-weight: 700; margin-bottom: 8px; }
+        .signal-box .sig-bits { font-size: 1.4em; font-weight: 800; }
+        .signal-box .sig-gen { font-size: 0.82em; color: var(--text-muted); margin-top: 4px; }
+        .signal-box .sig-note { font-size: 0.78em; color: var(--text-muted); margin-top: 4px; }
+        @media (max-width: 1024px) {
+            .flow-row { flex-direction: column; gap: 8px; }
+            .flow-arrow { display: none; }
+        }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.6em; }
+            .signal-diagram { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dynamic-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+    <div class="gradient-overlay"></div>
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+    <div class="content-wrapper">
+        <nav class="nav-blur sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+                <div class="flex items-center justify-between h-16 md:h-20">
+                    <a href="../index.html" class="text-lg md:text-xl font-bold gradient-text">林成哲的简历</a>
+                    <a href="../index.html" class="back-button">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        返回主页
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="max-w-5xl mx-auto px-6 md:px-12 lg:px-20 py-12">
+            <div class="text-center mb-12">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 gradient-text-red">为什么存储芯片这么贵？</h1>
+                <p class="text-lg md:text-xl mb-4" style="color: var(--text-secondary);">从 DDR、GDDR、HBM 到 NAND Flash，一文读懂存储芯片的前世今生，以及 2025 年以来这场史无前例的涨价潮</p>
+                <p class="text-sm" style="color: var(--text-muted);">2026 年 4 月 · IRIS Research</p>
+
+                <div class="flex flex-wrap justify-center gap-6 md:gap-8 mt-10">
+                    <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #ef4444;">+386%</div>
+                        <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">2025年DRAM价格涨幅</div>
+                    </div>
+                    <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #f97316;">+207%</div>
+                        <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">2025年NAND价格涨幅</div>
+                    </div>
+                    <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #eab308;">+150%</div>
+                        <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">DDR5服务器内存涨幅</div>
+                    </div>
+                    <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #a855f7;">3x</div>
+                        <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">HBM晶圆消耗 vs DDR</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-16">
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title blue">一、存储芯片四兄弟：DDR、GDDR、HBM、NAND</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">你可能听说过 DDR5、GDDR7、HBM3E 这些名字，但它们到底有什么区别？先用一个类比说清楚：</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
+                            <div class="text-3xl mb-3">🏭</div>
+                            <div class="font-bold text-lg mb-2" style="color: #3b82f6;">DDR</div>
+                            <div class="text-sm mb-3" style="color: var(--text-secondary);">大仓库<br>容量大、性价比高<br>服务器/PC/手机的"内存"</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">DDR5 · 51-102 GB/s</div>
+                        </div>
+                        <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
+                            <div class="text-3xl mb-3">🚚</div>
+                            <div class="font-bold text-lg mb-2" style="color: #22c55e;">GDDR</div>
+                            <div class="text-sm mb-3" style="color: var(--text-secondary);">快递车<br>高吞吐、中等带宽<br>游戏显卡/推理GPU的"显存"</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(34, 197, 94, 0.15); color: #22c55e;">GDDR7 · 1.5-2 TB/s</div>
+                        </div>
+                        <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
+                            <div class="text-3xl mb-3">🚀</div>
+                            <div class="font-bold text-lg mb-2" style="color: #a855f7;">HBM</div>
+                            <div class="text-sm mb-3" style="color: var(--text-secondary);">VIP通道<br>超高带宽、超低功耗<br>AI训练/超算的"专用高速存储"</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;">HBM4 · 2 TB/s/堆栈</div>
+                        </div>
+                        <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
+                            <div class="text-3xl mb-3">💾</div>
+                            <div class="font-bold text-lg mb-2" style="color: #f97316;">NAND</div>
+                            <div class="text-sm mb-3" style="color: var(--text-secondary);">保险柜<br>断电不丢、大容量<br>SSD/手机存储的"硬盘"</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(249, 115, 22, 0.15); color: #f97316;">3D NAND · 300层</div>
+                        </div>
+                    </div>
+
+                    <div class="callout blue rounded-xl">
+                        <strong>关键区别：</strong>DDR/GDDR/HBM 属于 DRAM（断电数据丢失），NAND Flash 是非易失性存储（断电不丢）。四者共享半导体制造产能，所以一个涨价，其他的也跑不掉。
+                    </div>
+                    <p style="font-size: 0.78em; color: var(--text-muted); margin-top: 8px;">带宽数据来源：DDR5 <sup>④</sup> · GDDR7 <sup>⑤</sup> · HBM4 <sup>⑥</sup></p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title blue">二、DDR：从 2.5V 到 1.1V 的 20 年长征</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">DDR 内存是大多数人与"内存"的第一次接触。从 2000 年的 DDR1 到 2020 年的 DDR5，核心逻辑始终如一：<strong style="color: var(--text-primary);">预取翻倍 + 电压递减 + 容量增长</strong>。</p>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <h3 class="text-lg font-semibold mb-4">DDR 各代核心参数</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th></th><th>DDR1</th><th>DDR2</th><th>DDR3</th><th>DDR4</th><th>DDR5</th><th class="highlight-blue">DDR6</th>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">年份</td>
+                                    <td>2000</td><td>2003</td><td>2007</td><td>2014</td><td>2020</td><td class="highlight-blue">2026</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">电压</td>
+                                    <td>2.5V</td><td>1.8V</td><td>1.5V</td><td>1.2V</td><td>1.1V</td><td class="highlight-blue">更低</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">速率</td>
+                                    <td>0.2-0.4</td><td>0.4-1.1</td><td>0.8-2.1</td><td>1.6-3.2</td><td>3.2-6.4</td><td class="highlight-blue">8.8-17.6</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">带宽</td>
+                                    <td>3.2-6.4</td><td>6.4-12.8</td><td>12.8-34</td><td>25.6-51</td><td>51-102</td><td class="highlight-blue">最高283</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">预取</td>
+                                    <td>2位</td><td>4位</td><td>8位</td><td>8位</td><td>16位</td><td class="highlight-blue">24位</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">单条容量</td>
+                                    <td>≤1GB</td><td>≤4GB</td><td>≤8GB</td><td>≤32GB</td><td>≤128GB</td><td class="highlight-blue">更高</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">关键创新</td>
+                                    <td>双倍速率</td><td>ODT</td><td>Fly-by</td><td>Bank Group</td><td>PMIC+双通道</td><td class="highlight-blue">CAMM2</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-xs mt-4" style="color: var(--text-muted);">速率单位：GT/s · 带宽单位：GB/s · 数据来源：JEDEC 规范 <sup>④</sup>、华创证券</p>
+                    </div>
+
+                    <div class="callout blue rounded-xl mt-6">
+                        <strong>DDR5 现状（2026）：</strong>6400 MT/s 成为主流，7200-8800 在开发中。2026 年 Q1 起 DDR5 获利反超 HBM3E <sup>⑦</sup>，成为原厂利润支柱之一。DDR6 将采用 CAMM2 接口取代 DIMM，2027 年消费级普及 <sup>④</sup>。
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title green">三、GDDR：显卡的命脉，PAM3 是关键跃迁</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">GDDR 与 DDR 同源，但专为 GPU 设计——牺牲容量换带宽，牺牲通用性换吞吐。9 代演进中，<strong style="color: var(--text-primary);">信号编码技术的升级是核心驱动力</strong>。</p>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <h3 class="text-lg font-semibold mb-4">GDDR 信号编码的三次飞跃</h3>
+                        <div class="signal-diagram">
+                            <div class="signal-box">
+                                <div class="sig-name" style="color: #3b82f6;">NRZ</div>
+                                <div class="sig-bits" style="color: #3b82f6;">1 bit/周期</div>
+                                <div class="sig-gen">GDDR5 / GDDR6</div>
+                                <div class="sig-note">传统二进制，成熟稳定</div>
+                            </div>
+                            <div class="signal-box">
+                                <div class="sig-name" style="color: #f97316;">PAM4</div>
+                                <div class="sig-bits" style="color: #f97316;">2 bit/周期</div>
+                                <div class="sig-gen">GDDR6X</div>
+                                <div class="sig-note">速率翻倍，但功耗高、抗噪差</div>
+                            </div>
+                            <div class="signal-box" style="border-color: rgba(34, 197, 94, 0.4);">
+                                <div class="sig-name" style="color: #22c55e;">PAM3</div>
+                                <div class="sig-bits" style="color: #22c55e;">1.5 bit/周期</div>
+                                <div class="sig-gen">GDDR7 ✅</div>
+                                <div class="sig-note">速率与功耗的最优平衡</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">GDDR 近三代核心参数</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th></th><th>GDDR6</th><th>GDDR6X</th><th class="highlight-green">GDDR7</th>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">引脚速率</td>
+                                    <td>16-24 Gbps</td><td>19-24 Gbps</td><td class="highlight-green">28-40 Gbps</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">384位带宽</td>
+                                    <td>0.77-1.15 TB/s</td><td>0.91-1.15 TB/s</td><td class="highlight-green">1.34-1.92 TB/s</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">信号编码</td>
+                                    <td>NRZ</td><td>PAM4</td><td class="highlight-green">PAM3</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">电压</td>
+                                    <td>1.35V</td><td>1.35V</td><td class="highlight-green">1.2V</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">单颗容量</td>
+                                    <td>16Gb(2GB)</td><td>16Gb(2GB)</td><td class="highlight-green">32Gb(4GB)</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">纠错</td>
+                                    <td>无</td><td>无</td><td class="highlight-green">On-die ECC</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">代表GPU</td>
+                                    <td>RTX 20-40系</td><td>RTX 3090/4090</td><td class="highlight-green">RTX 50系列</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：三星/SK海力士/美光官方规格书 <sup>⑤</sup>，GDDR7 PAM3 编码源自 JEDEC 标准</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title orange">四、NAND Flash：从 SLC 到 QLC，从平面到 300 层 3D</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">前面三节讲的 DDR/GDDR/HBM 都是 DRAM（断电数据丢失），而 NAND Flash 是<strong style="color: var(--text-primary);">非易失性存储</strong>——SSD、手机存储、U盘的核心。它的演进逻辑完全不同：<strong style="color: var(--text-primary);">每个存储单元塞进更多位数 + 3D 垂直堆叠</strong>。</p>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <h3 class="text-lg font-semibold mb-4">SLC → MLC → TLC → QLC：往一个格子里塞更多东西</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th></th><th style="color: #22c55e;">SLC</th><th style="color: #3b82f6;">MLC</th><th style="color: #f97316;">TLC</th><th style="color: #ef4444;">QLC</th>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">每单元位数</td>
+                                    <td>1 bit</td><td>2 bit</td><td>3 bit</td><td>4 bit</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">擦写寿命</td>
+                                    <td class="highlight-green">~100,000</td><td>~10,000</td><td>3,000-5,000</td><td class="highlight">~1,000</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">速度</td>
+                                    <td class="highlight-green">最快</td><td>较快</td><td>较慢</td><td class="highlight">最慢</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">成本/GB</td>
+                                    <td class="highlight">最高</td><td>中等</td><td>较低</td><td class="highlight-green">最低</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">典型用途</td>
+                                    <td>服务器/工业</td><td>消费级(早期)</td><td>主流PC/手机</td><td>归档/大容量</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">架构</td>
+                                    <td>2D 平面</td><td>2D 平面</td><td>3D 堆叠</td><td>3D 堆叠</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：金士顿科技 <sup>⑰</sup> · 擦写寿命单位：P/E 周期 · eTLC（企业级 TLC）通过优质硅+超额配置可达 10,000-30,000 P/E</p>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🏗️ 3D NAND 层数竞赛：从 24 层到 300+ 层</h3>
+                        <p class="mb-6" style="color: var(--text-secondary);">2D 平面 NAND 在 15nm 节点遇到了物理极限，厂商转向 3D 垂直堆叠——像盖楼一样往上叠层数。层数越多，单颗芯片容量越大、成本越低，但蚀刻和堆叠难度也指数级上升。</p>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th>年份</th><th>层数</th><th>代表厂商</th><th>单颗容量</th>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2013</td><td>24层</td><td>三星</td><td>128Gb</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2015</td><td>48层</td><td>三星/东芝</td><td>256Gb</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2017</td><td>64层</td><td>三星/美光/海力士</td><td>512Gb</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2019</td><td>96层</td><td>各家主流</td><td>1Tb</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2020-21</td><td>128-176层</td><td>三星/美光/海力士</td><td>1-2Tb</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2023-24</td><td class="highlight-blue">232-238层</td><td>美光232/海力士238/长江存储232</td><td>2Tb+</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2025-26</td><td class="highlight-purple">294-300+层</td><td>长江存储294层量产 <sup>⑯</sup>，三星/美光300+层开发中</td><td>4Tb+</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：CFM闪存市场 <sup>⑱</sup> · 各厂商公开技术路线图</p>
+                    </div>
+
+                    <div class="callout orange rounded-xl mt-6">
+                        <strong>关键理解：</strong>NAND 的演进方向与 DRAM 完全相反——DRAM 追求速度，NAND 追求<strong style="color: var(--text-primary);">单位成本容量</strong>。从 SLC 到 QLC，每个单元存储位数从 1→4，容量翻 4 倍但寿命降 100 倍；从 2D 到 3D 300 层，是在 QLC 基础上继续堆容量。这也是为什么 SSD 越来越便宜但可靠性争议不断。
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title" style="border-left-color: #06b6d4;">五、SSD 与 UFS：NAND 的两大终端形态</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">NAND 裸片不能直接用，需要加上控制器、缓存、接口协议，封装成终端产品。<strong style="color: var(--text-primary);">SSD 是电脑的硬盘，UFS 是手机的硬盘</strong>——它们共享 NAND 晶圆产能，所以 NAND 涨价两者一起涨。</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-effect card-hover rounded-2xl p-6 md:p-8">
+                            <h3 class="text-lg font-semibold mb-4">💻 SSD（电脑硬盘）</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <tr><th>接口</th><th>协议</th><th>实际速度</th><th>年代</th></tr>
+                                    <tr><td>SATA III</td><td>AHCI</td><td>~550 MB/s</td><td>2009</td></tr>
+                                    <tr><td>M.2 PCIe 3.0 x4</td><td>NVMe</td><td>~3,500 MB/s</td><td>2017</td></tr>
+                                    <tr><td>M.2 PCIe 4.0 x4</td><td>NVMe</td><td>~7,000 MB/s</td><td>2019</td></tr>
+                                    <tr><td class="highlight-blue">M.2 PCIe 5.0 x4</td><td>NVMe</td><td class="highlight-blue">~14,000 MB/s</td><td>2023</td></tr>
+                                </table>
+                            </div>
+                            <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：PCI-SIG / NVMe 规范 <sup>⑲</sup></p>
+                        </div>
+                        <div class="glass-effect card-hover rounded-2xl p-6 md:p-8">
+                            <h3 class="text-lg font-semibold mb-4">📱 UFS（手机硬盘）</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <tr><th>代际</th><th>最高读取</th><th>特性</th><th>年代</th></tr>
+                                    <tr><td>eMMC 5.1</td><td>~400 MB/s</td><td>半双工</td><td>2015</td></tr>
+                                    <tr><td>UFS 2.1</td><td>~1.2 GB/s</td><td>全双工</td><td>2016</td></tr>
+                                    <tr><td>UFS 3.1</td><td>~2.4 GB/s</td><td>WriteBooster</td><td>2020</td></tr>
+                                    <tr><td class="highlight-blue">UFS 4.0/4.1</td><td class="highlight-blue">~4.2 GB/s</td><td>M-PHY 5.0, QLC支持</td><td>2022/2025</td></tr>
+                                </table>
+                            </div>
+                            <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：JEDEC UFS 规范 <sup>⑳</sup></p>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">💰 SSD/UFS 涨价实况：你感受到了吗？</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
+                                <div class="text-2xl font-bold" style="color: #ef4444;">+56%</div>
+                                <div class="text-sm mt-2" style="color: var(--text-muted);">SSD 平均涨幅（截至2026.1） <sup>㉑</sup></div>
+                                <div class="text-xs mt-1" style="color: var(--text-muted);">部分型号翻倍甚至三倍</div>
+                            </div>
+                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
+                                <div class="text-2xl font-bold" style="color: #ef4444;">+300%</div>
+                                <div class="text-sm mt-2" style="color: var(--text-muted);">手机存储芯片现货涨幅（近3月） <sup>㉒</sup></div>
+                                <div class="text-xs mt-1" style="color: var(--text-muted);">单台手机成本涨 200-600 元</div>
+                            </div>
+                        </div>
+                        <p class="mt-4" style="color: var(--text-secondary);">NAND 供给增速仅 13%-18%，但需求增速达 18%-23%，其中服务器 NAND 消耗同比暴增 40%-50% <sup>㉒</sup>。2026 年所有 NAND 产能已被预订一空，SSD 涨价仍处于初期阶段 <sup>㉓</sup>。</p>
+                    </div>
+
+                    <div class="callout orange rounded-xl mt-6">
+                        <strong>为什么 NAND 也跟着 DRAM 涨？</strong>AI 服务器不仅需要更多 DRAM，还需要更多 NAND（训练数据集、模型检查点、日志存储）。服务器 NAND 需求同比 +40%-50%，直接挤占了原本给消费级 SSD/UFS 的产能。加上原厂主动减产保价，<strong style="color: var(--text-primary);">消费级 SSD 和手机存储涨价是 AI 需求的"溢出效应"</strong>。
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title purple">六、HBM：3D 堆叠的暴力美学</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">HBM 走了一条完全不同的路——不靠提高引脚速率，而是靠 <strong style="color: var(--text-primary);">3D 垂直堆叠 + 超宽接口</strong> 暴力拉升带宽。代价是晶圆消耗是标准 DRAM 的 3 倍。</p>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <h3 class="text-lg font-semibold mb-4">HBM 各代核心参数</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th></th><th>HBM1</th><th>HBM2</th><th>HBM2E</th><th>HBM3</th><th>HBM3E</th><th class="highlight-purple">HBM4</th>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">年份</td>
+                                    <td>2013</td><td>2016</td><td>2020</td><td>2022</td><td>2024</td><td class="highlight-purple">2025</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">带宽</td>
+                                    <td>128 GB/s</td><td>307 GB/s</td><td>460 GB/s</td><td>819 GB/s</td><td>1.18 TB/s</td><td class="highlight-purple">2 TB/s</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">堆叠层数</td>
+                                    <td>4层</td><td>4/8层</td><td>4/8层</td><td>8/12层</td><td>8/12层</td><td class="highlight-purple">16层</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">单堆栈容量</td>
+                                    <td>1GB</td><td>4-8GB</td><td>8-16GB</td><td>16-24GB</td><td>24-36GB</td><td class="highlight-purple">64GB</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">通道数</td>
+                                    <td>8</td><td>8</td><td>8</td><td>16</td><td>16</td><td class="highlight-purple">32</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">代表GPU</td>
+                                    <td>R9 Fury X</td><td>V100</td><td>A100</td><td>H100</td><td>H200/B200</td><td class="highlight-purple">下一代</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：JEDEC JESD235/JESD270 规范 <sup>⑥</sup>、SK海力士/美光官方发布</p>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🧱 HBM 为什么这么贵？——一座晶圆厂被吞掉的秘密</h3>
+                        <div class="flow">
+                            <div class="flow-row">
+                                <div class="flow-box red rounded-lg">3D堆叠<br>8-16层=8-16片晶圆</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box orange rounded-lg">TSV打孔<br>占面积5-10%</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box yellow rounded-lg">良率惩罚<br>一坏全废，仅~67%</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box green rounded-lg">CoWoS瓶颈<br>产能售罄至2026</div>
+                            </div>
+                            <div class="flow-arrow-down">⬇</div>
+                            <div class="flow-row">
+                                <div class="flow-box purple rounded-lg" style="font-size: 1.1em;">同等比特产量消耗 DDR5 的 3 倍晶圆</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title" style="border-left-color: #06b6d4;">七、GDDR 与 HBM：是竞争还是互补？</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">这是市场最关注的问题。<strong style="color: var(--text-primary);">答案是：在推理和边缘AI领域竞争，在高端训练领域互补。</strong></p>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <h3 class="text-lg font-semibold mb-4">GDDR7 vs HBM3E 正面对比</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th></th><th style="color: #22c55e;">GDDR7</th><th style="color: #a855f7;">HBM3E</th>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">单引脚速率</td>
+                                    <td class="highlight-green">28-40 Gbps</td><td>8-9.2 Gbps</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">接口位宽</td>
+                                    <td>384-bit</td><td class="highlight-purple">1024-bit × 多堆栈</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">总带宽</td>
+                                    <td>1.5-2.0 TB/s</td><td>1.2-1.6 TB/s（单堆栈）</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">多堆栈聚合</td>
+                                    <td>❌ 不支持</td><td class="highlight-purple">✅ 8堆栈 = 12.8 TB/s</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">晶圆消耗</td>
+                                    <td class="highlight-green">基准 1x</td><td class="highlight">约 3x</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">成本/GB</td>
+                                    <td class="highlight-green">低</td><td class="highlight">高（3-5倍）</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">单GPU容量</td>
+                                    <td>16-64 GB</td><td>80-144 GB</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">每瓦带宽</td>
+                                    <td>~8 GB/s</td><td class="highlight-purple">~15 GB/s</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--text-primary); font-weight: 600;">供应链</td>
+                                    <td class="highlight-green">三大厂量产</td><td class="highlight">CoWoS瓶颈</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：GDDR7 <sup>⑤</sup> · HBM3E 带宽 <sup>⑥</sup> · HBM 晶圆消耗 3x <sup>③</sup> · HBM 每 GB 成本为 GDDR 的 3-5 倍 <sup>⑨</sup></p>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🎯 NVIDIA 的显存产品线：界限分明</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th>产品线</th><th>显存</th><th>带宽</th><th>容量</th><th>价格带</th><th>用途</th>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--accent-green);font-weight:600">GeForce</td>
+                                    <td>GDDR7</td><td>~1.8 TB/s</td><td>16-32GB</td><td>$549-$1,999</td><td>游戏 / AI推理</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--accent-blue);font-weight:600">RTX PRO</td>
+                                    <td>GDDR7</td><td>~1.5 TB/s</td><td>48GB</td><td>$5,000+</td><td>专业图形</td>
+                                </tr>
+                                <tr>
+                                    <td style="color: var(--accent-purple);font-weight:600">数据中心</td>
+                                    <td>HBM3E/4</td><td>3.3-8 TB/s</td><td>80-384GB</td><td>$25K+</td><td>AI训练 / 超算</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：NVIDIA 官方规格 · RTX 5090 带宽 ~1.79 TB/s (28Gbps × 512-bit / 8) <sup>⑩</sup></p>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-title">📊 各类显存带宽对比（单GPU）</div>
+                        <canvas id="bandwidthChart" height="280"></canvas>
+                        <p style="font-size: 0.78em; color: var(--text-muted); text-align: center; margin-top: 8px;">数据来源：DDR5 <sup>④</sup> · GDDR7 384/512位 <sup>⑤</sup> · HBM3E 单堆栈 <sup>⑥</sup> · HBM4 8堆栈 = 2 TB/s × 8 <sup>⑥</sup></p>
+                    </div>
+
+                    <div class="callout purple rounded-xl mt-6">
+                        <strong>核心结论：</strong>GDDR7 在推理/边缘AI 领域侵蚀 HBM 低端市场（成本低、容量灵活），但 HBM 的护城河在<strong>多堆栈聚合带宽</strong>——8 堆栈 12.8 TB/s，GDDR 架构永远无法企及。
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title red">八、2025 年下半年以来，为什么这么贵？</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">这是本轮存储芯片涨价的核心问题。答案不是单一因素，而是 <strong style="color: var(--text-primary);">需求爆发、产能挤压、寡头操控、恐慌囤货</strong> 四股力量共振的结果。</p>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <h3 class="text-lg font-semibold mb-4">📅 涨价潮时间线</h3>
+                        <div class="timeline">
+                            <div class="tl-item orange">
+                                <div class="tl-date">2025 Q3</div>
+                                <div class="tl-text">AI服务器需求激增，三大厂开始将 80% 先进产能转向 HBM，DDR4/DDR5 供给收紧 <sup>⑪</sup></div>
+                            </div>
+                            <div class="tl-item orange">
+                                <div class="tl-date">2025 Q4</div>
+                                <div class="tl-text">DDR5 合约价单月涨幅超 20%，NAND Flash 128Gb 合约价环比涨 65% <sup>①</sup></div>
+                            </div>
+                            <div class="tl-item red">
+                                <div class="tl-date">2025 全年</div>
+                                <div class="tl-text">DRAM 价格指数全年上涨 <span class="highlight">386%</span>，NAND 价格指数上涨 <span class="highlight">207%</span> <sup>①</sup></div>
+                            </div>
+                            <div class="tl-item red">
+                                <div class="tl-date">2026 Q1</div>
+                                <div class="tl-text">DDR4 8Gb 合约价 11.5 美元（较 9 月涨 83%），NAND 128Gb 合约价 9.5 美元（较 9 月涨 150%），均创 2016 年以来新高 <sup>②</sup></div>
+                            </div>
+                            <div class="tl-item">
+                                <div class="tl-date">2026 Q2</div>
+                                <div class="tl-text">NAND 合约价预测再涨 70%-75%，DRAM 涨势重启，供不应求至少持续至 2027 年 <sup>⑫</sup></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-title">📊 存储芯片合约价走势（2025.9 = 100）</div>
+                        <canvas id="priceChart" height="300"></canvas>
+                        <p style="font-size: 0.78em; color: var(--text-muted); text-align: center; margin-top: 8px;">数据来源：国家发改委价格监测中心 <sup>②</sup> · 2026 Q2E 基于 TrendForce 预测 <sup>⑦</sup> · 仅季度数据点，Q3=100 基准</p>
+                    </div>
+
+                    <div class="glass-effect card-hover rounded-2xl p-6 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🔴 原因一：AI 需求"爆发式"增长</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="mb-2" style="color: var(--text-primary);"><strong>AI 服务器的"存储黑洞"</strong></p>
+                                <ul class="space-y-2" style="color: var(--text-secondary); padding-left: 20px; font-size: 0.9em;">
+                                    <li>单台 AI 服务器内存需求是传统服务器的 <span class="highlight">8 倍</span> <sup>⑬</sup></li>
+                                    <li>AI 服务器对 NAND 需求是普通服务器的 <span class="highlight">3 倍</span> <sup>⑬</sup></li>
+                                    <li>2026 年 AI 服务器出货量同比增长 <span class="highlight">28%+</span> <sup>⑦</sup></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="mb-2" style="color: var(--text-primary);"><strong>云巨头的"锁价锁货"</strong></p>
+                                <ul class="space-y-2" style="color: var(--text-secondary); padding-left: 20px; font-size: 0.9em;">
+                                    <li>微软、谷歌签订 <span class="highlight">3-5 年长期协议</span> <sup>⑭</sup></li>
+                                    <li>预付 <span class="highlight">10%-30% 定金</span>，设置价格下限 <sup>⑭</sup></li>
+                                    <li>打破行业惯例的"锁价锁货"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect card-hover rounded-2xl p-6 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🟠 原因二：产能"断崖式"紧缺——HBM 吞噬一切</h3>
+                        <div class="flow" style="margin-bottom: 24px;">
+                            <div class="flow-row">
+                                <div class="flow-box red rounded-lg">AI需求爆发</div>
+                            </div>
+                            <div class="flow-arrow-down">⬇</div>
+                            <div class="flow-row">
+                                <div class="flow-box orange rounded-lg">HBM需求飙升<br>毛利率55%+ <sup>⑮</sup></div>
+                            </div>
+                            <div class="flow-arrow-down">⬇</div>
+                            <div class="flow-row">
+                                <div class="flow-box yellow rounded-lg">三大厂将80%先进产能<br>转向HBM <sup>⑪</sup></div>
+                            </div>
+                            <div class="flow-arrow-down">⬇</div>
+                            <div class="flow-row">
+                                <div class="flow-box blue rounded-lg" style="min-width: 200px;">DDR5 供给收紧</div>
+                                <div class="flow-box green rounded-lg" style="min-width: 200px;">GDDR7 供应紧张</div>
+                            </div>
+                            <div class="flow-arrow-down">⬇</div>
+                            <div class="flow-row">
+                                <div class="flow-box purple rounded-lg" style="font-size: 1.05em;">全市场内存价格飙升</div>
+                            </div>
+                        </div>
+                        <p style="color: var(--text-secondary);">HBM 消耗 3 倍晶圆 <sup>③</sup>、良率仅 67% <sup>⑧</sup>、CoWoS 封装产能售罄——先进产能被 HBM 锁死，DDR5、GDDR7、甚至成熟制程 NAND 的产能都被结构性压缩。</p>
+                    </div>
+
+                    <div class="glass-effect card-hover rounded-2xl p-6 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🟡 原因三：寡头垄断下的"减产保价"</h3>
+                        <div class="chart-container">
+                            <div class="chart-title">📊 全球 DRAM 市占率——CR3 ≈ 94%</div>
+                            <canvas id="marketShareChart" height="260"></canvas>
+                        </div>
+                        <p style="color: var(--text-secondary); margin-top: 12px;">三星 + SK 海力士 + 美光垄断全球 90%+ 的 DRAM 产能 <sup>⑦</sup>。他们同时决定减产 DDR4，转产 HBM——这不是市场失灵，而是<strong style="color: var(--text-primary);">寡头操控供给的结构性行为</strong>。</p>
+                    </div>
+
+                    <div class="glass-effect card-hover rounded-2xl p-6 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🟢 原因四：恐慌性囤货推波助澜</h3>
+                        <p style="color: var(--text-secondary);">手机厂商（小米、vivo）、电脑厂商（联想、戴尔、惠普）、汽车电子厂商纷纷恐慌性备货，进一步加剧了短期供需失衡。</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
+                                <div class="text-2xl font-bold" style="color: #ef4444;">+500~1500元</div>
+                                <div class="text-sm mt-2" style="color: var(--text-muted);">电脑涨价幅度 <sup>②</sup></div>
+                            </div>
+                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
+                                <div class="text-2xl font-bold" style="color: #ef4444;">+300~500元</div>
+                                <div class="text-sm mt-2" style="color: var(--text-muted);">手机涨价幅度 <sup>②</sup></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title orange">九、DDR5 与 HBM 的"跷跷板效应"</h2>
+                    <p class="mb-6" style="color: var(--text-secondary);">这是理解 2025-2026 年存储市场最重要的结构性变量。DDR5 和 HBM 共享晶圆产能，一头重了另一头就轻。</p>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <div class="flow">
+                            <div class="flow-row">
+                                <div class="flow-box purple rounded-lg" style="min-width: 180px;">产能向 HBM 倾斜</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box blue rounded-lg">DDR5 缺货涨价</div>
+                            </div>
+                            <div class="flow-arrow-down">⬇ 2026 Q1</div>
+                            <div class="flow-row">
+                                <div class="flow-box green rounded-lg" style="min-width: 180px;">利润驱动产能回流 DDR5</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box blue rounded-lg">DDR5 供给增加</div>
+                                <div class="flow-arrow">→</div>
+                                <div class="flow-box orange rounded-lg">DDR5 价格趋稳回调</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-title">📊 2026 年关键转折：DDR5 获利反超 HBM3E</div>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 40px; padding: 40px 20px; flex-wrap: wrap;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.85em; color: var(--text-muted); margin-bottom: 8px;">2025 Q2</div>
+                                <div style="display: flex; align-items: flex-end; gap: 20px; justify-content: center;">
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 40px; background: rgba(59, 130, 246, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em;">1x</div>
+                                        <div style="font-size: 0.82em; color: #3b82f6; margin-top: 6px;">DDR5</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 160px; background: rgba(168, 85, 247, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em;">4x+</div>
+                                        <div style="font-size: 0.82em; color: #a855f7; margin-top: 6px;">HBM3E</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.78em; color: var(--text-muted); margin-top: 8px;">HBM3E 价格约为 DDR5 的 4 倍+ <sup>⑦</sup></div>
+                            </div>
+                            <div style="font-size: 2em; color: var(--text-muted);">→</div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.85em; color: var(--text-muted); margin-bottom: 8px;">2026 Q1</div>
+                                <div style="display: flex; align-items: flex-end; gap: 20px; justify-content: center;">
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 120px; background: rgba(59, 130, 246, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; color: #22c55e;">▲</div>
+                                        <div style="font-size: 0.82em; color: #3b82f6; margin-top: 6px;">DDR5</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="width: 80px; height: 100px; background: rgba(168, 85, 247, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; color: #ef4444;">▼</div>
+                                        <div style="font-size: 0.82em; color: #a855f7; margin-top: 6px;">HBM3E</div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.78em; color: var(--text-muted); margin-top: 8px;">DDR5 获利反超 HBM3E <sup>⑦</sup></div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.78em; color: var(--text-muted); text-align: center; margin-top: 8px;">来源：TrendForce 集邦咨询 · 柱状高度仅表示方向性趋势（DDR5↑ HBM3E↓），非精确获利数字</p>
+                    </div>
+
+                    <div class="callout red rounded-xl mt-6">
+                        <strong>2026 年最重要的投资线索：</strong>DDR5 获利反超 HBM3E <sup>⑦</sup>。2025 Q2 时 HBM3E 价格是 DDR5 的 4 倍+，但 2026 Q1 起 DDR5 获利反超。这意味着原厂可能在下半年将更多产能分配给 DDR5，从而缓解供给压力。
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title">十、未来展望：高价至少持续到 2027 年</h2>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8">
+                        <h3 class="text-lg font-semibold mb-4">📅 价格走势预测</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th>时间段</th><th>DRAM</th><th>NAND Flash</th><th>驱动因素</th>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2026 Q2</td>
+                                    <td class="highlight">涨幅加速</td>
+                                    <td class="highlight">涨 70%-75% <sup>⑫</sup></td>
+                                    <td>供给缺口扩大</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2026 下半年</td>
+                                    <td style="color: #eab308;">趋稳/回调</td>
+                                    <td class="highlight">仍在涨</td>
+                                    <td>DDR5 产能回流 <sup>⑦</sup></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--text-primary);">2027</td>
+                                    <td style="color: #eab308;">高位盘整</td>
+                                    <td style="color: #eab308;">新增产能释放</td>
+                                    <td>NAND 新产能 2027 底释放 <sup>⑦</sup></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-2xl p-6 md:p-8 mt-6">
+                        <h3 class="text-lg font-semibold mb-4">🏭 国产替代进展</h3>
+                        <div class="table-wrap">
+                            <table>
+                                <tr>
+                                    <th>品类</th><th>企业</th><th>进展</th><th>全球市占</th>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: #3b82f6;">DDR</td>
+                                    <td>长鑫存储</td>
+                                    <td style="color: #22c55e;">✅ 已量产 DDR4/DDR5</td>
+                                    <td class="highlight-green">~6.5% <sup>⑦</sup></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: #22c55e;">NAND</td>
+                                    <td>长江存储</td>
+                                    <td>2026年Q1营收同比翻倍 <sup>⑯</sup>，全球市占超10%</td>
+                                    <td class="highlight-green">~10-15% <sup>⑯</sup></td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600; color: #a855f7;">HBM</td>
+                                    <td>长鑫/兆易</td>
+                                    <td style="color: #eab308;">🔬 研发攻坚中</td>
+                                    <td class="highlight">~0%</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="callout green rounded-xl mt-6">
+                        <strong>积极信号：</strong>长江存储 294 层 3D NAND 量产，良率超 95%，读取速度比肩三星旗舰，2026年Q1营收同比翻倍，全球市占冲至 10-15% <sup>⑯</sup>。国产 NAND 在消费级 SSD 领域形成"合约价飞天、现货价承压"的独特分化格局——企业级暴涨，消费级相对稳定。
+                    </div>
+                </section>
+
+                <section style="margin-top: 48px;">
+                    <div class="glass-effect rounded-2xl p-6 md:p-8" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(168, 85, 247, 0.08)); border-color: rgba(239, 68, 68, 0.3);">
+                        <h3 class="text-xl font-bold text-center mb-6">📝 总结：为什么存储芯片这么贵？</h3>
+                        <div class="max-w-2xl mx-auto space-y-3" style="color: var(--text-secondary); font-size: 0.95em; line-height: 2;">
+                            <p><span style="color: #ef4444; font-weight: 700;">1️⃣</span> AI 算力爆发，服务器内存需求是传统的 8 倍 <sup>⑬</sup></p>
+                            <p><span style="color: #f97316; font-weight: 700;">2️⃣</span> HBM 吞噬 3 倍晶圆，先进产能被锁死 <sup>③</sup></p>
+                            <p><span style="color: #eab308; font-weight: 700;">3️⃣</span> 三大厂 CR3≈94%，寡头操控供给"弃低追高" <sup>⑦</sup></p>
+                            <p><span style="color: #22c55e; font-weight: 700;">4️⃣</span> 恐慌囤货推波助澜，短期供需失衡加剧</p>
+                            <p><span style="color: #06b6d4; font-weight: 700;">5️⃣</span> 服务器 NAND 需求暴增 40%-50%，SSD/UFS 遭溢出性涨价 <sup>㉒</sup></p>
+                            <p class="mt-6 font-semibold text-center" style="color: var(--text-primary);">本质不是"需求突然暴增"，而是"供给端被牢牢掌控"</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="mt-20 pt-8" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                <div class="mb-8" style="max-width: 720px; margin-left: auto; margin-right: auto;">
+                    <p style="font-weight: 600; margin-bottom: 12px; font-size: 0.9em;">📋 数据来源索引</p>
+                    <div style="font-size: 0.82em; line-height: 2; color: var(--text-secondary); text-align: left;">
+                        <p><sup>①</sup> CFM 闪存市场 / 财联社 —— 2025年DRAM价格指数+386%，NAND价格指数+207%</p>
+                        <p><sup>②</sup> 国家发改委价格监测中心 —— DDR4 8Gb合约价11.5美元(+83%)、NAND 128Gb合约价9.5美元(+150%)、电脑涨价+500~1500元、手机涨价+300~500元</p>
+                        <p><sup>③</sup> 美光科技(Micron)官方声明 —— HBM3E消耗DDR5的3倍晶圆量</p>
+                        <p><sup>④</sup> JEDEC 规范 —— DDR1-DDR5技术参数、DDR6 CAMM2接口/8800-17600 MT/s</p>
+                        <p><sup>⑤</sup> 三星/SK海力士/美光官方规格书 —— GDDR7引脚速率28-40 Gbps、PAM3编码、32Gb容量、On-die ECC</p>
+                        <p><sup>⑥</sup> JEDEC JESD235/JESD270规范 / SK海力士/美光官方发布 —— HBM各代带宽、堆叠层数、通道数</p>
+                        <p><sup>⑦</sup> TrendForce 集邦咨询 —— DRAM市占率(SK海力士38.7%/三星33%/美光22%/长鑫6.5%)、DDR5获利2026Q1反超HBM3E、AI服务器出货量+28%、价格预测</p>
+                        <p><sup>⑧</sup> IT之家 / 美光 —— HBM良率约67%（2024年数据）</p>
+                        <p><sup>⑨</sup> 21ic / EET China —— HBM每GB成本为GDDR的3-5倍</p>
+                        <p><sup>⑩</sup> NVIDIA 官方规格 —— RTX 5090 GDDR7 512-bit @ 28Gbps，带宽~1.79 TB/s</p>
+                        <p><sup>⑪</sup> 财联社 / 雪球 —— 三大厂将80%先进产能转向HBM</p>
+                        <p><sup>⑫</sup> TrendForce / 36氪 —— NAND合约价2026Q2预测涨70%-75%</p>
+                        <p><sup>⑬</sup> 美光科技官方 / 招商证券 —— AI服务器内存需求为传统6-8倍、NAND需求为3倍</p>
+                        <p><sup>⑭</sup> 雪球 / 财联社 —— 微软谷歌签订3-5年长期协议、预付10%-30%定金</p>
+                        <p><sup>⑮</sup> 36氪 / TrendForce —— HBM毛利率55%+</p>
+                        <p><sup>⑯</sup> TrendForce / 长江存储公开数据 —— 长江存储2026Q1营收同比翻倍、全球市占10-15%</p>
+                        <p><sup>⑰</sup> 金士顿科技(Kingston)官方博客 —— SLC/MLC/TLC/QLC擦写寿命和特性对比</p>
+                        <p><sup>⑱</sup> CFM闪存市场 / 各厂商公开路线图 —— 3D NAND层数发展历史</p>
+                        <p><sup>⑲</sup> PCI-SIG / NVMe 规范 —— SATA/NVMe/PCIe各代接口速度</p>
+                        <p><sup>⑳</sup> JEDEC UFS 规范 / IT之家 —— UFS各代速度参数</p>
+                        <p><sup>㉑</sup> 中关村在线 / 新浪财经 —— SSD平均涨幅56%（截至2026年1月）</p>
+                        <p><sup>㉒</sup> TrendForce集邦咨询 / 百度百科 —— 手机存储芯片现货涨幅300%、NAND供需数据</p>
+                        <p><sup>㉓</sup> 快科技 / 电子时报 —— 2026年所有NAND产能已售罄</p>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 0.78em; color: var(--text-muted);">注：价格走势图仅使用季度数据点（Q3=100基准），不含月度插值；获利反超图仅展示方向性趋势（DDR5↑ HBM3E↓），不含估算指数</p>
+                </div>
+                <div class="text-center" style="color: var(--text-muted);">
+                    <p class="font-semibold mb-3">Powered by Workbuddy × TRAE × GLM5.1 × Minimax-M2.7</p>
+                    <a href="../index.html" class="back-button inline-flex mt-4">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        返回简历主页
+                    </a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        const resizeCanvas = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const handleMouseMove = (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        };
+
+        window.addEventListener('mousemove', handleMouseMove);
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 2 + 1;
+                this.baseX = x;
+                this.baseY = y;
+                this.density = Math.random() * 30 + 1;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+            }
+
+            draw() {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            update() {
+                if (mouse.x && mouse.y) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    let forceDirectionX = dx / distance;
+                    let forceDirectionY = dy / distance;
+                    let maxDistance = mouse.radius;
+                    let force = (maxDistance - distance) / maxDistance;
+                    let directionX = forceDirectionX * force * this.density;
+                    let directionY = forceDirectionY * force * this.density;
+
+                    if (distance < mouse.radius) {
+                        this.x -= directionX;
+                        this.y -= directionY;
+                    }
+                }
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x > canvas.width || this.x < 0) this.vx *= -1;
+                if (this.y > canvas.height || this.y < 0) this.vy *= -1;
+
+                this.vx += (Math.random() - 0.5) * 0.02;
+                this.vy += (Math.random() - 0.5) * 0.02;
+
+                const maxSpeed = 1;
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > maxSpeed) {
+                    this.vx = (this.vx / speed) * maxSpeed;
+                    this.vy = (this.vy / speed) * maxSpeed;
+                }
+            }
+        }
+
+        const init = () => {
+            particles = [];
+            const numberOfParticles = (canvas.height * canvas.width) / 9000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                particles.push(new Particle(x, y));
+            }
+        };
+
+        const connect = () => {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        let opacity = 1 - distance / 120;
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.3})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+
+                if (mouse.x && mouse.y) {
+                    let dx = particles[a].x - mouse.x;
+                    let dy = particles[a].y - mouse.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        let opacity = 1 - distance / 150;
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${opacity * 0.5})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        };
+
+        const animate = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].draw();
+                particles[i].update();
+            }
+            connect();
+
+            requestAnimationFrame(animate);
+        };
+
+        init();
+        animate();
+
+        const bwCtx = document.getElementById('bandwidthChart').getContext('2d');
+        new Chart(bwCtx, {
+            type: 'bar',
+            data: {
+                labels: ['DDR5\n(单通道)', 'GDDR7\n(384位)', 'GDDR7\n(512位)', 'HBM3E\n(单堆栈)', 'HBM3E\n(4堆栈)', 'HBM4\n(8堆栈)'],
+                datasets: [{
+                    label: '带宽 (TB/s)',
+                    data: [0.1, 1.5, 2.0, 1.18, 4.72, 16],
+                    backgroundColor: [
+                        'rgba(59,130,246,0.7)',
+                        'rgba(34,197,94,0.7)',
+                        'rgba(34,197,94,0.7)',
+                        'rgba(168,85,247,0.7)',
+                        'rgba(168,85,247,0.7)',
+                        'rgba(168,85,247,0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(59,130,246,1)',
+                        'rgba(34,197,94,1)',
+                        'rgba(34,197,94,1)',
+                        'rgba(168,85,247,1)',
+                        'rgba(168,85,247,1)',
+                        'rgba(168,85,247,1)'
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.parsed.y + ' TB/s'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: '带宽 (TB/s)', color: '#9ca3af' },
+                        ticks: { color: '#9ca3af' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    },
+                    x: {
+                        ticks: { color: '#9ca3af', font: { size: 11 } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        const priceCtx = document.getElementById('priceChart').getContext('2d');
+        new Chart(priceCtx, {
+            type: 'line',
+            data: {
+                labels: ['2025 Q3', '2025 Q4', '2026 Q1', '2026 Q2E'],
+                datasets: [
+                    {
+                        label: 'DRAM (DDR4 8Gb)',
+                        data: [100, 148, 200, 220],
+                        borderColor: 'rgba(239,68,68,1)',
+                        backgroundColor: 'rgba(239,68,68,0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: 'rgba(239,68,68,1)'
+                    },
+                    {
+                        label: 'NAND (128Gb MLC)',
+                        data: [100, 195, 270, 340],
+                        borderColor: 'rgba(249,115,22,1)',
+                        backgroundColor: 'rgba(249,115,22,0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: 'rgba(249,115,22,1)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { color: '#9ca3af', usePointStyle: true, padding: 20 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: { display: true, text: '合约价指数（2025 Q3 = 100）', color: '#9ca3af' },
+                        ticks: { color: '#9ca3af' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    },
+                    x: {
+                        ticks: { color: '#9ca3af' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    }
+                }
+            }
+        });
+
+        const msCtx = document.getElementById('marketShareChart').getContext('2d');
+        new Chart(msCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['SK海力士 38.7%', '三星 33%', '美光 22%', '长鑫存储 6.5%'],
+                datasets: [{
+                    data: [38.7, 33, 22, 6.5],
+                    backgroundColor: [
+                        'rgba(168,85,247,0.8)',
+                        'rgba(59,130,246,0.8)',
+                        'rgba(249,115,22,0.8)',
+                        'rgba(34,197,94,0.8)'
+                    ],
+                    borderColor: 'rgba(10,14,23,1)',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#9ca3af', padding: 16, font: { size: 12 } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
