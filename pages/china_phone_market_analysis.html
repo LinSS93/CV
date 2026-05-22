@@ -7,7 +7,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>中国手机市场数据分析报告（2016-2025）</title>
-    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="common.css?v=3">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -19,6 +19,10 @@
             position: relative;
             overflow: hidden;
             max-width: 900px;
+            background: #efe9de;
+            border: 1px solid #e6dfd8;
+            border-radius: 12px;
+            padding: 8px;
         }
         .chart-title {
             position: absolute;
@@ -40,7 +44,7 @@
             right: 10px !important;
             bottom: 10px !important;
         }
-        .chart-canvas-wrap canvas {
+        .chart-canvas-wrap canvas { background: #efe9de;
             display: block;
             width: 100% !important;
             height: 100% !important;
@@ -53,12 +57,12 @@
             padding-left: 16px;
             margin-bottom: 24px;
         }
-        .section-title.red { border-left-color: #ef4444; }
-        .section-title.blue { border-left-color: #3b82f6; }
-        .section-title.green { border-left-color: #22c55e; }
-        .section-title.purple { border-left-color: #a855f7; }
-        .section-title.orange { border-left-color: #f97316; }
-        .section-title.cyan { border-left-color: #06b6d4; }
+        .section-title.red { border-left-color: #dc2626; }
+        .section-title.blue { border-left-color: #2563eb; }
+        .section-title.green { border-left-color: #16a34a; }
+        .section-title.purple { border-left-color: #9333ea; }
+        .section-title.orange { border-left-color: #ea580c; }
+        .section-title.cyan { border-left-color: #0891b2; }
         .table-wrap {
             overflow-x: auto;
             margin: 16px 0;
@@ -69,15 +73,15 @@
             height: 6px;
         }
         .table-wrap::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
+            background: #e6dfd8;
             border-radius: 3px;
         }
         .table-wrap::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
+            background: #cc785c;
             border-radius: 3px;
         }
         .table-wrap::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: #e6dfd8;
         }
         table {
             width: 100%;
@@ -95,24 +99,24 @@
             -webkit-backdrop-filter: blur(10px);
         }
         th {
-            background: rgba(255, 255, 255, 0.03);
+            background: #f5f0e8;
             padding: 10px 12px;
             text-align: center;
             font-weight: 600;
-            color: #06b6d4;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            color: #0891b2;
+            border-bottom: 2px solid #e6dfd8;
             white-space: nowrap;
             word-wrap: break-word;
         }
         td {
             padding: 9px 12px;
             text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid #e6dfd8;
             color: var(--text-secondary);
             white-space: nowrap;
             word-wrap: break-word;
         }
-        tr:hover td { background: rgba(59, 130, 246, 0.05); }
+        tr:hover td { background: rgba(59, 130, 246, 0.1); }
         @media (max-width: 768px) {
             .table-wrap {
                 margin: 12px -8px;
@@ -156,14 +160,6 @@
     </style>
 </head>
 <body>
-    <div class="dynamic-bg">
-        <div class="gradient-orb orb-1"></div>
-        <div class="gradient-orb orb-2"></div>
-        <div class="gradient-orb orb-3"></div>
-        <div class="gradient-orb orb-4"></div>
-    </div>
-    <div class="gradient-overlay"></div>
-    <canvas id="particleCanvas" class="particle-canvas"></canvas>
 
     <div class="content-wrapper">
         <nav class="nav-blur sticky top-0 z-50">
@@ -187,19 +183,19 @@
 
                 <div class="flex flex-wrap justify-center gap-6 md:gap-8 mt-10">
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #ef4444;">10年</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #dc2626;">10年</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">数据覆盖周期</div>
                     </div>
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #22c55e;">39.1%</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #16a34a;">39.1%</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">十年累计萎缩</div>
                     </div>
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #f97316;">467→286</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #ea580c;">467→286</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">出货量 百万</div>
                     </div>
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #06b6d4;">6家</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #0891b2;">6家</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">头部品牌</div>
                     </div>
                 </div>
@@ -440,7 +436,7 @@
                                 <p><strong style="color: var(--text-primary);">2020-2023至暗：</strong>芯片断供，麒麟停产，被迫出售荣耀，仅能推出4G机型，跌出前五，Others中估算约7-12%。</p>
                                 <p><strong style="color: var(--text-primary);">2024-2025回归：</strong>麒麟9000S国产化突破，Mate60系列引爆，Mate70系列巩固。2025年重返榜首16.4%，高端市场与苹果双寡头。</p>
                             </div>
-                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(239, 68, 68, 0.15); color: var(--huawei);">核心：技术自主+品牌溢价</div>
+                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(239, 68, 68, 0.08); color: var(--huawei);">核心：技术自主+品牌溢价</div>
                         </div>
 
                         <div class="glass-effect rounded-xl p-5">
@@ -466,7 +462,7 @@
                                 <p><strong style="color: var(--text-primary);">2022-2024调整：</strong>子品牌iQOO占比42.3%，2024年重返榜首17.2%。影像技术持续投入，与蔡司合作提升光学能力。</p>
                                 <p><strong style="color: var(--text-primary);">2025承压：</strong>份额16.2%与苹果并列，高端X200系列和NEX系列持续发力。</p>
                             </div>
-                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(59, 130, 246, 0.15); color: var(--vivo);">核心：稳健经营+渠道深耕</div>
+                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(59, 130, 246, 0.08); color: var(--vivo);">核心：稳健经营+渠道深耕</div>
                         </div>
 
                         <div class="glass-effect rounded-xl p-5">
@@ -479,7 +475,7 @@
                                 <p><strong style="color: var(--text-primary);">2022-2025下滑：</strong>份额从17.5%降至15.2%，华为回归抢夺高端市场，一加+realme双品牌战略调整。</p>
                                 <p><strong style="color: var(--text-primary);">战略特质：</strong>渠道+营销双轮驱动，明星代言+综艺节目深度绑定，高端化转型仍在探索中。</p>
                             </div>
-                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(34, 197, 94, 0.15); color: var(--oppo);">核心：渠道+营销+多品牌</div>
+                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(34, 197, 94, 0.08); color: var(--oppo);">核心：渠道+营销+多品牌</div>
                         </div>
 
                         <div class="glass-effect rounded-xl p-5">
@@ -492,7 +488,7 @@
                                 <p><strong style="color: var(--text-primary);">2017-2021反弹：</strong>2019年REDMI独立，2021年小米15.5%创峰值，小米11系列冲击高端。</p>
                                 <p><strong style="color: var(--text-primary);">2022-2025稳定：</strong>份额13-15%波动，2025年15.4%。高端化爬坡中，SU7发布开启人车家全生态战略。</p>
                             </div>
-                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(249, 115, 22, 0.15); color: var(--xiaomi);">核心：性价比+生态+高端化</div>
+                            <div class="mt-3 inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(249, 115, 22, 0.08); color: var(--xiaomi);">核心：性价比+生态+高端化</div>
                         </div>
 
                         <div class="glass-effect rounded-xl p-5">
@@ -599,7 +595,7 @@
                                     <td><span class="tag tag-image">影像</span><span class="tag tag-highend">中高端</span></td>
                                 </tr>
                                 <tr>
-                                    <td style="color: #a855f7;">iQOO 15</td>
+                                    <td style="color: #9333ea;">iQOO 15</td>
                                     <td>2025-10-20</td>
                                     <td>4199-5499</td>
                                     <td>108.7</td>
@@ -620,21 +616,21 @@
                                     <td><span class="tag tag-midrange">中端</span><span class="tag tag-gaming">游戏</span></td>
                                 </tr>
                                 <tr>
-                                    <td style="color: #f97316;">REDMI K90</td>
+                                    <td style="color: #ea580c;">REDMI K90</td>
                                     <td>2025-10-27</td>
                                     <td>2599</td>
                                     <td>173.67</td>
                                     <td><span class="tag tag-midrange">中端</span></td>
                                 </tr>
                                 <tr>
-                                    <td style="color: #f97316;">REDMI K90 Pro Max</td>
+                                    <td style="color: #ea580c;">REDMI K90 Pro Max</td>
                                     <td>2025-10-27</td>
                                     <td>3599-4999</td>
                                     <td>52.43</td>
                                     <td><span class="tag tag-highend">中高端</span><span class="tag tag-gaming">游戏</span></td>
                                 </tr>
                                 <tr>
-                                    <td style="color: #a855f7;">iQOO Neo 11</td>
+                                    <td style="color: #9333ea;">iQOO Neo 11</td>
                                     <td>2025-10-30</td>
                                     <td>2599</td>
                                     <td>97.55</td>
@@ -683,7 +679,7 @@
                                     <td><span class="tag tag-midrange">中端</span></td>
                                 </tr>
                                 <tr>
-                                    <td style="color: #a855f7;">iQOO Z11系列</td>
+                                    <td style="color: #9333ea;">iQOO Z11系列</td>
                                     <td>2025-12-15</td>
                                     <td>1399-2299</td>
                                     <td>52.75</td>
@@ -725,14 +721,14 @@
                                     <td><span class="tag tag-battery">大电池</span><span class="tag tag-midrange">中端</span></td>
                                 </tr>
                                 <tr>
-                                    <td style="color: #f97316;">REDMI Turbo 5系列</td>
+                                    <td style="color: #ea580c;">REDMI Turbo 5系列</td>
                                     <td>2026-01-29</td>
                                     <td>1999</td>
                                     <td>141.84</td>
                                     <td><span class="tag tag-midrange">中端</span><span class="tag tag-battery">大电池</span></td>
                                 </tr>
                                 <tr>
-                                    <td style="color: #a855f7;">iQOO 15 Ultra</td>
+                                    <td style="color: #9333ea;">iQOO 15 Ultra</td>
                                     <td>2026-02-04</td>
                                     <td>5499-6999</td>
                                     <td>10.1</td>
@@ -821,7 +817,7 @@
                             · <strong>第20周累计销量：</strong>165万 | <strong>增速：</strong>7.4万台/周 | <strong>平均环比增长率：</strong>8.2%<br>
                             · <strong>增长轨迹：</strong>首销同比增长170%，随后持续稳定增长。峰值周：第19周(9.5%)。增速呈"V"型走势，前半段下降至第8周(3.9%)后反弹，后期增长加速。<br><br>
                             
-                            <strong style="color: #22c55e;">🟢 OPPO Find X9系列（发布2025-10-16）：</strong><br>
+                            <strong style="color: #16a34a;">🟢 OPPO Find X9系列（发布2025-10-16）：</strong><br>
                             · <strong>第20周累计销量：</strong>144万 | <strong>增速：</strong>6.4万台/周 | <strong>平均环比增长率：</strong>7.9%<br>
                             · <strong>增长轨迹：</strong>Pro版销量达上代同期250%，整体增速持续攀升。峰值周：第18周(13.7%)。<br>
                             · <strong>促销事件：</strong>①第4周(11月初)：双十一大促，以旧换新1100元+24期免息+赠礼盒，销量增长15.9%。②第18周(2月)：五福年货节，闪促+国补最高800元+赠礼盒，销量增长13.7%。<br><br>
@@ -831,7 +827,57 @@
                             · <strong>增长轨迹：</strong>增速波动最为平缓，峰值周：第16周(8.7%)。市场热度相对较低，低于行业平均水平。
                         </div>
                     </div>
-                    
+
+                    <script>
+                    // Global Chart.js defaults for cream theme
+                    if (typeof Chart !== 'undefined') {
+                        Chart.defaults.color = '#3d3d3a';
+                        Chart.defaults.borderColor = 'rgba(20,20,19,0.25)';
+                        Chart.defaults.plugins.legend.labels.color = '#3d3d3a';
+                        Chart.register({
+                            id: 'creamBg',
+                            beforeDraw: function(chart) {
+                                var ctx = chart.ctx;
+                                ctx.save();
+                                ctx.fillStyle = '#efe9de';
+                                ctx.fillRect(0, 0, chart.width, chart.height);
+                                ctx.restore();
+                            }
+                        });
+                    }
+                    // Total shipment chart
+                    (function() {
+                        var tc = document.getElementById('totalShipmentChart');
+                        if (!tc) return;
+                        var tctx = tc.getContext('2d');
+                        new Chart(tctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025E'],
+                                datasets: [{
+                                    label: '中国手机市场年出货量 (百万台)',
+                                    data: [467, 444, 397, 367, 326, 344, 286, 271, 280, 270],
+                                    borderColor: '#2563eb',
+                                    backgroundColor: 'rgba(37,99,235,0.2)',
+                                    tension: 0.3,
+                                    fill: true,
+                                    pointRadius: 4,
+                                    pointBackgroundColor: '#2563eb',
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                scales: {
+                                    y: { title: { display: true, text: '出货量 (百万台)', color: '#3d3d3a' }, ticks: { color: '#6c6a64' }, grid: { color: 'rgba(20,20,19,0.06)' }, min: 200, max: 500 },
+                                    x: { ticks: { color: '#3d3d3a' }, grid: { display: false } }
+                                },
+                                plugins: { legend: { display: false } }
+                            }
+                        });
+                    })();
+                    </script>
+
                     <script>
                     (function() {
                         var c = document.getElementById('flagshipSalesCanvas');
@@ -839,7 +885,7 @@
                         var ctx = c.getContext('2d');
 
                         var RAW = [
-                            { name:'苹果 iPhone 17系列',  color:'#6b7280', original:[[9,947.1],[10,1076.7],[11,1175.1],[12,1255.3],[13,1329.53],[14,1411.57],[15,1486.41],[16,1557.27],[17,1641.97],[18,1726.77],[19,1810.32],[20,1891.13]], predicted:[[1,309.88],[2,394.34],[3,478.8],[4,563.26],[5,647.72],[6,732.17],[7,816.63],[8,901.09]] },
+                            { name:'苹果 iPhone 17系列',  color:'#3d3d3a', original:[[9,947.1],[10,1076.7],[11,1175.1],[12,1255.3],[13,1329.53],[14,1411.57],[15,1486.41],[16,1557.27],[17,1641.97],[18,1726.77],[19,1810.32],[20,1891.13]], predicted:[[1,309.88],[2,394.34],[3,478.8],[4,563.26],[5,647.72],[6,732.17],[7,816.63],[8,901.09]] },
                             { name:'华为 Mate 80系列',    color:'#cb0d0d', original:[[1,37.66],[2,75.49],[3,100.68],[4,123.49],[5,146.06],[6,179.79],[7,205.73],[8,229.32],[9,254.32],[10,280.32],[11,311.05],[12,357.89],[13,377.96],[14,405.48],[15,431.16],[16,453.01],[17,470.89],[18,489.26],[19,508.07],[20,526.18]], predicted:[] },
                             { name:'小米 17系列',         color:'#ff6900', original:[[7,211.8],[8,225.0],[9,234.8],[10,244.1],[11,252.6],[12,261.26],[13,269.41],[14,282.83],[15,296.92],[16,307.55],[17,318.43],[18,328.7],[19,339.12],[20,350.46]], predicted:[[1,140.35],[2,151.63],[3,162.91],[4,174.19],[5,185.47],[6,196.75]] },
                             { name:'vivo X300系列',       color:'#0a6eaf', original:[[5,57.9],[6,67.6],[7,74.2],[8,80.32],[9,85.85],[10,91.87],[11,97.36],[12,102.49],[13,109.93],[14,116.25],[15,122.71],[16,129.45],[17,136.94],[18,145.44],[19,158.03],[20,165.05]], predicted:[[1,24.96],[2,32.36],[3,39.76],[4,47.16]] },
@@ -878,7 +924,7 @@
                             var pw = W - pad.left - pad.right;
                             var ph = H - pad.top - pad.bottom;
 
-                            ctx.fillStyle = 'rgba(17,24,39,0.6)';
+                            ctx.fillStyle = '#efe9de';
                             ctx.fillRect(0,0,W,H);
 
                             var x0 = pad.left, y0 = pad.top;
@@ -893,7 +939,7 @@
                             layout.pw = pw;
                             layout.ph = ph;
 
-                            ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+                            ctx.strokeStyle = '#f5f0e8';
                             ctx.lineWidth = 1;
                             for (var i=1; i<=20; i++) {
                                 var gx = x0 + (i-1)/19*pw;
@@ -904,7 +950,7 @@
                                 ctx.beginPath(); ctx.moveTo(x0,gy); ctx.lineTo(x1,gy); ctx.stroke();
                             }
 
-                            ctx.fillStyle = '#9ca3af';
+                            ctx.fillStyle = '#3d3d3a';
                             ctx.font = '13px -apple-system,sans-serif';
                             ctx.textAlign = 'center';
                             for (var i=1; i<=20; i++) {
@@ -960,7 +1006,7 @@
                             row1.forEach(function(item) {
                                 ctx.fillStyle = item.color;
                                 ctx.beginPath(); ctx.arc(currentX1 + 6, y1 + 30, 4, 0, Math.PI*2); ctx.fill();
-                                ctx.fillStyle = '#9ca3af';
+                                ctx.fillStyle = '#3d3d3a';
                                 ctx.fillText(item.name, currentX1 + 14, y1 + 34);
                                 currentX1 += item.width + 20;
                             });
@@ -969,7 +1015,7 @@
                             row2.forEach(function(item) {
                                 ctx.fillStyle = item.color;
                                 ctx.beginPath(); ctx.arc(currentX2 + 6, y1 + 55, 4, 0, Math.PI*2); ctx.fill();
-                                ctx.fillStyle = '#9ca3af';
+                                ctx.fillStyle = '#3d3d3a';
                                 ctx.fillText(item.name, currentX2 + 14, y1 + 59);
                                 currentX2 += item.width + 20;
                             });
@@ -1006,7 +1052,7 @@
                             if (tx + tw > W) tx = h.x - tw - 12;
                             if (ty < 0) ty = h.y + 12;
 
-                            ctx.fillStyle = 'rgba(17,24,39,0.95)';
+                            ctx.fillStyle = '#efe9de';
                             ctx.strokeStyle = ds.color;
                             ctx.lineWidth = 1.5;
                             ctx.beginPath();
@@ -1019,7 +1065,7 @@
                             ctx.fill();
                             ctx.stroke();
 
-                            ctx.fillStyle = '#fff';
+                            ctx.fillStyle = '#3d3d3a';
                             ctx.textAlign = 'left';
                             ctx.fillText(text, tx+8, ty+18);
                         }
@@ -1059,7 +1105,7 @@
                         var gctx = gc.getContext('2d');
 
                         var GROWTH_DATA = [
-                            { name:'苹果 iPhone 17系列',  color:'#6b7280', data:[[1,null],[2,27.3],[3,21.4],[4,17.6],[5,15.0],[6,13.0],[7,11.5],[8,10.3],[9,5.1],[10,13.7],[11,9.1],[12,6.8],[13,5.9],[14,6.2],[15,5.3],[16,4.8],[17,5.4],[18,5.2],[19,4.8],[20,4.5]] },
+                            { name:'苹果 iPhone 17系列',  color:'#3d3d3a', data:[[1,null],[2,27.3],[3,21.4],[4,17.6],[5,15.0],[6,13.0],[7,11.5],[8,10.3],[9,5.1],[10,13.7],[11,9.1],[12,6.8],[13,5.9],[14,6.2],[15,5.3],[16,4.8],[17,5.4],[18,5.2],[19,4.8],[20,4.5]] },
                             { name:'华为 Mate 80系列',    color:'#cb0d0d', data:[[1,null],[2,100.5],[3,33.4],[4,22.6],[5,18.3],[6,23.1],[7,14.4],[8,11.5],[9,10.9],[10,10.2],[11,11.0],[12,15.1],[13,5.6],[14,7.3],[15,6.3],[16,5.1],[17,3.9],[18,3.9],[19,3.8],[20,3.6]] },
                             { name:'小米 17系列',         color:'#ff6900', data:[[1,null],[2,8.0],[3,7.4],[4,6.9],[5,6.5],[6,6.1],[7,7.2],[8,6.2],[9,4.4],[10,4.0],[11,3.5],[12,3.4],[13,3.1],[14,5.0],[15,5.0],[16,3.6],[17,3.5],[18,3.2],[19,3.2],[20,3.3]] },
                             { name:'vivo X300系列',       color:'#0a6eaf', data:[[1,null],[2,29.6],[3,22.9],[4,18.6],[5,22.8],[6,16.8],[7,9.8],[8,8.3],[9,6.9],[10,7.0],[11,6.0],[12,5.3],[13,7.3],[14,5.8],[15,5.6],[16,5.3],[17,5.8],[18,6.2],[19,9.5],[20,3.8]] },
@@ -1104,7 +1150,7 @@
                             var pw = W - pad.left - pad.right;
                             var ph = H - pad.top - pad.bottom;
 
-                            gctx.fillStyle = 'rgba(17,24,39,0.6)';
+                            gctx.fillStyle = '#efe9de';
                             gctx.fillRect(0,0,W,H);
 
                             var x0 = pad.left, y0 = pad.top;
@@ -1121,7 +1167,7 @@
 
                             var maxRate = 50;
 
-                            gctx.strokeStyle = 'rgba(255,255,255,0.03)';
+                            gctx.strokeStyle = '#f5f0e8';
                             gctx.lineWidth = 1;
                             for (var i=2; i<=20; i++) {
                                 var gx = x0 + (i-2)/19*pw;
@@ -1132,7 +1178,7 @@
                                 gctx.beginPath(); gctx.moveTo(x0,gy); gctx.lineTo(x1,gy); gctx.stroke();
                             }
 
-                            gctx.fillStyle = '#9ca3af';
+                            gctx.fillStyle = '#3d3d3a';
                             gctx.font = '13px -apple-system,sans-serif';
                             gctx.textAlign = 'center';
                             for (var i=2; i<=20; i++) {
@@ -1153,7 +1199,7 @@
                             gctx.fillText('环比增长率 (%)',0,0);
                             gctx.restore();
 
-                            gctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+                            gctx.strokeStyle = '#cc785c';
                             gctx.lineWidth = 1;
                             var zeroY = y1 - (0/50)*ph;
                             gctx.beginPath(); gctx.moveTo(x0, zeroY); gctx.lineTo(x1, zeroY); gctx.stroke();
@@ -1192,7 +1238,7 @@
                             row1_2.forEach(function(item) {
                                 gctx.fillStyle = item.color;
                                 gctx.beginPath(); gctx.arc(currentX1_2 + 6, y1 + 30, 4, 0, Math.PI*2); gctx.fill();
-                                gctx.fillStyle = '#9ca3af';
+                                gctx.fillStyle = '#3d3d3a';
                                 gctx.fillText(item.name, currentX1_2 + 14, y1 + 34);
                                 currentX1_2 += item.width + 20;
                             });
@@ -1201,7 +1247,7 @@
                             row2_2.forEach(function(item) {
                                 gctx.fillStyle = item.color;
                                 gctx.beginPath(); gctx.arc(currentX2_2 + 6, y1 + 55, 4, 0, Math.PI*2); gctx.fill();
-                                gctx.fillStyle = '#9ca3af';
+                                gctx.fillStyle = '#3d3d3a';
                                 gctx.fillText(item.name, currentX2_2 + 14, y1 + 59);
                                 currentX2_2 += item.width + 20;
                             });
@@ -1237,7 +1283,7 @@
                             if (tx + tw > W) tx = h.x - tw - 12;
                             if (ty < 0) ty = h.y + 12;
 
-                            gctx.fillStyle = 'rgba(17,24,39,0.95)';
+                            gctx.fillStyle = '#efe9de';
                             gctx.strokeStyle = ds.color;
                             gctx.lineWidth = 1.5;
                             gctx.beginPath();
@@ -1250,7 +1296,7 @@
                             gctx.fill();
                             gctx.stroke();
 
-                            gctx.fillStyle = '#fff';
+                            gctx.fillStyle = '#3d3d3a';
                             gctx.textAlign = 'left';
                             gctx.fillText(text, tx+8, ty+18);
                         }
@@ -1296,22 +1342,22 @@
                             </p>
                             <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mt-4">
                                 <div class="glass-effect rounded-lg p-3 text-center">
-                                    <div style="color: #f97316; font-weight: 600; font-size: 0.8em;">导入期</div>
+                                    <div style="color: #ea580c; font-weight: 600; font-size: 0.8em;">导入期</div>
                                     <div style="color: var(--text-muted); font-size: 0.75em;">W1-W4</div>
                                     <div style="color: var(--text-muted); font-size: 0.7em; margin-top: 4px;">高价试探</div>
                                 </div>
                                 <div class="glass-effect rounded-lg p-3 text-center">
-                                    <div style="color: #22c55e; font-weight: 600; font-size: 0.8em;">成长期</div>
+                                    <div style="color: #16a34a; font-weight: 600; font-size: 0.8em;">成长期</div>
                                     <div style="color: var(--text-muted); font-size: 0.75em;">W5-W12</div>
                                     <div style="color: var(--text-muted); font-size: 0.7em; margin-top: 4px;">需求释放</div>
                                 </div>
                                 <div class="glass-effect rounded-lg p-3 text-center">
-                                    <div style="color: #3b82f6; font-weight: 600; font-size: 0.8em;">成熟期</div>
+                                    <div style="color: #2563eb; font-weight: 600; font-size: 0.8em;">成熟期</div>
                                     <div style="color: var(--text-muted); font-size: 0.75em;">W13-W24</div>
                                     <div style="color: var(--text-muted); font-size: 0.7em; margin-top: 4px;">价格稳定</div>
                                 </div>
                                 <div class="glass-effect rounded-lg p-3 text-center">
-                                    <div style="color: #a855f7; font-weight: 600; font-size: 0.8em;">衰退期</div>
+                                    <div style="color: #9333ea; font-weight: 600; font-size: 0.8em;">衰退期</div>
                                     <div style="color: var(--text-muted); font-size: 0.75em;">W25-W40</div>
                                     <div style="color: var(--text-muted); font-size: 0.7em; margin-top: 4px;">持续下行</div>
                                 </div>
@@ -1355,7 +1401,7 @@
                                         <td>4699元</td>
                                         <td>3989元</td>
                                         <td>4次</td>
-                                        <td style="color: #22c55e;">↓降800元</td>
+                                        <td style="color: #16a34a;">↓降800元</td>
                                     </tr>
                                     <tr>
                                         <td style="color: var(--xiaomi);">🟠 小米 17系列</td>
@@ -1373,7 +1419,7 @@
                                         <td>4399元</td>
                                         <td>3899元</td>
                                         <td>3次</td>
-                                        <td style="color: #ef4444;">↑涨100元</td>
+                                        <td style="color: #dc2626;">↑涨100元</td>
                                     </tr>
                                     <tr>
                                         <td style="color: var(--oppo);">🟢 OPPO Find X9系列</td>
@@ -1382,7 +1428,7 @@
                                         <td>4399元</td>
                                         <td>3899元</td>
                                         <td>2次</td>
-                                        <td style="color: #ef4444;">↑涨200元</td>
+                                        <td style="color: #dc2626;">↑涨200元</td>
                                     </tr>
                                     <tr>
                                         <td style="color: var(--honor);">🩵 荣耀 Magic 8系列</td>
@@ -1408,7 +1454,7 @@
                                 var pctx = pc.getContext('2d');
                                 
                                 var PRICE_DATA = [
-                                    { name: '苹果 iPhone 17', color: '#6b7280', data: [
+                                    { name: '苹果 iPhone 17', color: '#3d3d3a', data: [
                                         {x: '2025-09-10', y: 5999}, {x: '2025-11-11', y: 4999}, {x: '2025-11-26', y: 5499}, {x: '2026-01-07', y: 4699}, {x: '2026-03-19', y: 5499}
                                     ]},
                                     { name: '华为 Mate 80', color: '#cb0d0d', data: [
@@ -1440,7 +1486,7 @@
                                     pc.width = W;
                                     pc.height = H;
                                     
-                                    pctx.fillStyle = 'rgba(17,24,39,0.6)';
+                                    pctx.fillStyle = '#efe9de';
                                     pctx.fillRect(0, 0, W, H);
                                     
                                     var pad = { top:25, right:30, bottom:50, left:65 };
@@ -1461,14 +1507,14 @@
                                     
                                     for (var v = yMin; v <= yMax; v += 500) {
                                         var gy = y1 - ((v - yMin) / (yMax - yMin)) * ph;
-                                        pctx.strokeStyle = 'rgba(255,255,255,0.08)';
+                                        pctx.strokeStyle = '#e6dfd8';
                                         pctx.lineWidth = 1;
                                         pctx.beginPath();
                                         pctx.moveTo(x0, gy);
                                         pctx.lineTo(x0 + pw, gy);
                                         pctx.stroke();
                                         
-                                        pctx.fillStyle = '#9ca3af';
+                                        pctx.fillStyle = '#3d3d3a';
                                         pctx.font = '11px -apple-system,sans-serif';
                                         pctx.textAlign = 'right';
                                         pctx.fillText('¥' + v, x0 - 5, gy + 4);
@@ -1490,12 +1536,12 @@
                                         pctx.stroke();
                                         pctx.setLineDash([]);
                                         
-                                        pctx.fillStyle = '#9ca3af';
+                                        pctx.fillStyle = '#3d3d3a';
                                         pctx.font = '11px -apple-system,sans-serif';
                                         pctx.textAlign = 'center';
                                         pctx.fillText(monthLabels[i], x, y1 + 18);
                                         pctx.font = '9px -apple-system,sans-serif';
-                                        pctx.fillStyle = '#6b7280';
+                                        pctx.fillStyle = '#3d3d3a';
                                         pctx.fillText(i > 3 ? '26' : '25', x, y1 + 30);
                                     });
                                     
@@ -1528,7 +1574,7 @@
                                             pctx.arc(x, y, 4, 0, Math.PI * 2);
                                             pctx.fillStyle = ds.color;
                                             pctx.fill();
-                                            pctx.strokeStyle = '#fff';
+                                            pctx.strokeStyle = '#3d3d3a';
                                             pctx.lineWidth = 1;
                                             pctx.stroke();
                                         });
@@ -1550,7 +1596,7 @@
                                         pctx.arc(lx2 + 9, ly + 3, 4, 0, Math.PI * 2);
                                         pctx.fillStyle = ds.color;
                                         pctx.fill();
-                                        pctx.fillStyle = '#e2e8f0';
+                                        pctx.fillStyle = '#3d3d3a';
                                         pctx.textAlign = 'left';
                                         var name = ds.name.length > 8 ? ds.name.substring(0, 8) + '..' : ds.name;
                                         pctx.fillText(name, lx2 + 22, ly + 6);
@@ -1590,7 +1636,7 @@
                                     if (tx + tw > W) tx = h.x - tw - 15;
                                     if (ty < 0) ty = h.y + 15;
                                     
-                                    pctx.fillStyle = 'rgba(17,24,39,0.95)';
+                                    pctx.fillStyle = '#efe9de';
                                     pctx.strokeStyle = ds.color;
                                     pctx.lineWidth = 1.5;
                                     pctx.beginPath();
@@ -1607,7 +1653,7 @@
                                     pctx.fill();
                                     pctx.stroke();
                                     
-                                    pctx.fillStyle = '#fff';
+                                    pctx.fillStyle = '#3d3d3a';
                                     pctx.textAlign = 'left';
                                     lines.forEach(function(l, i) {
                                         pctx.fillText(l, tx + 10, ty + 18 + i * 18);
@@ -1653,10 +1699,10 @@
                             
                             <div class="callout blue rounded-xl mt-4">
                                 <strong>📊 五大品牌产品构成分析：</strong><br><br>
-                                <strong style="color: #ef4444;">🔴 华为（高端67.3%）：</strong>高端占比遥遥领先，Mate系列+折叠屏是其核心护城河，产品战略以"高打低"为主，旗舰机型贡献近七成销量。<br><br>
+                                <strong style="color: #dc2626;">🔴 华为（高端67.3%）：</strong>高端占比遥遥领先，Mate系列+折叠屏是其核心护城河，产品战略以"高打低"为主，旗舰机型贡献近七成销量。<br><br>
                                 <strong style="color: #f59e0b;">🟠 小米（高端62.4%）：</strong>高端占比仅次于华为，小米17系列撑起高端形象，销量也不遑多让。REDMI则在中端市场持续发力，仅靠K90系列与Turbo 5系列就贡献了40.6%的销量，形成"小米负责冲高，REDMI负责性价比"的分工格局。<br><br>
-                                <strong style="color: #3b82f6;">🔵 vivo（中端58.5%）：</strong>高端占比约三分之一，X300 Ultra树立高端形象，但S50系列+iQOO承担主要销量，iQOO销量占37.3%。入门市场占比7.3%，新机产品线覆盖最全面。<br><br>
-                                <strong style="color: #22c55e;">🟢 OPPO（中端68.9%）：</strong>高端占比约三成，Find N6折叠屏是其高端代表，Find X9系列销量可圈可点，Reno 15系列销量最高。子品牌一加新机型号虽多，但销量占比仅有28.4%。<br><br>
+                                <strong style="color: #2563eb;">🔵 vivo（中端58.5%）：</strong>高端占比约三分之一，X300 Ultra树立高端形象，但S50系列+iQOO承担主要销量，iQOO销量占37.3%。入门市场占比7.3%，新机产品线覆盖最全面。<br><br>
+                                <strong style="color: #16a34a;">🟢 OPPO（中端68.9%）：</strong>高端占比约三成，Find N6折叠屏是其高端代表，Find X9系列销量可圈可点，Reno 15系列销量最高。子品牌一加新机型号虽多，但销量占比仅有28.4%。<br><br>
                                 <strong style="color: #1e7fcb;">🔵 荣耀（中端83.8%）：</strong>高端占比最低，Magic系列占比极小，入门市场占比高达14.0%（Win系列），主要靠荣耀 500系列、Power 2系列等中低端机型冲量，品牌高端化仍任重道远。
                             </div>
                         </div>
@@ -1686,7 +1732,7 @@
                                 pc.width = W;
                                 pc.height = H;
                                 
-                                pctx.fillStyle = 'rgba(17,24,39,0.6)';
+                                pctx.fillStyle = '#efe9de';
                                 pctx.fillRect(0, 0, W, H);
                                 
                                 var pad = { top:15, right:30, bottom:45, left:50 };
@@ -1696,14 +1742,14 @@
                                 
                                 for (var v = 0; v <= 100; v += 20) {
                                     var gy = y1 - (v / 100) * ph;
-                                    pctx.strokeStyle = 'rgba(255,255,255,0.1)';
+                                    pctx.strokeStyle = '#e6dfd8';
                                     pctx.lineWidth = 1;
                                     pctx.beginPath();
                                     pctx.moveTo(x0, gy);
                                     pctx.lineTo(x0 + pw, gy);
                                     pctx.stroke();
                                     
-                                    pctx.fillStyle = '#9ca3af';
+                                    pctx.fillStyle = '#3d3d3a';
                                     pctx.font = '10px -apple-system,sans-serif';
                                     pctx.textAlign = 'right';
                                     pctx.fillText(v + '%', x0 - 5, gy + 3);
@@ -1722,7 +1768,7 @@
                                         pctx.fillStyle = COLOR_HIGH;
                                         pctx.fillRect(bx, currentY, barW, h);
                                         if (h > 20) {
-                                            pctx.fillStyle = '#fff';
+                                            pctx.fillStyle = '#3d3d3a';
                                             pctx.font = 'bold 12px -apple-system,sans-serif';
                                             pctx.textAlign = 'center';
                                             pctx.fillText(brand.high.toFixed(1) + '%', bx + barW / 2, currentY + h / 2 + 4);
@@ -1735,7 +1781,7 @@
                                         pctx.fillStyle = COLOR_MID;
                                         pctx.fillRect(bx, currentY, barW, h);
                                         if (h > 20) {
-                                            pctx.fillStyle = '#fff';
+                                            pctx.fillStyle = '#3d3d3a';
                                             pctx.font = 'bold 12px -apple-system,sans-serif';
                                             pctx.textAlign = 'center';
                                             pctx.fillText(brand.mid.toFixed(1) + '%', bx + barW / 2, currentY + h / 2 + 4);
@@ -1748,14 +1794,14 @@
                                         pctx.fillStyle = COLOR_ENTRY;
                                         pctx.fillRect(bx, currentY, barW, h);
                                         if (h > 20) {
-                                            pctx.fillStyle = '#fff';
+                                            pctx.fillStyle = '#3d3d3a';
                                             pctx.font = 'bold 12px -apple-system,sans-serif';
                                             pctx.textAlign = 'center';
                                             pctx.fillText(brand.entry.toFixed(1) + '%', bx + barW / 2, currentY + h / 2 + 4);
                                         }
                                     }
                                     
-                                    pctx.fillStyle = '#e2e8f0';
+                                    pctx.fillStyle = '#3d3d3a';
                                     pctx.font = '11px -apple-system,sans-serif';
                                     pctx.textAlign = 'center';
                                     pctx.fillText(brand.name, bx + barW / 2, y1 + 15);
@@ -1767,18 +1813,18 @@
                                 
                                 pctx.fillStyle = COLOR_HIGH;
                                 pctx.fillRect(lx, ly - 8, 10, 10);
-                                pctx.fillStyle = '#e2e8f0';
+                                pctx.fillStyle = '#3d3d3a';
                                 pctx.textAlign = 'left';
                                 pctx.fillText('高端', lx + 15, ly);
                                 
                                 pctx.fillStyle = COLOR_MID;
                                 pctx.fillRect(lx + 55, ly - 8, 10, 10);
-                                pctx.fillStyle = '#e2e8f0';
+                                pctx.fillStyle = '#3d3d3a';
                                 pctx.fillText('中端', lx + 70, ly);
                                 
                                 pctx.fillStyle = COLOR_ENTRY;
                                 pctx.fillRect(lx + 110, ly - 8, 10, 10);
-                                pctx.fillStyle = '#e2e8f0';
+                                pctx.fillStyle = '#3d3d3a';
                                 pctx.fillText('入门', lx + 125, ly);
                                 
                                 var mixLayout = { W: W, H: H, x0: x0, y1: y1, pw: pw, ph: ph, barW: barW, gap: gap };
@@ -1831,7 +1877,7 @@
                                 if (tx + tw > mixLayout.W) tx = mixLayout.W - tw - 5;
                                 if (ty < 30) ty = 30;
                                 
-                                pctx.fillStyle = 'rgba(17,24,39,0.95)';
+                                pctx.fillStyle = '#efe9de';
                                 pctx.strokeStyle = h.color;
                                 pctx.lineWidth = 2;
                                 pctx.beginPath();
@@ -1848,7 +1894,7 @@
                                 pctx.fill();
                                 pctx.stroke();
                                 
-                                pctx.fillStyle = '#fff';
+                                pctx.fillStyle = '#3d3d3a';
                                 pctx.textAlign = 'left';
                                 lines.forEach(function(l, i) {
                                     pctx.fillText(l, tx + 12, ty + 22 + i * 18);
@@ -1874,7 +1920,7 @@
                         </script>
             </div>
 
-            <footer class="mt-20 pt-8" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <footer class="mt-20 pt-8" style="border-top: 1px solid #e6dfd8;">
                 <div class="mb-8" style="max-width: 720px; margin-left: auto; margin-right: auto;">
                     <p style="font-weight: 600; margin-bottom: 12px; font-size: 0.9em;">📋 数据来源索引</p>
                     <div style="font-size: 0.82em; line-height: 2; color: var(--text-secondary); text-align: left;">
@@ -1897,353 +1943,6 @@
         </main>
     </div>
 
-    <script>
-        var canvas = document.getElementById('particleCanvas');
-        var ctx = canvas.getContext('2d');
-        var particles = [];
-        var mouse = { x: null, y: null, radius: 150 };
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        function handleMouseMove(e) {
-            mouse.x = e.x;
-            mouse.y = e.y;
-        }
-
-        window.addEventListener('mousemove', handleMouseMove);
-
-        function Particle(x, y) {
-            this.x = x;
-            this.y = y;
-            this.size = Math.random() * 2 + 1;
-            this.baseX = x;
-            this.baseY = y;
-            this.density = Math.random() * 30 + 1;
-            this.vx = (Math.random() - 0.5) * 0.5;
-            this.vy = (Math.random() - 0.5) * 0.5;
-        }
-
-        Particle.prototype.draw = function() {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fill();
-        };
-
-        Particle.prototype.update = function() {
-            if (mouse.x && mouse.y) {
-                var dx = mouse.x - this.x;
-                var dy = mouse.y - this.y;
-                var distance = Math.sqrt(dx * dx + dy * dy);
-                var forceDirectionX = dx / distance;
-                var forceDirectionY = dy / distance;
-                var maxDistance = mouse.radius;
-                var force = (maxDistance - distance) / maxDistance;
-                var directionX = forceDirectionX * force * this.density;
-                var directionY = forceDirectionY * force * this.density;
-
-                if (distance < mouse.radius) {
-                    this.x -= directionX;
-                    this.y -= directionY;
-                }
-            }
-
-            this.x += this.vx;
-            this.y += this.vy;
-
-            if (this.x > canvas.width || this.x < 0) this.vx *= -1;
-            if (this.y > canvas.height || this.y < 0) this.vy *= -1;
-
-            this.vx += (Math.random() - 0.5) * 0.02;
-            this.vy += (Math.random() - 0.5) * 0.02;
-
-            var maxSpeed = 1;
-            var speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-            if (speed > maxSpeed) {
-                this.vx = (this.vx / speed) * maxSpeed;
-                this.vy = (this.vy / speed) * maxSpeed;
-            }
-        };
-
-        function init() {
-            particles = [];
-            var numberOfParticles = (canvas.height * canvas.width) / 9000;
-            for (var i = 0; i < numberOfParticles; i++) {
-                var x = Math.random() * canvas.width;
-                var y = Math.random() * canvas.height;
-                particles.push(new Particle(x, y));
-            }
-        }
-
-        function connect() {
-            for (var a = 0; a < particles.length; a++) {
-                for (var b = a; b < particles.length; b++) {
-                    var dx = particles[a].x - particles[b].x;
-                    var dy = particles[a].y - particles[b].y;
-                    var distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < 120) {
-                        var opacity = 1 - distance / 120;
-                        ctx.strokeStyle = 'rgba(255, 255, 255, ' + (opacity * 0.3) + ')';
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(particles[b].x, particles[b].y);
-                        ctx.stroke();
-                    }
-                }
-
-                if (mouse.x && mouse.y) {
-                    var dx = particles[a].x - mouse.x;
-                    var dy = particles[a].y - mouse.y;
-                    var distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < 150) {
-                        var opacity = 1 - distance / 150;
-                        ctx.strokeStyle = 'rgba(59, 130, 246, ' + (opacity * 0.5) + ')';
-                        ctx.lineWidth = 1.5;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            for (var i = 0; i < particles.length; i++) {
-                particles[i].draw();
-                particles[i].update();
-            }
-            connect();
-
-            requestAnimationFrame(animate);
-        }
-
-        init();
-        animate();
-
-        window.addEventListener('load', function() {
-            if (typeof ChartDataLabels !== 'undefined') {
-                Chart.register(ChartDataLabels);
-            }
-            if (typeof Annotation !== 'undefined') {
-                Chart.register(Annotation);
-            } else if (typeof chartjsPluginAnnotation !== 'undefined') {
-                Chart.register(chartjsPluginAnnotation);
-            }
-
-            var totalShipmentCtx = document.getElementById('totalShipmentChart').getContext('2d');
-            new Chart(totalShipmentCtx, {
-                type: 'line',
-                data: {
-                    labels: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
-                    datasets: [{
-                        label: '总出货量(百万台)',
-                        data: [467.3, 444.3, 397.7, 366.7, 325.7, 329.3, 286, 271, 286.2, 284.6],
-                        borderColor: 'rgba(239, 68, 68, 1)',
-                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                        fill: true,
-                        tension: 0.3,
-                        pointRadius: 6,
-                        pointBackgroundColor: 'rgba(239, 68, 68, 1)'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'point',
-                        intersect: true
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: { color: '#9ca3af', usePointStyle: true, padding: 20 }
-                        },
-                        datalabels: {
-                            display: true,
-                            color: '#ef4444',
-                            font: {
-                                size: 11,
-                                weight: 'bold'
-                            },
-                            anchor: 'end',
-                            align: 'top',
-                            offset: 4,
-                            formatter: function(value) {
-                                return value + 'M';
-                            }
-                        },
-                        annotation: {
-                            annotations: {
-                                boxFullScreen: {
-                                    type: 'label',
-                                    xValue: '2018',
-                                    yValue: 490,
-                                    backgroundColor: 'rgba(59, 130, 246, 0.8)',
-                                    borderColor: 'rgba(59, 130, 246, 1)',
-                                    borderWidth: 1,
-                                    borderRadius: 6,
-                                    color: '#fff',
-                                    content: ['📲 全面屏普及'],
-                                    font: { size: 10, weight: 'bold' },
-                                    padding: { top: 3, bottom: 3, left: 6, right: 6 },
-                                    callout: {
-                                        display: true,
-                                        side: 'bottom',
-                                        borderColor: 'rgba(59, 130, 246, 1)',
-                                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
-                                        enabled: true
-                                    }
-                                },
-                                box5g: {
-                                    type: 'label',
-                                    xValue: '2021',
-                                    yValue: 410,
-                                    backgroundColor: 'rgba(34, 197, 94, 0.8)',
-                                    borderColor: 'rgba(34, 197, 94, 1)',
-                                    borderWidth: 1,
-                                    borderRadius: 6,
-                                    color: '#fff',
-                                    content: ['📶 5G普及'],
-                                    font: { size: 10, weight: 'bold' },
-                                    padding: { top: 3, bottom: 3, left: 6, right: 6 },
-                                    callout: {
-                                        display: true,
-                                        side: 'bottom',
-                                        borderColor: 'rgba(34, 197, 94, 1)',
-                                        backgroundColor: 'rgba(34, 197, 94, 0.8)',
-                                        enabled: true
-                                    }
-                                },
-                                box2024: {
-                                    type: 'label',
-                                    xValue: '2024',
-                                    yValue: 380,
-                                    backgroundColor: 'rgba(239, 68, 68, 0.9)',
-                                    borderColor: 'rgba(239, 68, 68, 1)',
-                                    borderWidth: 1,
-                                    borderRadius: 6,
-                                    color: '#fff',
-                                    content: ['📱🏆 折叠屏/Ultra'],
-                                    font: { size: 10, weight: 'bold' },
-                                    padding: { top: 3, bottom: 3, left: 6, right: 6 },
-                                    callout: {
-                                        display: true,
-                                        side: 'bottom',
-                                        borderColor: 'rgba(239, 68, 68, 1)',
-                                        backgroundColor: 'rgba(239, 68, 68, 0.9)',
-                                        enabled: true
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: false,
-                            title: { display: true, text: '出货量(百万台)', color: '#9ca3af' },
-                            ticks: { color: '#9ca3af' },
-                            grid: { color: 'rgba(255,255,255,0.05)' }
-                        },
-                        x: {
-                            ticks: { color: '#9ca3af' },
-                            grid: { color: 'rgba(255,255,255,0.05)' }
-                        }
-                    }
-                },
-                plugins: [ChartDataLabels]
-            });
-
-            var techLegend = document.getElementById('techLegend');
-
-            var savedAnnotations = {
-                boxFullScreen: { type: 'label', xValue: '2018', yValue: 490, backgroundColor: 'rgba(59, 130, 246, 0.8)', borderColor: 'rgba(59, 130, 246, 1)', borderWidth: 1, borderRadius: 6, color: '#fff', content: ['📲 全面屏普及'], font: { size: 10, weight: 'bold' }, padding: { top: 3, bottom: 3, left: 6, right: 6 }, callout: { display: true, side: 'bottom', borderColor: 'rgba(59, 130, 246, 1)', backgroundColor: 'rgba(59, 130, 246, 0.8)', enabled: true } },
-                box5g: { type: 'label', xValue: '2021', yValue: 410, backgroundColor: 'rgba(34, 197, 94, 0.8)', borderColor: 'rgba(34, 197, 94, 1)', borderWidth: 1, borderRadius: 6, color: '#fff', content: ['📶 5G普及'], font: { size: 10, weight: 'bold' }, padding: { top: 3, bottom: 3, left: 6, right: 6 }, callout: { display: true, side: 'bottom', borderColor: 'rgba(34, 197, 94, 1)', backgroundColor: 'rgba(34, 197, 94, 0.8)', enabled: true } },
-                box2024: { type: 'label', xValue: '2024', yValue: 380, backgroundColor: 'rgba(239, 68, 68, 0.9)', borderColor: 'rgba(239, 68, 68, 1)', borderWidth: 1, borderRadius: 6, color: '#fff', content: ['📱🏆 折叠屏/Ultra'], font: { size: 10, weight: 'bold' }, padding: { top: 3, bottom: 3, left: 6, right: 6 }, callout: { display: true, side: 'bottom', borderColor: 'rgba(239, 68, 68, 1)', backgroundColor: 'rgba(239, 68, 68, 0.9)', enabled: true } }
-            };
-
-            var totalShipmentCtx = document.getElementById('totalShipmentChart').getContext('2d');
-            var totalShipmentChart = new Chart(totalShipmentCtx, {
-                type: 'line',
-                data: {
-                    labels: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
-                    datasets: [{
-                        label: '总出货量(百万台)',
-                        data: [467.3, 444.3, 397.7, 366.7, 325.7, 329.3, 286, 271, 286.2, 284.6],
-                        borderColor: 'rgba(239, 68, 68, 1)',
-                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                        fill: true,
-                        tension: 0.3,
-                        pointRadius: 6,
-                        pointBackgroundColor: 'rgba(239, 68, 68, 1)'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'point',
-                        intersect: true
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: { color: '#9ca3af', usePointStyle: true, padding: 20 }
-                        },
-                        datalabels: {
-                            display: true,
-                            color: '#ef4444',
-                            font: { size: 11, weight: 'bold' },
-                            anchor: 'end',
-                            align: 'top',
-                            offset: 4,
-                            formatter: function(value) { return value + 'M'; }
-                        },
-                        annotation: {
-                            annotations: savedAnnotations
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: false,
-                            title: { display: true, text: '出货量(百万台)', color: '#9ca3af' },
-                            ticks: { color: '#9ca3af' },
-                            grid: { color: 'rgba(255,255,255,0.05)' }
-                        },
-                        x: {
-                            ticks: { color: '#9ca3af' },
-                            grid: { color: 'rgba(255,255,255,0.05)' }
-                        }
-                    }
-                },
-                plugins: [ChartDataLabels]
-            });
-
-            function updateLegendDisplay() {
-                if (window.innerWidth < 768) {
-                    techLegend.style.display = 'grid';
-                    totalShipmentChart.options.plugins.annotation.annotations = {};
-                    totalShipmentChart.update('none');
-                } else {
-                    techLegend.style.display = 'none';
-                    totalShipmentChart.options.plugins.annotation.annotations = savedAnnotations;
-                    totalShipmentChart.update('none');
-                }
-            }
-            updateLegendDisplay();
-            window.addEventListener('resize', updateLegendDisplay);
-        });
-    </script>
+    
 </body>
 </html>

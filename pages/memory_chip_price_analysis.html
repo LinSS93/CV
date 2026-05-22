@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>为什么存储芯片这么贵？——从DDR、GDDR到HBM的全景解读</title>
-    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="common.css?v=3">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <style>
@@ -13,33 +13,33 @@
             padding-left: 16px;
             margin-bottom: 24px;
         }
-        .section-title.red { border-left-color: #ef4444; }
-        .section-title.blue { border-left-color: #3b82f6; }
-        .section-title.green { border-left-color: #22c55e; }
-        .section-title.purple { border-left-color: #a855f7; }
-        .section-title.orange { border-left-color: #f97316; }
-        .section-title.cyan { border-left-color: #06b6d4; }
+        .section-title.red { border-left-color: #dc2626; }
+        .section-title.blue { border-left-color: #2563eb; }
+        .section-title.green { border-left-color: #16a34a; }
+        .section-title.purple { border-left-color: #9333ea; }
+        .section-title.orange { border-left-color: #ea580c; }
+        .section-title.cyan { border-left-color: #0891b2; }
         .table-wrap { overflow-x: visible; margin: 16px 0; }
         table { width: 100%; border-collapse: collapse; font-size: 0.88em; table-layout: fixed; }
         th {
-            background: rgba(255, 255, 255, 0.03);
+            background: #f5f0e8;
             padding: 10px 12px;
             text-align: center;
             font-weight: 600;
-            color: #06b6d4;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            color: #0891b2;
+            border-bottom: 2px solid #e6dfd8;
             white-space: normal;
             word-wrap: break-word;
         }
         td {
             padding: 9px 12px;
             text-align: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid #e6dfd8;
             color: var(--text-secondary);
             white-space: normal;
             word-wrap: break-word;
         }
-        tr:hover td { background: rgba(59, 130, 246, 0.05); }
+        tr:hover td { background: rgba(59, 130, 246, 0.1); }
         .flow {
             display: flex;
             flex-direction: column;
@@ -63,12 +63,12 @@
             text-align: center;
             min-width: 140px;
         }
-        .flow-box.red { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; }
-        .flow-box.orange { background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.3); color: #f97316; }
-        .flow-box.yellow { background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.3); color: #eab308; }
-        .flow-box.green { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #22c55e; }
-        .flow-box.blue { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #3b82f6; }
-        .flow-box.purple { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.3); color: #a855f7; }
+        .flow-box.red { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); color: #dc2626; }
+        .flow-box.orange { background: rgba(249, 115, 22, 0.08); border: 1px solid rgba(249, 115, 22, 0.3); color: #ea580c; }
+        .flow-box.yellow { background: rgba(234, 179, 8, 0.08); border: 1px solid rgba(234, 179, 8, 0.3); color: #ca8a04; }
+        .flow-box.green { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3); color: #16a34a; }
+        .flow-box.blue { background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.3); color: #2563eb; }
+        .flow-box.purple { background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.3); color: #9333ea; }
         .flow-arrow { font-size: 1.4em; color: var(--text-muted); line-height: 1; }
         .flow-arrow-down { text-align: center; font-size: 1.4em; color: var(--text-muted); padding: 6px 0; }
         .timeline {
@@ -83,7 +83,7 @@
             top: 0;
             bottom: 0;
             width: 2px;
-            background: rgba(255, 255, 255, 0.1);
+            background: #e6dfd8;
         }
         .tl-item {
             position: relative;
@@ -97,18 +97,18 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            border: 2px solid #06b6d4;
+            border: 2px solid #155e75;
             background: var(--background);
         }
-        .tl-item.red::before { border-color: #ef4444; }
-        .tl-item.orange::before { border-color: #f97316; }
+        .tl-item.red::before { border-color: #dc2626; }
+        .tl-item.orange::before { border-color: #ea580c; }
         .tl-item .tl-date {
             font-size: 0.8em;
-            color: #06b6d4;
+            color: #0891b2;
             font-weight: 600;
         }
-        .tl-item.red .tl-date { color: #ef4444; }
-        .tl-item.orange .tl-date { color: #f97316; }
+        .tl-item.red .tl-date { color: #dc2626; }
+        .tl-item.orange .tl-date { color: #ea580c; }
         .tl-item .tl-text {
             font-size: 0.9em;
             color: var(--text-secondary);
@@ -124,15 +124,15 @@
         .signal-box {
             text-align: center;
             padding: 16px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #f5f0e8;
+            border: 1px solid #e6dfd8;
             border-radius: 10px;
             min-width: 180px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .signal-box:hover {
             transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.06);
+            background: #e8e0d2;
         }
         .signal-box .sig-name { font-weight: 700; margin-bottom: 8px; }
         .signal-box .sig-bits { font-size: 1.4em; font-weight: 800; }
@@ -149,14 +149,6 @@
     </style>
 </head>
 <body>
-    <div class="dynamic-bg">
-        <div class="gradient-orb orb-1"></div>
-        <div class="gradient-orb orb-2"></div>
-        <div class="gradient-orb orb-3"></div>
-        <div class="gradient-orb orb-4"></div>
-    </div>
-    <div class="gradient-overlay"></div>
-    <canvas id="particleCanvas" class="particle-canvas"></canvas>
 
     <div class="content-wrapper">
         <nav class="nav-blur sticky top-0 z-50">
@@ -181,19 +173,19 @@
 
                 <div class="flex flex-wrap justify-center gap-6 md:gap-8 mt-10">
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #ef4444;">+386%</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #dc2626;">+386%</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">2025年DRAM价格涨幅</div>
                     </div>
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #f97316;">+207%</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #ea580c;">+207%</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">2025年NAND价格涨幅</div>
                     </div>
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #eab308;">+150%</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #ca8a04;">+150%</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">DDR5服务器内存涨幅</div>
                     </div>
                     <div class="glass-effect card-hover rounded-xl p-4 md:p-6 min-w-[140px] md:min-w-[160px] cursor-default">
-                        <div class="text-2xl md:text-3xl font-bold" style="color: #a855f7;">3x</div>
+                        <div class="text-2xl md:text-3xl font-bold" style="color: #9333ea;">3x</div>
                         <div class="text-xs md:text-sm mt-1" style="color: var(--text-muted);">HBM晶圆消耗 vs DDR</div>
                     </div>
                 </div>
@@ -207,27 +199,27 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                         <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
                             <div class="text-3xl mb-3">🏭</div>
-                            <div class="font-bold text-lg mb-2" style="color: #3b82f6;">DDR</div>
+                            <div class="font-bold text-lg mb-2" style="color: #2563eb;">DDR</div>
                             <div class="text-sm mb-3" style="color: var(--text-secondary);">大仓库<br>容量大、性价比高<br>服务器/PC/手机的"内存"</div>
-                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">DDR5 · 51-102 GB/s</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(59, 130, 246, 0.08); color: #2563eb;">DDR5 · 51-102 GB/s</div>
                         </div>
                         <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
                             <div class="text-3xl mb-3">🚚</div>
-                            <div class="font-bold text-lg mb-2" style="color: #22c55e;">GDDR</div>
+                            <div class="font-bold text-lg mb-2" style="color: #16a34a;">GDDR</div>
                             <div class="text-sm mb-3" style="color: var(--text-secondary);">快递车<br>高吞吐、中等带宽<br>游戏显卡/推理GPU的"显存"</div>
-                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(34, 197, 94, 0.15); color: #22c55e;">GDDR7 · 1.5-2 TB/s</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(34, 197, 94, 0.08); color: #16a34a;">GDDR7 · 1.5-2 TB/s</div>
                         </div>
                         <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
                             <div class="text-3xl mb-3">🚀</div>
-                            <div class="font-bold text-lg mb-2" style="color: #a855f7;">HBM</div>
+                            <div class="font-bold text-lg mb-2" style="color: #9333ea;">HBM</div>
                             <div class="text-sm mb-3" style="color: var(--text-secondary);">VIP通道<br>超高带宽、超低功耗<br>AI训练/超算的"专用高速存储"</div>
-                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(168, 85, 247, 0.15); color: #a855f7;">HBM4 · 2 TB/s/堆栈</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(168, 85, 247, 0.08); color: #9333ea;">HBM4 · 2 TB/s/堆栈</div>
                         </div>
                         <div class="glass-effect card-hover rounded-xl p-5 text-center cursor-default">
                             <div class="text-3xl mb-3">💾</div>
-                            <div class="font-bold text-lg mb-2" style="color: #f97316;">NAND</div>
+                            <div class="font-bold text-lg mb-2" style="color: #ea580c;">NAND</div>
                             <div class="text-sm mb-3" style="color: var(--text-secondary);">保险柜<br>断电不丢、大容量<br>SSD/手机存储的"硬盘"</div>
-                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(249, 115, 22, 0.15); color: #f97316;">3D NAND · 300层</div>
+                            <div class="inline-block px-3 py-1 rounded-full text-xs" style="background: rgba(249, 115, 22, 0.08); color: #ea580c;">3D NAND · 300层</div>
                         </div>
                     </div>
 
@@ -294,20 +286,20 @@
                         <h3 class="text-lg font-semibold mb-4 gradient-text">GDDR 信号编码的三次飞跃</h3>
                         <div class="signal-diagram">
                             <div class="signal-box">
-                                <div class="sig-name" style="color: #3b82f6;">NRZ</div>
-                                <div class="sig-bits" style="color: #3b82f6;">1 bit/周期</div>
+                                <div class="sig-name" style="color: #2563eb;">NRZ</div>
+                                <div class="sig-bits" style="color: #2563eb;">1 bit/周期</div>
                                 <div class="sig-gen">GDDR5 / GDDR6</div>
                                 <div class="sig-note">传统二进制，成熟稳定</div>
                             </div>
                             <div class="signal-box">
-                                <div class="sig-name" style="color: #f97316;">PAM4</div>
-                                <div class="sig-bits" style="color: #f97316;">2 bit/周期</div>
+                                <div class="sig-name" style="color: #ea580c;">PAM4</div>
+                                <div class="sig-bits" style="color: #ea580c;">2 bit/周期</div>
                                 <div class="sig-gen">GDDR6X</div>
                                 <div class="sig-note">速率翻倍，但功耗高、抗噪差</div>
                             </div>
                             <div class="signal-box" style="border-color: rgba(34, 197, 94, 0.4);">
-                                <div class="sig-name" style="color: #22c55e;">PAM3</div>
-                                <div class="sig-bits" style="color: #22c55e;">1.5 bit/周期</div>
+                                <div class="sig-name" style="color: #16a34a;">PAM3</div>
+                                <div class="sig-bits" style="color: #16a34a;">1.5 bit/周期</div>
                                 <div class="sig-gen">GDDR7 ✅</div>
                                 <div class="sig-note">速率与功耗的最优平衡</div>
                             </div>
@@ -364,7 +356,7 @@
                         <div class="table-wrap">
                             <table>
                                 <tr>
-                                    <th></th><th style="color: #22c55e;">SLC</th><th style="color: #3b82f6;">MLC</th><th style="color: #f97316;">TLC</th><th style="color: #ef4444;">QLC</th>
+                                    <th></th><th style="color: #16a34a;">SLC</th><th style="color: #2563eb;">MLC</th><th style="color: #ea580c;">TLC</th><th style="color: #dc2626;">QLC</th>
                                 </tr>
                                 <tr>
                                     <td style="color: var(--text-primary); font-weight: 600;">每单元位数</td>
@@ -435,7 +427,7 @@
                 </section>
 
                 <section>
-                    <h2 class="text-2xl md:text-3xl font-bold section-title gradient-text" style="border-left-color: #06b6d4;">五、SSD 与 UFS：NAND 的两大终端形态</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title gradient-text" style="border-left-color: #0891b2;">五、SSD 与 UFS：NAND 的两大终端形态</h2>
                     <p class="mb-6" style="color: var(--text-secondary);">NAND 裸片不能直接用，需要加上控制器、缓存、接口协议，封装成终端产品。<strong style="color: var(--text-primary);">SSD 是电脑的硬盘，UFS 是手机的硬盘</strong>——它们共享 NAND 晶圆产能，所以 NAND 涨价两者一起涨。</p>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -470,13 +462,13 @@
                     <div class="glass-effect rounded-2xl p-6 md:p-8 mt-6">
                         <h3 class="text-lg font-semibold mb-4 gradient-text">💰 SSD/UFS 涨价实况：你感受到了吗？</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
-                                <div class="text-2xl font-bold" style="color: #ef4444;">+56%</div>
+                            <div class="text-center p-4 rounded-xl" style="background: #f5f0e8;">
+                                <div class="text-2xl font-bold" style="color: #dc2626;">+56%</div>
                                 <div class="text-sm mt-2" style="color: var(--text-muted);">SSD 平均涨幅（截至2026.1） <sup>㉑</sup></div>
                                 <div class="text-xs mt-1" style="color: var(--text-muted);">部分型号翻倍甚至三倍</div>
                             </div>
-                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
-                                <div class="text-2xl font-bold" style="color: #ef4444;">+300%</div>
+                            <div class="text-center p-4 rounded-xl" style="background: #f5f0e8;">
+                                <div class="text-2xl font-bold" style="color: #dc2626;">+300%</div>
                                 <div class="text-sm mt-2" style="color: var(--text-muted);">手机存储芯片现货涨幅（近3月） <sup>㉒</sup></div>
                                 <div class="text-xs mt-1" style="color: var(--text-muted);">单台手机成本涨 200-600 元</div>
                             </div>
@@ -550,7 +542,7 @@
                 </section>
 
                 <section>
-                    <h2 class="text-2xl md:text-3xl font-bold section-title gradient-text" style="border-left-color: #06b6d4;">七、GDDR 与 HBM：是竞争还是互补？</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold section-title gradient-text" style="border-left-color: #0891b2;">七、GDDR 与 HBM：是竞争还是互补？</h2>
                     <p class="mb-6" style="color: var(--text-secondary);">这是市场最关注的问题。<strong style="color: var(--text-primary);">答案是：在推理和边缘AI领域竞争，在高端训练领域互补。</strong></p>
 
                     <div class="glass-effect rounded-2xl p-6 md:p-8">
@@ -558,7 +550,7 @@
                         <div class="table-wrap">
                             <table>
                                 <tr>
-                                    <th></th><th style="color: #22c55e;">GDDR7</th><th style="color: #a855f7;">HBM3E</th>
+                                    <th></th><th style="color: #16a34a;">GDDR7</th><th style="color: #9333ea;">HBM3E</th>
                                 </tr>
                                 <tr>
                                     <td style="color: var(--text-primary); font-weight: 600;">单引脚速率</td>
@@ -625,9 +617,9 @@
                         <p class="text-xs mt-4" style="color: var(--text-muted);">数据来源：NVIDIA 官方规格 · RTX 5090 带宽 ~1.79 TB/s (28Gbps × 512-bit / 8) <sup>⑩</sup></p>
                     </div>
 
-                    <div class="chart-container">
+                    <div class="chart-container" style="height: 320px;">
                         <div class="chart-title">📊 各类显存带宽对比（单GPU）</div>
-                        <canvas id="bandwidthChart" height="280"></canvas>
+                        <canvas id="bandwidthChart" style="background:#efe9de"></canvas>
                         <p style="font-size: 0.78em; color: var(--text-muted); text-align: center; margin-top: 8px;">数据来源：DDR5 <sup>④</sup> · GDDR7 384/512位 <sup>⑤</sup> · HBM3E 单堆栈 <sup>⑥</sup> · HBM4 8堆栈 = 2 TB/s × 8 <sup>⑥</sup></p>
                     </div>
 
@@ -666,9 +658,9 @@
                         </div>
                     </div>
 
-                    <div class="chart-container">
+                    <div class="chart-container" style="height: 340px;">
                         <div class="chart-title">📊 存储芯片合约价走势（2025.9 = 100）</div>
-                        <canvas id="priceChart" height="300"></canvas>
+                        <canvas id="priceChart" style="background:#efe9de"></canvas>
                         <p style="font-size: 0.78em; color: var(--text-muted); text-align: center; margin-top: 8px;">数据来源：国家发改委价格监测中心 <sup>②</sup> · 2026 Q2E 基于 TrendForce 预测 <sup>⑦</sup> · 仅季度数据点，Q3=100 基准</p>
                     </div>
 
@@ -723,9 +715,9 @@
 
                     <div class="glass-effect card-hover rounded-2xl p-6 mt-6">
                         <h3 class="text-lg font-semibold mb-4 gradient-text">原因三：寡头垄断下的"减产保价"</h3>
-                        <div class="chart-container">
+                        <div class="chart-container" style="height: 300px;">
                             <div class="chart-title">📊 全球 DRAM 市占率——CR3 ≈ 94%</div>
-                            <canvas id="marketShareChart" height="260"></canvas>
+                            <canvas id="marketShareChart" style="background:#efe9de"></canvas>
                         </div>
                         <p style="color: var(--text-secondary); margin-top: 12px;">三星 + SK 海力士 + 美光垄断全球 90%+ 的 DRAM 产能 <sup>⑦</sup>。他们同时决定减产 DDR4，转产 HBM——这不是市场失灵，而是<strong style="color: var(--text-primary);">寡头操控供给的结构性行为</strong>。</p>
                     </div>
@@ -734,12 +726,12 @@
                         <h3 class="text-lg font-semibold mb-4 gradient-text">原因四：恐慌性囤货推波助澜</h3>
                         <p style="color: var(--text-secondary);">手机厂商（小米、vivo）、电脑厂商（联想、戴尔、惠普）、汽车电子厂商纷纷恐慌性备货，进一步加剧了短期供需失衡。</p>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
-                                <div class="text-2xl font-bold" style="color: #ef4444;">+500~1500元</div>
+                            <div class="text-center p-4 rounded-xl" style="background: #f5f0e8;">
+                                <div class="text-2xl font-bold" style="color: #dc2626;">+500~1500元</div>
                                 <div class="text-sm mt-2" style="color: var(--text-muted);">电脑涨价幅度 <sup>②</sup></div>
                             </div>
-                            <div class="text-center p-4 rounded-xl" style="background: rgba(255, 255, 255, 0.03);">
-                                <div class="text-2xl font-bold" style="color: #ef4444;">+300~500元</div>
+                            <div class="text-center p-4 rounded-xl" style="background: #f5f0e8;">
+                                <div class="text-2xl font-bold" style="color: #dc2626;">+300~500元</div>
                                 <div class="text-sm mt-2" style="color: var(--text-muted);">手机涨价幅度 <sup>②</sup></div>
                             </div>
                         </div>
@@ -776,11 +768,11 @@
                                 <div style="display: flex; align-items: flex-end; gap: 20px; justify-content: center;">
                                     <div style="text-align: center;">
                                         <div style="width: 80px; height: 40px; background: rgba(59, 130, 246, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em;">1x</div>
-                                        <div style="font-size: 0.82em; color: #3b82f6; margin-top: 6px;">DDR5</div>
+                                        <div style="font-size: 0.82em; color: #2563eb; margin-top: 6px;">DDR5</div>
                                     </div>
                                     <div style="text-align: center;">
                                         <div style="width: 80px; height: 160px; background: rgba(168, 85, 247, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em;">4x+</div>
-                                        <div style="font-size: 0.82em; color: #a855f7; margin-top: 6px;">HBM3E</div>
+                                        <div style="font-size: 0.82em; color: #9333ea; margin-top: 6px;">HBM3E</div>
                                     </div>
                                 </div>
                                 <div style="font-size: 0.78em; color: var(--text-muted); margin-top: 8px;">HBM3E 价格约为 DDR5 的 4 倍+ <sup>⑦</sup></div>
@@ -790,12 +782,12 @@
                                 <div style="font-size: 0.85em; color: var(--text-muted); margin-bottom: 8px;">2026 Q1</div>
                                 <div style="display: flex; align-items: flex-end; gap: 20px; justify-content: center;">
                                     <div style="text-align: center;">
-                                        <div style="width: 80px; height: 120px; background: rgba(59, 130, 246, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; color: #22c55e;">▲</div>
-                                        <div style="font-size: 0.82em; color: #3b82f6; margin-top: 6px;">DDR5</div>
+                                        <div style="width: 80px; height: 120px; background: rgba(59, 130, 246, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; color: #16a34a;">▲</div>
+                                        <div style="font-size: 0.82em; color: #2563eb; margin-top: 6px;">DDR5</div>
                                     </div>
                                     <div style="text-align: center;">
-                                        <div style="width: 80px; height: 100px; background: rgba(168, 85, 247, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; color: #ef4444;">▼</div>
-                                        <div style="font-size: 0.82em; color: #a855f7; margin-top: 6px;">HBM3E</div>
+                                        <div style="width: 80px; height: 100px; background: rgba(168, 85, 247, 0.7); border-radius: 6px 6px 0 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9em; color: #dc2626;">▼</div>
+                                        <div style="font-size: 0.82em; color: #9333ea; margin-top: 6px;">HBM3E</div>
                                     </div>
                                 </div>
                                 <div style="font-size: 0.78em; color: var(--text-muted); margin-top: 8px;">DDR5 获利反超 HBM3E <sup>⑦</sup></div>
@@ -827,14 +819,14 @@
                                 </tr>
                                 <tr>
                                     <td style="font-weight: 600; color: var(--text-primary);">2026 下半年</td>
-                                    <td style="color: #eab308;">趋稳/回调</td>
+                                    <td style="color: #ca8a04;">趋稳/回调</td>
                                     <td class="highlight">仍在涨</td>
                                     <td>DDR5 产能回流 <sup>⑦</sup></td>
                                 </tr>
                                 <tr>
                                     <td style="font-weight: 600; color: var(--text-primary);">2027</td>
-                                    <td style="color: #eab308;">高位盘整</td>
-                                    <td style="color: #eab308;">新增产能释放</td>
+                                    <td style="color: #ca8a04;">高位盘整</td>
+                                    <td style="color: #ca8a04;">新增产能释放</td>
                                     <td>NAND 新产能 2027 底释放 <sup>⑦</sup></td>
                                 </tr>
                             </table>
@@ -849,21 +841,21 @@
                                     <th>品类</th><th>企业</th><th>进展</th><th>全球市占</th>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight: 600; color: #3b82f6;">DDR</td>
+                                    <td style="font-weight: 600; color: #2563eb;">DDR</td>
                                     <td>长鑫存储</td>
-                                    <td style="color: #22c55e;">✅ 已量产 DDR4/DDR5</td>
+                                    <td style="color: #16a34a;">✅ 已量产 DDR4/DDR5</td>
                                     <td class="highlight-green">~6.5% <sup>⑦</sup></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight: 600; color: #22c55e;">NAND</td>
+                                    <td style="font-weight: 600; color: #16a34a;">NAND</td>
                                     <td>长江存储</td>
                                     <td>2026年Q1营收同比翻倍 <sup>⑯</sup>，全球市占超10%</td>
                                     <td class="highlight-green">~10-15% <sup>⑯</sup></td>
                                 </tr>
                                 <tr>
-                                    <td style="font-weight: 600; color: #a855f7;">HBM</td>
+                                    <td style="font-weight: 600; color: #9333ea;">HBM</td>
                                     <td>长鑫/兆易</td>
-                                    <td style="color: #eab308;">🔬 研发攻坚中</td>
+                                    <td style="color: #ca8a04;">🔬 研发攻坚中</td>
                                     <td class="highlight">~0%</td>
                                 </tr>
                             </table>
@@ -879,18 +871,18 @@
                     <div class="glass-effect rounded-2xl p-6 md:p-8" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(168, 85, 247, 0.08)); border-color: rgba(239, 68, 68, 0.3);">
                         <h3 class="text-xl font-bold text-center mb-6 gradient-text">总结：为什么存储芯片这么贵？</h3>
                         <div class="max-w-2xl mx-auto space-y-3" style="color: var(--text-secondary); font-size: 0.95em; line-height: 2;">
-                            <p><span style="color: #ef4444; font-weight: 700;">1️⃣</span> AI 算力爆发，服务器内存需求是传统的 8 倍 <sup>⑬</sup></p>
-                            <p><span style="color: #f97316; font-weight: 700;">2️⃣</span> HBM 吞噬 3 倍晶圆，先进产能被锁死 <sup>③</sup></p>
-                            <p><span style="color: #eab308; font-weight: 700;">3️⃣</span> 三大厂 CR3≈94%，寡头操控供给"弃低追高" <sup>⑦</sup></p>
-                            <p><span style="color: #22c55e; font-weight: 700;">4️⃣</span> 恐慌囤货推波助澜，短期供需失衡加剧</p>
-                            <p><span style="color: #06b6d4; font-weight: 700;">5️⃣</span> 服务器 NAND 需求暴增 40%-50%，SSD/UFS 遭溢出性涨价 <sup>㉒</sup></p>
+                            <p><span style="color: #dc2626; font-weight: 700;">1️⃣</span> AI 算力爆发，服务器内存需求是传统的 8 倍 <sup>⑬</sup></p>
+                            <p><span style="color: #ea580c; font-weight: 700;">2️⃣</span> HBM 吞噬 3 倍晶圆，先进产能被锁死 <sup>③</sup></p>
+                            <p><span style="color: #ca8a04; font-weight: 700;">3️⃣</span> 三大厂 CR3≈94%，寡头操控供给"弃低追高" <sup>⑦</sup></p>
+                            <p><span style="color: #16a34a; font-weight: 700;">4️⃣</span> 恐慌囤货推波助澜，短期供需失衡加剧</p>
+                            <p><span style="color: #0891b2; font-weight: 700;">5️⃣</span> 服务器 NAND 需求暴增 40%-50%，SSD/UFS 遭溢出性涨价 <sup>㉒</sup></p>
                             <p class="mt-6 font-semibold text-center" style="color: var(--text-primary);">本质不是"需求突然暴增"，而是"供给端被牢牢掌控"</p>
                         </div>
                     </div>
                 </section>
             </div>
 
-            <footer class="mt-20 pt-8" style="border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <footer class="mt-20 pt-8" style="border-top: 1px solid #e6dfd8;">
                 <div class="mb-8" style="max-width: 720px; margin-left: auto; margin-right: auto;">
                     <p style="font-weight: 600; margin-bottom: 12px; font-size: 0.9em;">📋 数据来源索引</p>
                     <div style="font-size: 0.82em; line-height: 2; color: var(--text-secondary); text-align: left;">
@@ -934,273 +926,131 @@
     </div>
 
     <script>
-        const canvas = document.getElementById('particleCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouse = { x: null, y: null, radius: 150 };
+        (function() {
+            const canvas = document.getElementById('bandwidthChart');
+            if (!canvas) return;
 
-        const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
+            // Destroy existing chart if any
+            const existing = Chart.getChart(canvas);
+            if (existing) existing.destroy();
 
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        const handleMouseMove = (e) => {
-            mouse.x = e.x;
-            mouse.y = e.y;
-        };
-
-        window.addEventListener('mousemove', handleMouseMove);
-
-        class Particle {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.size = Math.random() * 2 + 1;
-                this.baseX = x;
-                this.baseY = y;
-                this.density = Math.random() * 30 + 1;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-            }
-
-            draw() {
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            update() {
-                if (mouse.x && mouse.y) {
-                    let dx = mouse.x - this.x;
-                    let dy = mouse.y - this.y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-                    let forceDirectionX = dx / distance;
-                    let forceDirectionY = dy / distance;
-                    let maxDistance = mouse.radius;
-                    let force = (maxDistance - distance) / maxDistance;
-                    let directionX = forceDirectionX * force * this.density;
-                    let directionY = forceDirectionY * force * this.density;
-
-                    if (distance < mouse.radius) {
-                        this.x -= directionX;
-                        this.y -= directionY;
+            const ctx = canvas.getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['DDR5\n双通道', 'GDDR7\n384-bit', 'GDDR7\n512-bit', 'HBM3E\n单堆栈', 'HBM4\n8堆栈'],
+                    datasets: [{
+                        label: '带宽',
+                        data: [51.2, 1344, 1792, 1200, 12800],
+                        backgroundColor: [
+                            'rgba(100, 116, 139, 0.7)',
+                            'rgba(220, 38, 38, 0.7)',
+                            'rgba(220, 38, 38, 0.85)',
+                            'rgba(147, 51, 234, 0.7)',
+                            'rgba(139, 92, 246, 0.85)',
+                        ],
+                        borderColor: [
+                            'rgba(100, 116, 139, 1)',
+                            'rgba(220, 38, 38, 1)',
+                            'rgba(220, 38, 38, 1)',
+                            'rgba(147, 51, 234, 1)',
+                            'rgba(139, 92, 246, 1)',
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            type: 'logarithmic',
+                            title: { display: true, text: '带宽 (GB/s)', color: '#3d3d3a', font: { size: 11 } },
+                            ticks: {
+                                color: '#6c6a64',
+                                font: { size: 10 },
+                                maxTicksLimit: 5,
+                                callback: v => v >= 1000 ? (v/1000).toFixed(1) + 'k' : v
+                            },
+                            grid: { color: 'rgba(20,20,19,0.06)' }
+                        },
+                        x: {
+                            ticks: { color: '#3d3d3a', font: { size: 11 } },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: c => c.raw >= 1000 ? (c.raw/1000).toFixed(1) + ' TB/s' : c.raw + ' GB/s' } }
                     }
                 }
+            });
 
-                this.x += this.vx;
-                this.y += this.vy;
-
-                if (this.x > canvas.width || this.x < 0) this.vx *= -1;
-                if (this.y > canvas.height || this.y < 0) this.vy *= -1;
-
-                this.vx += (Math.random() - 0.5) * 0.02;
-                this.vy += (Math.random() - 0.5) * 0.02;
-
-                const maxSpeed = 1;
-                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-                if (speed > maxSpeed) {
-                    this.vx = (this.vx / speed) * maxSpeed;
-                    this.vy = (this.vy / speed) * maxSpeed;
-                }
-            }
-        }
-
-        const init = () => {
-            particles = [];
-            const numberOfParticles = (canvas.height * canvas.width) / 9000;
-            for (let i = 0; i < numberOfParticles; i++) {
-                const x = Math.random() * canvas.width;
-                const y = Math.random() * canvas.height;
-                particles.push(new Particle(x, y));
-            }
-        };
-
-        const connect = () => {
-            for (let a = 0; a < particles.length; a++) {
-                for (let b = a; b < particles.length; b++) {
-                    let dx = particles[a].x - particles[b].x;
-                    let dy = particles[a].y - particles[b].y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < 120) {
-                        let opacity = 1 - distance / 120;
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.3})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(particles[b].x, particles[b].y);
-                        ctx.stroke();
-                    }
-                }
-
-                if (mouse.x && mouse.y) {
-                    let dx = particles[a].x - mouse.x;
-                    let dy = particles[a].y - mouse.y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < 150) {
-                        let opacity = 1 - distance / 150;
-                        ctx.strokeStyle = `rgba(59, 130, 246, ${opacity * 0.5})`;
-                        ctx.lineWidth = 1.5;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.stroke();
-                    }
-                }
-            }
-        };
-
-        const animate = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].draw();
-                particles[i].update();
-            }
-            connect();
-
-            requestAnimationFrame(animate);
-        };
-
-        init();
-        animate();
-
-        const bwCtx = document.getElementById('bandwidthChart').getContext('2d');
-        new Chart(bwCtx, {
-            type: 'bar',
-            data: {
-                labels: ['DDR5\n(单通道)', 'GDDR7\n(384位)', 'GDDR7\n(512位)', 'HBM3E\n(单堆栈)', 'HBM3E\n(4堆栈)', 'HBM4\n(8堆栈)'],
-                datasets: [{
-                    label: '带宽 (TB/s)',
-                    data: [0.1, 1.5, 2.0, 1.18, 4.72, 16],
-                    backgroundColor: [
-                        'rgba(59,130,246,0.7)',
-                        'rgba(34,197,94,0.7)',
-                        'rgba(34,197,94,0.7)',
-                        'rgba(168,85,247,0.7)',
-                        'rgba(168,85,247,0.7)',
-                        'rgba(168,85,247,0.7)'
-                    ],
-                    borderColor: [
-                        'rgba(59,130,246,1)',
-                        'rgba(34,197,94,1)',
-                        'rgba(34,197,94,1)',
-                        'rgba(168,85,247,1)',
-                        'rgba(168,85,247,1)',
-                        'rgba(168,85,247,1)'
-                    ],
-                    borderWidth: 1,
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: function(ctx) { return ctx.parsed.y + ' TB/s'; }
+            // --- Price trend chart ---
+            const priceCanvas = document.getElementById('priceChart');
+            if (priceCanvas) {
+                const existing = Chart.getChart(priceCanvas);
+                if (existing) existing.destroy();
+                const pctx = priceCanvas.getContext('2d');
+                new Chart(pctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2025Q3', '2025Q4', '2026Q1', '2026Q2E'],
+                        datasets: [
+                            { label: 'DDR5', data: [100, 145, 210, 280], borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.1)', tension: 0.3, fill: true },
+                            { label: 'DDR4', data: [100, 130, 175, 220], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', tension: 0.3, fill: true },
+                            { label: 'HBM3E', data: [100, 120, 155, 180], borderColor: '#9333ea', backgroundColor: 'rgba(147,51,234,0.1)', tension: 0.3, fill: true },
+                            { label: 'NAND 256Gb', data: [100, 125, 160, 195], borderColor: '#ea580c', backgroundColor: 'rgba(234,88,12,0.1)', tension: 0.3, fill: true },
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                title: { display: true, text: '合约价指数 (Q3=100)', color: '#3d3d3a', font: { size: 11 } },
+                                ticks: { color: '#6c6a64', font: { size: 10 } },
+                                grid: { color: 'rgba(20,20,19,0.06)' }
+                            },
+                            x: { ticks: { color: '#3d3d3a', font: { size: 10 } }, grid: { display: false } }
+                        },
+                        plugins: {
+                            legend: { labels: { color: '#3d3d3a', font: { size: 11 }, usePointStyle: true, pointStyleWidth: 8 } },
+                            tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.raw } }
                         }
                     }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        title: { display: true, text: '带宽 (TB/s)', color: '#9ca3af' },
-                        ticks: { color: '#9ca3af' },
-                        grid: { color: 'rgba(255,255,255,0.05)' }
-                    },
-                    x: {
-                        ticks: { color: '#9ca3af', font: { size: 11 } },
-                        grid: { display: false }
-                    }
-                }
+                });
             }
-        });
 
-        const priceCtx = document.getElementById('priceChart').getContext('2d');
-        new Chart(priceCtx, {
-            type: 'line',
-            data: {
-                labels: ['2025 Q3', '2025 Q4', '2026 Q1', '2026 Q2E'],
-                datasets: [
-                    {
-                        label: 'DRAM (DDR4 8Gb)',
-                        data: [100, 148, 200, 220],
-                        borderColor: 'rgba(239,68,68,1)',
-                        backgroundColor: 'rgba(239,68,68,0.1)',
-                        fill: true,
-                        tension: 0.3,
-                        pointRadius: 6,
-                        pointBackgroundColor: 'rgba(239,68,68,1)'
+            // --- Market share chart ---
+            const shareCanvas = document.getElementById('marketShareChart');
+            if (shareCanvas) {
+                const existing = Chart.getChart(shareCanvas);
+                if (existing) existing.destroy();
+                const sctx = shareCanvas.getContext('2d');
+                new Chart(sctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['三星', 'SK 海力士', '美光', '其他'],
+                        datasets: [{
+                            data: [42, 34, 18, 6],
+                            backgroundColor: ['rgba(37,99,235,0.8)', 'rgba(220,38,38,0.8)', 'rgba(234,88,12,0.8)', 'rgba(148,163,184,0.6)'],
+                            borderColor: '#faf9f5',
+                            borderWidth: 2,
+                        }]
                     },
-                    {
-                        label: 'NAND (128Gb MLC)',
-                        data: [100, 195, 270, 340],
-                        borderColor: 'rgba(249,115,22,1)',
-                        backgroundColor: 'rgba(249,115,22,0.1)',
-                        fill: true,
-                        tension: 0.3,
-                        pointRadius: 6,
-                        pointBackgroundColor: 'rgba(249,115,22,1)'
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { labels: { color: '#3d3d3a', font: { size: 11 }, usePointStyle: true, pointStyleWidth: 8 } },
+                            tooltip: { callbacks: { label: c => c.label + ': ' + c.raw + '%' } }
+                        }
                     }
-                ]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        position: 'top',
-                        labels: { color: '#9ca3af', usePointStyle: true, padding: 20 }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: false,
-                        title: { display: true, text: '合约价指数（2025 Q3 = 100）', color: '#9ca3af' },
-                        ticks: { color: '#9ca3af' },
-                        grid: { color: 'rgba(255,255,255,0.05)' }
-                    },
-                    x: {
-                        ticks: { color: '#9ca3af' },
-                        grid: { color: 'rgba(255,255,255,0.05)' }
-                    }
-                }
+                });
             }
-        });
-
-        const msCtx = document.getElementById('marketShareChart').getContext('2d');
-        new Chart(msCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['SK海力士 38.7%', '三星 33%', '美光 22%', '长鑫存储 6.5%'],
-                datasets: [{
-                    data: [38.7, 33, 22, 6.5],
-                    backgroundColor: [
-                        'rgba(168,85,247,0.8)',
-                        'rgba(59,130,246,0.8)',
-                        'rgba(249,115,22,0.8)',
-                        'rgba(34,197,94,0.8)'
-                    ],
-                    borderColor: 'rgba(10,14,23,1)',
-                    borderWidth: 3
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        position: 'right',
-                        labels: { color: '#9ca3af', padding: 16, font: { size: 12 } }
-                    }
-                }
-            }
-        });
+        })();
     </script>
 </body>
 </html>
