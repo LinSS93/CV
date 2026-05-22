@@ -26,18 +26,18 @@
         }
         
         :root {
-            --background: #000000;
-            --foreground: #ffffff;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(255, 255, 255, 0.1);
-            --text-primary: #ffffff;
-            --text-secondary: #4b5563;
-            --text-muted: #4b5563;
+            --background: #faf9f5;
+            --foreground: #141413;
+            --card-bg: #efe9de;
+            --card-border: #e6dfd8;
+            --text-primary: #141413;
+            --text-secondary: #3d3d3a;
+            --text-muted: #6c6a64;
         }
 
         body {
-            background: #000000;
-            color: #ffffff;
+            background: #faf9f5;
+            color: #141413;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
                 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
                 sans-serif;
@@ -79,26 +79,23 @@
         }
 
         .card-hover:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(20, 20, 19, 0.08);
+            border-color: #cc785c;
         }
 
         .glass-effect {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #efe9de;
+            border: 1px solid #e6dfd8;
         }
 
         .glass-effect:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.15);
+            background: #e8e0d2;
+            border-color: #cc785c;
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 50%, #ffffff 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: #141413;
         }
 
         .scroll-indicator {
@@ -106,10 +103,10 @@
         }
 
         .nav-blur {
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(250, 249, 245, 0.9);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid #e6dfd8;
         }
 
         .nav-link {
@@ -123,8 +120,8 @@
             bottom: -4px;
             left: 0;
             width: 0;
-            height: 1px;
-            background: linear-gradient(90deg, #666, #999);
+            height: 2px;
+            background: #cc785c;
             transition: width 0.3s ease;
         }
 
@@ -133,106 +130,10 @@
         }
 
         .nav-link:hover {
-            color: #fff;
+            color: #cc785c;
         }
 
-        /* 动态背景效果 */
-        .dynamic-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .gradient-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.3;
-            animation: floatOrb 20s ease-in-out infinite;
-        }
-
-        .orb-1 {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
-            top: -200px;
-            left: -200px;
-            animation-delay: 0s;
-        }
-
-        .orb-2 {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
-            bottom: -150px;
-            right: -150px;
-            animation-delay: -5s;
-        }
-
-        .orb-3 {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, transparent 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation-delay: -10s;
-        }
-
-        .orb-4 {
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(34, 197, 94, 0.15) 0%, transparent 70%);
-            bottom: 20%;
-            left: 10%;
-            animation-delay: -15s;
-        }
-
-        @keyframes floatOrb {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            25% {
-                transform: translate(50px, 50px) scale(1.1);
-            }
-            50% {
-                transform: translate(0, 100px) scale(1);
-            }
-            75% {
-                transform: translate(-50px, 50px) scale(0.9);
-            }
-        }
-
-        /* 渐变叠加 */
-        .gradient-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(ellipse at top left, transparent 0%, rgba(0, 0, 0, 0.3) 100%),
-                radial-gradient(ellipse at bottom right, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        /* 粒子画布 */
-        .particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 3;
-        }
-    </style>
+        </style>
 </head>
 <body>
     <div id="root"></div>
@@ -350,10 +251,10 @@
                         </div>
                         {images.length > 1 && (
                             <>
-                                <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-black/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10">
+                                <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#faf9f5]/50 border border-[#e6dfd8] flex items-center justify-center text-[#141413]/60 hover:text-[#141413] hover:bg-[#faf9f5]/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10">
                                     <iconify-icon icon="material-symbols:chevron-left" style={{fontSize: "16px"}}></iconify-icon>
                                 </button>
-                                <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-black/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10">
+                                <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#faf9f5]/50 border border-[#e6dfd8] flex items-center justify-center text-[#141413]/60 hover:text-[#141413] hover:bg-[#faf9f5]/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10">
                                     <iconify-icon icon="material-symbols:chevron-right" style={{fontSize: "16px"}}></iconify-icon>
                                 </button>
                                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
@@ -364,7 +265,7 @@
                                                 e.stopPropagation();
                                                 if (i !== current && nextIdx === null) go(i > current ? 1 : -1);
                                             }}
-                                            className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-white scale-110' : 'bg-white/30 hover:bg-white/50'}`}
+                                            className={`w-2 h-2 rounded-full transition-all ${i === current ? 'bg-white scale-110' : 'bg-white/30 hover:bg-[#e8e0d2]0'}`}
                                         />
                                     ))}
                                 </div>
@@ -374,10 +275,10 @@
 
                     {/* Lightbox */}
                     {lightbox && ReactDOM.createPortal(
-                        <div className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center" onClick={() => setLightbox(false)}>
+                        <div className="fixed inset-0 z-[9999] bg-[#faf9f5]/95 flex items-center justify-center" onClick={() => setLightbox(false)}>
                             <button
                                 onClick={() => setLightbox(false)}
-                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all z-10"
+                                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 border border-[#cc785c] flex items-center justify-center text-[#141413] hover:bg-white/20 transition-all z-10"
                             >
                                 <iconify-icon icon="material-symbols:close" style={{fontSize: "24px"}}></iconify-icon>
                             </button>
@@ -422,7 +323,7 @@
                         </motion.h1>
 
                         <motion.p
-                            className="text-lg md:text-xl lg:text-2xl text-gray-400 font-bold mb-4 tracking-wide max-w-3xl mx-auto"
+                            className="text-lg md:text-xl lg:text-2xl text-[#3d3d3a] font-bold mb-4 tracking-wide max-w-3xl mx-auto"
                             initial={{ opacity: 0, y: 20 }}
                             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.8, delay: 0.4 }}
@@ -431,7 +332,7 @@
                         </motion.p>
                         
                         <motion.p
-                            className="text-lg md:text-xl lg:text-2xl text-gray-400 font-bold mb-4 tracking-wide max-w-3xl mx-auto"
+                            className="text-lg md:text-xl lg:text-2xl text-[#3d3d3a] font-bold mb-4 tracking-wide max-w-3xl mx-auto"
                             initial={{ opacity: 0, y: 20 }}
                             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.8, delay: 0.5 }}
@@ -440,7 +341,7 @@
                         </motion.p>
 
                         <motion.p
-                            className="text-lg md:text-xl lg:text-2xl text-gray-400 font-bold mb-12 tracking-wide max-w-3xl mx-auto"
+                            className="text-lg md:text-xl lg:text-2xl text-[#3d3d3a] font-bold mb-12 tracking-wide max-w-3xl mx-auto"
                             initial={{ opacity: 0, y: 20 }}
                             animate={isLoaded ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.8, delay: 0.6 }}
@@ -449,14 +350,14 @@
                         </motion.p>
 
                         <motion.div
-                            className="flex items-center justify-center gap-4 text-gray-600"
+                            className="flex items-center justify-center gap-4 text-[#3d3d3a]"
                             initial={{ opacity: 0 }}
                             animate={isLoaded ? { opacity: 1 } : {}}
                             transition={{ duration: 0.8, delay: 0.6 }}
                         >
-                            <div className="w-16 h-[1px] bg-gradient-to-r from-transparent to-gray-700" />
+                            <div className="w-16 h-[1px] bg-gradient-to-r from-[#faf9f5] to-[#3d3d3a]" />
                             <span className="text-sm uppercase tracking-[0.3em]">上滑展开简历</span>
-                            <div className="w-16 h-[1px] bg-gradient-to-l from-transparent to-gray-700" />
+                            <div className="w-16 h-[1px] bg-gradient-to-l from-[#faf9f5] to-[#3d3d3a]" />
                         </motion.div>
                     </motion.div>
 
@@ -466,7 +367,7 @@
                         animate={isLoaded ? { opacity: 1 } : {}}
                         transition={{ duration: 0.8, delay: 0.8 }}
                     >
-                        <span style={{ color: "#374151" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:keyboard-arrow-down" style={{ fontSize: "32px" }}></iconify-icon></span>
+                        <span style={{ color: "#141413" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:keyboard-arrow-down" style={{ fontSize: "32px" }}></iconify-icon></span>
                     </motion.div>
                 </section>
             );
@@ -492,9 +393,9 @@
                         {/* 核心优势介绍卡片 */}
                         <Card delay={0.1} className="lg:col-span-2 mb-12">
                             <div className="flex items-start gap-6">
-                                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 flex items-center justify-center flex-shrink-0">
-                                    <span style={{ color: "#06b6d4" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bolt" style={{ fontSize: "32px" }}></iconify-icon></span>                                </div>
-                                <div className="text-base md:text-lg text-gray-400 leading-relaxed pt-2 space-y-3">
+                                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-400 flex items-center justify-center flex-shrink-0">
+                                    <span style={{ color: "#155e75" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bolt" style={{ fontSize: "32px" }}></iconify-icon></span>                                </div>
+                                <div className="text-base md:text-lg text-[#3d3d3a] leading-relaxed pt-2 space-y-3">
                                     <p>拥有10年+数据分析与销售运营经验，深耕"区域目标拆解-销售策略制定-执行落地"全链路。在斗米优聘期间负责川渝云贵4省销售业务数据分析与目标管理，累计输出定期报表500余份、专项分析80余份，具备丰富的区域销售运营实战经验。</p>
                                     <p>在贝壳找房主导人力成本优化项目，通过数据建模与跨部门协同，为公司节省约5400万元人力成本。累计输出专题分析报告与定期报表900余份，规范指标150余个，具备丰富的SOP流程建设经验。</p>
                                     <p>精通Excel、Power BI等数据工具，擅长将数据洞察转化为可执行的销售策略与品类优化方案。对电子消费品行业有持续关注，长期跟踪半导体、消费电子赛道投资机会，熟悉行业动态与市场趋势。</p>
@@ -521,31 +422,31 @@
                                     <div className="flex flex-col lg:flex-row gap-8">
                                         <div className="lg:w-1/3 mb-6">
                                             <div className="flex items-center gap-4 mb-4">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-orange-500/20 border border-yellow-500/30 flex items-center justify-center">
-                                                    <span style={{ color: "#eab308" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:storefront" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-50 to-orange-50 border border-yellow-500 flex items-center justify-center">
+                                                    <span style={{ color: "#854d0e" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:storefront" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
                                                 <div>
-                                                    <span className="text-sm text-gray-500 block">2022.07 - 至今</span>
-                                                    <h4 className="text-xl font-bold text-gray-400 leading-tight">咖啡店合伙人兼运营负责人<br/>股票投资人</h4>
+                                                    <span className="text-sm text-[#3d3d3a] block">2022.07 - 至今</span>
+                                                    <h4 className="text-xl font-bold text-[#3d3d3a] leading-tight">咖啡店合伙人兼运营负责人<br/>股票投资人</h4>
                                                 </div>
                                             </div>
                                             <div className="flex flex-wrap gap-3">
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/30 text-sm text-green-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800">
                                                     金融投资人
                                                 </span>
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-sm text-yellow-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800">
                                                     咖啡店合伙人
                                                 </span>
                                             </div>
                                         </div>
                                         <div className="lg:w-2/3">
-                                            <div className="space-y-4 text-base text-gray-400">
+                                            <div className="space-y-4 text-base text-[#3d3d3a]">
                                                 <div>
-                                                    <p className="text-gray-500 text-sm mb-1 font-semibold">市场洞察与行业研究</p>
-                                                    <p className="text-gray-400">• 持续跟踪消费电子、半导体存储赛道，深度研究企业财报与行业动态，运用AI工具快速提取核心财务指标与市场趋势，形成对电子消费品市场的敏锐洞察力，为品类运营提供市场判断依据。</p>
+                                                    <p className="text-[#3d3d3a] text-sm mb-1 font-semibold">市场洞察与行业研究</p>
+                                                    <p className="text-[#3d3d3a]">• 持续跟踪消费电子、半导体存储赛道，深度研究企业财报与行业动态，运用AI工具快速提取核心财务指标与市场趋势，形成对电子消费品市场的敏锐洞察力，为品类运营提供市场判断依据。</p>
                                                 </div>
                                                 <div>
-                                                    <p className="text-gray-500 text-sm mb-1 font-semibold">品类全生命周期管理</p>
-                                                    <p className="text-gray-400">• 投资成立"早咖夜酒"模式门店，负责品类运营全流程。从新品导入期的市场调研与选品定价，到成长期的主推策略与展陈优化，成熟期的销量最大化与库存精细化管理，再到退市期的汰换决策，实操产品全生命周期管理。搭建经营数据模型，盘点营收、畅销单品排名、时段客流占比及成本结构，形成日常经营报表，以数据驱动调整产品推单策略、进货备料与定价方案，实现门店持续盈利。</p>
+                                                    <p className="text-[#3d3d3a] text-sm mb-1 font-semibold">品类全生命周期管理</p>
+                                                    <p className="text-[#3d3d3a]">• 投资成立"早咖夜酒"模式门店，负责品类运营全流程。从新品导入期的市场调研与选品定价，到成长期的主推策略与展陈优化，成熟期的销量最大化与库存精细化管理，再到退市期的汰换决策，实操产品全生命周期管理。搭建经营数据模型，盘点营收、畅销单品排名、时段客流占比及成本结构，形成日常经营报表，以数据驱动调整产品推单策略、进货备料与定价方案，实现门店持续盈利。</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -557,52 +458,52 @@
                                     <div className="flex flex-col lg:flex-row gap-8">
                                         <div className="lg:w-1/3 mb-6">
                                             <div className="flex items-center gap-4 mb-4">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-500/20 border border-red-500/30 flex items-center justify-center">
-                                                    <span style={{ color: "#ef4444" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:apartment" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-red-50 to-orange-50 border border-red-500 flex items-center justify-center">
+                                                    <span style={{ color: "#991b1b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:apartment" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
                                                 <div>
-                                                    <span className="text-sm text-gray-500 block">2020.05 - 2022.06</span>
-                                                    <h4 className="text-xl font-bold text-gray-400">贝壳找房</h4>
+                                                    <span className="text-sm text-[#3d3d3a] block">2020.05 - 2022.06</span>
+                                                    <h4 className="text-xl font-bold text-[#3d3d3a]">贝壳找房</h4>
                                                 </div>
                                             </div>
-                                            <div className="space-y-2 text-sm text-gray-500 mb-4">
+                                            <div className="space-y-2 text-sm text-[#3d3d3a] mb-4">
                                                 <div className="flex items-center gap-2">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0"></span>
-                                                    <span>2020.05 - 2021.08 <span className="text-gray-400">HRSSC 数据分析专员</span> <span className="text-red-400/80 text-xs">绩效 A+/绩优</span></span>
+                                                    <span>2020.05 - 2021.08 <span className="text-[#3d3d3a]">HRSSC 数据分析专员</span> <span className="text-red-800/80 text-xs">绩效 A+/绩优</span></span>
                                                 </div>
                                                 <div className="flex items-center gap-2">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0"></span>
-                                                    <span>2021.08 - 2022.03 <span className="text-gray-400">人力策略部 高级策略专员</span> <span className="text-orange-400/80 text-xs">绩效 3.75/绩优</span></span>
+                                                    <span>2021.08 - 2022.03 <span className="text-[#3d3d3a]">人力策略部 高级策略专员</span> <span className="text-orange-800/80 text-xs">绩效 3.75/绩优</span></span>
                                                 </div>
                                                 <div className="flex items-center gap-2">
                                                     <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span>
-                                                    <span>2022.04 - 2022.06 <span className="text-gray-400">薪酬绩效部 高级薪酬专员</span></span>
+                                                    <span>2022.04 - 2022.06 <span className="text-[#3d3d3a]">薪酬绩效部 高级薪酬专员</span></span>
                                                 </div>
                                             </div>
                                             <div className="flex flex-wrap gap-3">
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-sm text-red-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800">
                                                     跨部门协同
                                                 </span>
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm text-cyan-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800">
                                                     人力数据分析
                                                 </span>
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-sm text-purple-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800">
                                                     SOP建设
                                                 </span>
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-sm text-blue-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800">
                                                     数据基建
                                                 </span>
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-sm text-yellow-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800">
                                                     薪酬绩效
                                                 </span>
                                             </div>
                                         </div>
                                         <div className="lg:w-2/3">
-                                            <div className="space-y-4 text-base text-gray-400">
-                                                <p className="text-gray-400">• <strong className="text-gray-400">主导《降低链家经纪人流失率》项目（跨部门协同推进销售策略）：</strong>针对高峰期达12.0%的经纪人流失率，通过描述性分析、相关性分析与生存分析，构建流失预警模型，识别出新人高流失为核心痛点。对接总部招聘运营部门与区域销售部门，协同优化招聘画像与渠道策略；与业务策略及薪酬绩效部协作，调整激励机制与薪酬制度，推动销售政策在区域的落地执行。最终使流失率从12.0%降低至4.5%，累计减少流失约4500人，节省人力成本约5400万元。</p>
-                                                <p className="text-gray-400">• <strong className="text-gray-400">管理《人力指标库》项目（SOP流程建设）：</strong>为解决跨部门指标口径不一、沟通成本高的问题，主导建立统一的指标管理SOP，规范指标的新增、修改、作废流程，实现总部政策到各区域的高效传达与标准化执行。共规范化指标150余个，将指标使用正确率从60%提升至95%，显著提升跨部门协同效率与数据决策准确性。</p>
-                                                <p className="text-gray-400">• <strong className="text-gray-400">招聘运营与人才数据分析：</strong>定期输出招聘计划、人员品质、人员流失、人工成本等专题分析报告与定期报表900余份，发现并提出核心问题与解决方案，推动人员合理配置，具备丰富的招聘运营数据分析经验。</p>
-                                                <p className="text-gray-400">• <strong className="text-gray-400">数据基建与可视化报表建设：</strong>负责搭建并维护Power BI Report Server可视化看板与MySQL数据库，维护底表23张、线上报表12张。实现报表线上化、可视化、数据即时生成，快速响应业务部门数据需求，将区域数据获取效率提升3倍以上。</p>
-                                                <p className="text-gray-400">• <strong className="text-gray-400">销售激励方案设计与薪酬绩效管理：</strong>负责贝联CA（Customer Associate）的薪酬绩效核算，覆盖CA约300余人。响应业务变化及时调整薪酬绩效方案，将CR值控制在1.2~0.8以内。3次在一周内完成薪酬绩效方案的测算与确认。通过企业微信搭建CA工资明细查询系统，提成无争议率100%。</p>
+                                            <div className="space-y-4 text-base text-[#3d3d3a]">
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">主导《降低链家经纪人流失率》项目（跨部门协同推进销售策略）：</strong>针对高峰期达12.0%的经纪人流失率，通过描述性分析、相关性分析与生存分析，构建流失预警模型，识别出新人高流失为核心痛点。对接总部招聘运营部门与区域销售部门，协同优化招聘画像与渠道策略；与业务策略及薪酬绩效部协作，调整激励机制与薪酬制度，推动销售政策在区域的落地执行。最终使流失率从12.0%降低至4.5%，累计减少流失约4500人，节省人力成本约5400万元。</p>
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">管理《人力指标库》项目（SOP流程建设）：</strong>为解决跨部门指标口径不一、沟通成本高的问题，主导建立统一的指标管理SOP，规范指标的新增、修改、作废流程，实现总部政策到各区域的高效传达与标准化执行。共规范化指标150余个，将指标使用正确率从60%提升至95%，显著提升跨部门协同效率与数据决策准确性。</p>
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">招聘运营与人才数据分析：</strong>定期输出招聘计划、人员品质、人员流失、人工成本等专题分析报告与定期报表900余份，发现并提出核心问题与解决方案，推动人员合理配置，具备丰富的招聘运营数据分析经验。</p>
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">数据基建与可视化报表建设：</strong>负责搭建并维护Power BI Report Server可视化看板与MySQL数据库，维护底表23张、线上报表12张。实现报表线上化、可视化、数据即时生成，快速响应业务部门数据需求，将区域数据获取效率提升3倍以上。</p>
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">销售激励方案设计与薪酬绩效管理：</strong>负责贝联CA（Customer Associate）的薪酬绩效核算，覆盖CA约300余人。响应业务变化及时调整薪酬绩效方案，将CR值控制在1.2~0.8以内。3次在一周内完成薪酬绩效方案的测算与确认。通过企业微信搭建CA工资明细查询系统，提成无争议率100%。</p>
                                             </div>
                                         </div>
                                     </div>
@@ -613,26 +514,26 @@
                                     <div className="flex flex-col lg:flex-row gap-8">
                                         <div className="lg:w-1/3 mb-6">
                                             <div className="flex items-center gap-4 mb-4">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center">
-                                                    <span style={{ color: "#a855f7" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center">
+                                                    <span style={{ color: "#6b21a8" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
                                                 <div>
-                                                    <span className="text-sm text-gray-500 block">2018.09 - 2020.04</span>
-                                                    <h4 className="text-xl font-bold text-gray-400">斗米优聘</h4>
+                                                    <span className="text-sm text-[#3d3d3a] block">2018.09 - 2020.04</span>
+                                                    <h4 className="text-xl font-bold text-[#3d3d3a]">斗米优聘</h4>
                                                 </div>
                                             </div>
                                             <div className="flex flex-wrap gap-3">
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-sm text-purple-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800">
                                                     区域销售运营专员
                                                 </span>
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm text-cyan-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800">
                                                     销售漏斗优化
                                                 </span>
                                             </div>
                                         </div>
                                         <div className="lg:w-2/3">
-                                            <div className="space-y-4 text-base text-gray-400">
-                                                <p className="text-gray-400">• <strong className="text-gray-400">区域销售目标管理与策略制定：</strong>负责川渝云贵4省市的销售业务数据分析与目标管理。对接总部销售运营部门，传达及落地执行总部销售政策，设定区域销售目标与销售计划。输出销售日报、周报、月报，输出产品销售情况专项分析，协助区域总经理拆解业务目标。累计输出定期报表500余份，专项分析80余份，精准预测区域市场情况并制定合理销售策略。</p>
-                                                <p className="text-gray-400">• <strong className="text-gray-400">人员培训与销售效能提升：</strong>通过对销售漏斗关键环节进行数据诊断分析，识别薄弱点。推动产品主推策略优化，协助培训导师针对性设计并实施12期培训，并输出学员业务能力报表以监控培训效果，有效提升销售团队工作效率与业绩达成。</p>
+                                            <div className="space-y-4 text-base text-[#3d3d3a]">
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">区域销售目标管理与策略制定：</strong>负责川渝云贵4省市的销售业务数据分析与目标管理。对接总部销售运营部门，传达及落地执行总部销售政策，设定区域销售目标与销售计划。输出销售日报、周报、月报，输出产品销售情况专项分析，协助区域总经理拆解业务目标。累计输出定期报表500余份，专项分析80余份，精准预测区域市场情况并制定合理销售策略。</p>
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">人员培训与销售效能提升：</strong>通过对销售漏斗关键环节进行数据诊断分析，识别薄弱点。推动产品主推策略优化，协助培训导师针对性设计并实施12期培训，并输出学员业务能力报表以监控培训效果，有效提升销售团队工作效率与业绩达成。</p>
                                             </div>
                                         </div>
                                     </div>
@@ -643,26 +544,26 @@
                                     <div className="flex flex-col lg:flex-row gap-8">
                                         <div className="lg:w-1/3 mb-6">
                                             <div className="flex items-center gap-4 mb-4">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 flex items-center justify-center">
-                                                    <span style={{ color: "#3b82f6" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:payments" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-500 flex items-center justify-center">
+                                                    <span style={{ color: "#1e40af" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:payments" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
                                                 <div>
-                                                    <span className="text-sm text-gray-500 block">2016.08 - 2018.08</span>
-                                                    <h4 className="text-xl font-bold text-gray-400">有利网</h4>
+                                                    <span className="text-sm text-[#3d3d3a] block">2016.08 - 2018.08</span>
+                                                    <h4 className="text-xl font-bold text-[#3d3d3a]">有利网</h4>
                                                 </div>
                                             </div>
                                             <div className="flex flex-wrap gap-3">
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-sm text-blue-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800">
                                                     业务数据分析专员
                                                 </span>
-                                                <span className="inline-block px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/30 text-sm text-green-300">
+                                                <span className="inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800">
                                                     风控预警
                                                 </span>
                                             </div>
                                         </div>
                                         <div className="lg:w-2/3">
-                                            <div className="space-y-4 text-base text-gray-400">
-                                                <p className="text-gray-400">• <strong className="text-gray-400">业务健康度监控与市场预测分析：</strong>负责全国放款与还款情况的深度分析，每日、每月输出监控报告，实时追踪各省市目标完成进度，精准预测市场动态与客户行为变化，为策略调整提供数据支撑。</p>
-                                                <p className="text-gray-400">• <strong className="text-gray-400">数据可视化与产品策略建议：</strong>利用Power BI可视化关键风险指标的变化趋势，为新产品设计与产品全生命周期管理提供数据支持与策略建议。</p>
+                                            <div className="space-y-4 text-base text-[#3d3d3a]">
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">业务健康度监控与市场预测分析：</strong>负责全国放款与还款情况的深度分析，每日、每月输出监控报告，实时追踪各省市目标完成进度，精准预测市场动态与客户行为变化，为策略调整提供数据支撑。</p>
+                                                <p className="text-[#3d3d3a]">• <strong className="text-[#3d3d3a]">数据可视化与产品策略建议：</strong>利用Power BI可视化关键风险指标的变化趋势，为新产品设计与产品全生命周期管理提供数据支持与策略建议。</p>
                                             </div>
                                         </div>
                                     </div>
@@ -690,42 +591,42 @@
                             <Card className="md:col-span-2" delay={0.1}>
                                 <div className="flex flex-col h-full">
                                     <div className="flex items-center gap-4 mb-4">
-                                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-red-500/20 to-orange-500/20 border border-red-500/30 flex items-center justify-center flex-shrink-0">
-                                            <span style={{ color: "#ef4444" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:trending-down" style={{ fontSize: "28px" }}></iconify-icon></span>
+                                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-red-50 to-orange-50 border border-red-500 flex items-center justify-center flex-shrink-0">
+                                            <span style={{ color: "#991b1b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:trending-down" style={{ fontSize: "28px" }}></iconify-icon></span>
                                         </div>
                                         <div>
-                                            <span className="text-sm uppercase tracking-wider text-gray-600 block mb-2">降本提效</span>
-                                            <h3 className="text-xl md:text-2xl font-bold text-gray-400">降低经纪人流失率</h3>
+                                            <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-2">降本提效</span>
+                                            <h3 className="text-xl md:text-2xl font-bold text-[#3d3d3a]">降低经纪人流失率</h3>
                                         </div>
                                     </div>
                                     <div className="flex flex-wrap gap-3 mb-4">
-                                        <span className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-sm text-red-300">
+                                        <span className="inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800">
                                             贝壳找房
                                         </span>
-                                        <span className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-sm text-blue-300">
+                                        <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800">
                                             降低流失率
                                         </span>
-                                        <span className="inline-block px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/30 text-sm text-green-300">
+                                        <span className="inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800">
                                             人力成本优化
                                         </span>
                                     </div>
-                                    <p className="text-sm md:text-base leading-relaxed mb-6 flex-grow text-gray-400">
+                                    <p className="text-sm md:text-base leading-relaxed mb-6 flex-grow text-[#3d3d3a]">
                                         针对高峰期达12.0%的经纪人流失率，通过描述性分析、相关性分析与生存分析，
                                         构建流失预警模型，识别出新人高流失为核心痛点。对接总部招聘运营部门与区域销售部门，
                                         协同优化招聘画像与渠道策略；与业务策略及薪酬绩效部协作，推动销售政策落地执行。
                                     </p>
                                     <div className="grid grid-cols-3 gap-4 mt-auto">
-                                        <div className="bg-white/[0.03] rounded-xl p-4 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-red-400 mb-1">12.0%</div>
-                                            <div className="text-sm text-gray-600">优化前流失率</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-4 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-red-800 mb-1">12.0%</div>
+                                            <div className="text-sm text-[#3d3d3a]">优化前流失率</div>
                                         </div>
-                                        <div className="bg-white/[0.03] rounded-xl p-4 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-green-400 mb-1">4.5%</div>
-                                            <div className="text-sm text-gray-600">优化后流失率</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-4 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-green-800 mb-1">4.5%</div>
+                                            <div className="text-sm text-[#3d3d3a]">优化后流失率</div>
                                         </div>
-                                        <div className="bg-white/[0.03] rounded-xl p-4 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-blue-400 mb-1">5400万</div>
-                                            <div className="text-sm text-gray-600">节省成本</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-4 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-blue-800 mb-1">5400万</div>
+                                            <div className="text-sm text-[#3d3d3a]">节省成本</div>
                                         </div>
                                     </div>
                                 </div>
@@ -735,32 +636,32 @@
                             <Card className="md:col-span-2" delay={0.15}>
                                 <div className="flex flex-col h-full">
                                     <div className="flex items-center gap-4 mb-4">
-                                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-amber-500/20 border border-yellow-500/30 flex items-center justify-center flex-shrink-0">
-                                            <span style={{ color: "#eab308" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bolt" style={{ fontSize: "28px" }}></iconify-icon></span>                                        </div>
+                                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-amber-500/20 border border-yellow-500 flex items-center justify-center flex-shrink-0">
+                                            <span style={{ color: "#854d0e" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bolt" style={{ fontSize: "28px" }}></iconify-icon></span>                                        </div>
                                         <div>
-                                            <span className="text-sm uppercase tracking-wider text-gray-600 block mb-2">敏捷响应</span>
-                                            <h3 className="text-xl md:text-2xl font-bold text-gray-400">薪酬绩效核算</h3>
+                                            <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-2">敏捷响应</span>
+                                            <h3 className="text-xl md:text-2xl font-bold text-[#3d3d3a]">薪酬绩效核算</h3>
                                         </div>
                                     </div>
                                     <div className="flex flex-wrap gap-3 mb-4">
-                                        <span className="inline-block px-4 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-sm text-yellow-300">
+                                        <span className="inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800">
                                             贝壳找房
                                         </span>
-                                        <span className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-sm text-red-300">
+                                        <span className="inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800">
                                             火线顶岗
                                         </span>
                                     </div>
-                                    <p className="text-sm md:text-base leading-relaxed mb-4 flex-grow text-gray-400">
+                                    <p className="text-sm md:text-base leading-relaxed mb-4 flex-grow text-[#3d3d3a]">
                                         负责贝联CA（Customer Associate）的销售激励方案设计与薪酬绩效核算，覆盖CA约300余人。响应业务变化及时调整薪酬绩效方案，将CR值控制在1.2~0.8以内。3次在一周内完成薪酬绩效方案的测算与确认。并通过企业微信搭建CA工资明细查询系统，提成无争议率100%。
                                     </p>
                                     <div className="grid grid-cols-2 gap-3 mt-auto">
-                                        <div className="bg-white/[0.03] rounded-xl p-3 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-yellow-400 mb-1">300余人</div>
-                                            <div className="text-xs text-gray-600">覆盖CA人数</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-3 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-yellow-800 mb-1">300余人</div>
+                                            <div className="text-xs text-[#3d3d3a]">覆盖CA人数</div>
                                         </div>
-                                        <div className="bg-white/[0.03] rounded-xl p-3 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-green-400 mb-1">100%</div>
-                                            <div className="text-xs text-gray-600">提成无争议率</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-3 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-green-800 mb-1">100%</div>
+                                            <div className="text-xs text-[#3d3d3a]">提成无争议率</div>
                                         </div>
                                     </div>
                                 </div>
@@ -771,27 +672,27 @@
                                 <div className="h-full flex flex-col justify-between">
                                     <div>
                                         <div className="flex items-center gap-4 mb-5">
-                                            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
-                                                <span style={{ color: "#3b82f6" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "28px" }}></iconify-icon></span>                                            </div>
+                                            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-500 flex items-center justify-center flex-shrink-0">
+                                                <span style={{ color: "#1e40af" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "28px" }}></iconify-icon></span>                                            </div>
                                             <div>
-                                                <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">数据治理</span>
-                                                <h3 className="text-xl md:text-2xl font-bold text-gray-400">人力指标库建设</h3>
+                                                <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">数据治理</span>
+                                                <h3 className="text-xl md:text-2xl font-bold text-[#3d3d3a]">人力指标库建设</h3>
                                             </div>
                                         </div>
 
                                         <div className="flex flex-wrap gap-3 mb-4">
-                                            <span className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-sm text-blue-300">
+                                            <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800">
                                                 贝壳找房
                                             </span>
-                                            <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-sm text-cyan-300">
+                                            <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800">
                                                 数据治理
                                             </span>
-                                            <span className="inline-block px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-sm text-purple-300">
+                                            <span className="inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800">
                                                 指标标准化
                                             </span>
                                         </div>
 
-                                        <div className="space-y-3 text-gray-400">
+                                        <div className="space-y-3 text-[#3d3d3a]">
                                             <p>• 主导建立统一的指标管理SOP，规范150余个指标的新增、修改、作废流程，实现总部政策到各区域的高效传达与标准化执行，将指标使用正确率从60%提升至95%</p>
                                             <p>• 定期输出招、育、留专题分析报告与900余份定期报表，推动人员合理配置</p>
                                             <p>• 搭建Power BI可视化看板与MySQL数据库，维护底表23张、报表12张，实现数据即时生成，将区域数据获取效率提升3倍以上</p>
@@ -799,17 +700,17 @@
                                     </div>
 
                                     <div className="grid grid-cols-3 gap-4 mt-auto">
-                                        <div className="bg-white/[0.03] rounded-xl p-3 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-blue-400 mb-1">150+</div>
-                                            <div className="text-xs text-gray-600">规范化指标</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-3 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-blue-800 mb-1">150+</div>
+                                            <div className="text-xs text-[#3d3d3a]">规范化指标</div>
                                         </div>
-                                        <div className="bg-white/[0.03] rounded-xl p-3 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-green-400 mb-1">95%</div>
-                                            <div className="text-xs text-gray-600">指标正确率</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-3 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-green-800 mb-1">95%</div>
+                                            <div className="text-xs text-[#3d3d3a]">指标正确率</div>
                                         </div>
-                                        <div className="bg-white/[0.03] rounded-xl p-3 border border-white/10">
-                                            <div className="text-lg md:text-xl font-bold text-purple-400 mb-1">900+</div>
-                                            <div className="text-xs text-gray-600">定期报表</div>
+                                        <div className="bg-[#efe9de] rounded-xl p-3 border border-[#e6dfd8]">
+                                            <div className="text-lg md:text-xl font-bold text-purple-800 mb-1">900+</div>
+                                            <div className="text-xs text-[#3d3d3a]">定期报表</div>
                                         </div>
                                     </div>
                                 </div>
@@ -819,16 +720,16 @@
                             <Card className="md:col-span-2" delay={0.2}>
                                 <div className="h-full flex flex-col">
                                     <div className="flex items-center gap-4 mb-5">
-                                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500/20 to-teal-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0">
-                                            <span style={{ color: "#22c55e" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:storefront" style={{ fontSize: "28px" }}></iconify-icon></span>
+                                        <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-green-50 to-teal-100 border border-green-500 flex items-center justify-center flex-shrink-0">
+                                            <span style={{ color: "#166534" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:storefront" style={{ fontSize: "28px" }}></iconify-icon></span>
                                         </div>
                                         <div>
-                                            <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">实体商业</span>
-                                            <h3 className="text-xl md:text-2xl font-bold text-gray-400">探索"早咖夜酒"商业模型</h3>
+                                            <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">实体商业</span>
+                                            <h3 className="text-xl md:text-2xl font-bold text-[#3d3d3a]">探索"早咖夜酒"商业模型</h3>
                                         </div>
                                     </div>
 
-                                    <p className="text-sm md:text-base leading-relaxed flex-grow text-gray-400">
+                                    <p className="text-sm md:text-base leading-relaxed flex-grow text-[#3d3d3a]">
                                         投资成立"早咖夜酒"模式门店并负责日常数据运营。通过测算盈亏平衡线，精准把控营收与成本的平衡点，确保门店在可控风险下稳步经营。同时负责日常库存管理，以数据驱动进货备料节奏，减少损耗、优化周转，实现门店持续盈利。
                                     </p>
 
@@ -836,9 +737,9 @@
                                         <ImageCarousel images={['images/50.jpg', 'images/51.jpg', 'images/52.png', 'images/53.png', 'images/54.png']} />
                                     </div>
 
-                                    <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                                        <span style={{ color: "#374151" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "20px" }}></iconify-icon></span>
-                                        <span className="text-sm text-gray-600">咖啡店合伙人 · 全盘数据运营</span>
+                                    <div className="flex items-center gap-3 pt-4 border-t border-[#e6dfd8]">
+                                        <span style={{ color: "#141413" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                        <span className="text-sm text-[#3d3d3a]">咖啡店合伙人 · 全盘数据运营</span>
                                     </div>
                                 </div>
                             </Card>
@@ -865,19 +766,19 @@
                                     <Card delay={0.1}>
                                         <div className="h-full flex flex-col">
                                             <div className="flex items-center gap-4 mb-6">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
-                                                    <span style={{ color: "#a855f7" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:auto-awesome" style={{ fontSize: "28px" }}></iconify-icon></span>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0">
+                                                    <span style={{ color: "#6b21a8" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:auto-awesome" style={{ fontSize: "28px" }}></iconify-icon></span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">Tech Stack</span>
-                                                    <h3 className="text-2xl font-bold text-gray-400">硬核技术栈</h3>
+                                                    <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">Tech Stack</span>
+                                                    <h3 className="text-2xl font-bold text-[#3d3d3a]">硬核技术栈</h3>
                                                 </div>
                                             </div>
 
                                             <div className="space-y-4 flex-grow">
                                                 <div>
-                                                    <p className="text-sm text-gray-500 mb-2">SQL & Python</p>
-                                                    <p className="text-gray-400 text-sm mb-3">海量底层数据清洗、提数与自动化建模</p>
+                                                    <p className="text-sm text-[#3d3d3a] mb-2">SQL & Python</p>
+                                                    <p className="text-[#3d3d3a] text-sm mb-3">海量底层数据清洗、提数与自动化建模</p>
                                                     <div className="flex flex-wrap gap-2 mb-4">
                                                         {['SQL (Hive/MySQL)', 'Python (Pandas/NumPy)', 'MySQL', 'Excel'].map((skill, index) => (
                                                             <motion.span
@@ -886,7 +787,7 @@
                                                                 whileInView={{ opacity: 1, scale: 1 }}
                                                                 transition={{ duration: 0.3, delay: 0.2 + index * 0.05 }}
                                                                 viewport={{ once: true }}
-                                                                className="px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-xs text-purple-300 hover:bg-purple-500/20 transition-all duration-300 cursor-default"
+                                                                className="px-3 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-xs text-purple-800 hover:bg-purple-200 transition-all duration-300 cursor-default"
                                                             >
                                                                 {skill}
                                                             </motion.span>
@@ -895,8 +796,8 @@
                                                 </div>
 
                                                 <div>
-                                                    <p className="text-sm text-gray-500 mb-2">BI 可视化</p>
-                                                    <p className="text-gray-400 text-sm mb-3">企业级复杂看板与自动化经营报表</p>
+                                                    <p className="text-sm text-[#3d3d3a] mb-2">BI 可视化</p>
+                                                    <p className="text-[#3d3d3a] text-sm mb-3">企业级复杂看板与自动化经营报表</p>
                                                     <div className="flex flex-wrap gap-2 mb-4">
                                                         {['Power BI (DAX)', 'Tableau', 'Fine BI'].map((skill, index) => (
                                                             <motion.span
@@ -905,7 +806,7 @@
                                                                 whileInView={{ opacity: 1, scale: 1 }}
                                                                 transition={{ duration: 0.3, delay: 0.4 + index * 0.05 }}
                                                                 viewport={{ once: true }}
-                                                                className="px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-xs text-blue-300 hover:bg-blue-500/20 transition-all duration-300 cursor-default"
+                                                                className="px-3 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-xs text-blue-800 hover:bg-blue-200 transition-all duration-300 cursor-default"
                                                             >
                                                                 {skill}
                                                             </motion.span>
@@ -914,7 +815,7 @@
                                                 </div>
 
                                                 <div>
-                                                    <p className="text-sm text-gray-500 mb-2">分析算法</p>
+                                                    <p className="text-sm text-[#3d3d3a] mb-2">分析算法</p>
                                                     <div className="flex flex-wrap gap-2">
                                                         {['生存分析预警', '销售漏斗诊断', 'A/B 测试'].map((skill, index) => (
                                                             <motion.span
@@ -923,7 +824,7 @@
                                                                 whileInView={{ opacity: 1, scale: 1 }}
                                                                 transition={{ duration: 0.3, delay: 0.6 + index * 0.05 }}
                                                                 viewport={{ once: true }}
-                                                                className="px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/30 text-xs text-green-300 hover:bg-green-500/20 transition-all duration-300 cursor-default"
+                                                                className="px-3 py-1.5 rounded-full bg-green-50 border border-green-500 text-xs text-green-800 hover:bg-green-200 transition-all duration-300 cursor-default"
                                                             >
                                                                 {skill}
                                                             </motion.span>
@@ -934,10 +835,10 @@
 
                                             {/* AI 提效高亮 */}
                                             <div className="relative mt-4">
-                                                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 blur-xl" />
-                                                <div className="relative flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/30">
-                                                    <span style={{ color: "#06b6d4" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:auto-awesome" style={{ fontSize: "20px" }}></iconify-icon></span>
-                                                    <span className="text-sm font-semibold bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+                                                <div className="absolute inset-0 bg-gradient-to-r from-cyan-50 to-blue-50" />
+                                                <div className="relative flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-400">
+                                                    <span style={{ color: "#155e75" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:auto-awesome" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span className="text-sm font-semibold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
                                                         AI 提效：模型选型与应用 / Vibe Coding / AI 辅助长文本解析与代码提效
                                                     </span>
                                                 </div>
@@ -949,11 +850,11 @@
                                     <Card delay={0.2}>
                                         <div className="h-full flex flex-col">
                                             <div className="flex items-center gap-4 mb-6">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 flex items-center justify-center flex-shrink-0">
-                                                    <span style={{ color: "#f59e0b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-500/30 flex items-center justify-center flex-shrink-0">
+                                                    <span style={{ color: "#92400e" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "28px" }}></iconify-icon></span>                                                </div>
                                                 <div>
-                                                    <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">Business</span>
-                                                    <h3 className="text-2xl font-bold text-gray-400">商业与管理素养</h3>
+                                                    <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">Business</span>
+                                                    <h3 className="text-2xl font-bold text-[#3d3d3a]">商业与管理素养</h3>
                                                 </div>
                                             </div>
 
@@ -970,12 +871,12 @@
                                                         whileInView={{ opacity: 1, x: 0 }}
                                                         transition={{ duration: 0.4, delay: 0.2 + index * 0.1 }}
                                                         viewport={{ once: true }}
-                                                        className="flex items-start gap-4 p-3 rounded-lg bg-white/[0.02] hover:bg-white/[0.04] transition-colors border-l-2 border-amber-500/50"
+                                                        className="flex items-start gap-4 p-3 rounded-lg bg-[#f5f0e8] hover:bg-[#e8e0d2] transition-colors border-l-2 border-amber-500"
                                                     >
-                                                        <span style={{ color: "#f59e0b", display: "inline-flex", alignItems: "center" }}><iconify-icon icon={`material-symbols:${item.icon}`} style={{fontSize: "24px"}}></iconify-icon></span>
+                                                        <span style={{ color: "#92400e", display: "inline-flex", alignItems: "center" }}><iconify-icon icon={`material-symbols:${item.icon}`} style={{fontSize: "24px"}}></iconify-icon></span>
                                                         <div>
-                                                            <h4 className="text-base font-semibold text-gray-300 mb-1">{item.title}</h4>
-                                                            <p className="text-sm text-gray-500">{item.desc}</p>
+                                                            <h4 className="text-base font-semibold text-[#252523] mb-1">{item.title}</h4>
+                                                            <p className="text-sm text-[#3d3d3a]">{item.desc}</p>
                                                         </div>
                                                     </motion.div>
                                                 ))}
@@ -1004,12 +905,12 @@
                                     <Card delay={0.1}>
                                         <div className="h-full flex flex-col">
                                             <div className="flex items-center gap-4 mb-6">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 flex items-center justify-center flex-shrink-0">
-                                                    <span style={{ color: "#06b6d4" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:link" style={{ fontSize: "28px" }}></iconify-icon></span>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-400 flex items-center justify-center flex-shrink-0">
+                                                    <span style={{ color: "#155e75" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:link" style={{ fontSize: "28px" }}></iconify-icon></span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">Portfolio</span>
-                                                    <h3 className="text-2xl font-bold text-gray-400">数据分析作品集</h3>
+                                                    <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">Portfolio</span>
+                                                    <h3 className="text-2xl font-bold text-[#3d3d3a]">数据分析作品集</h3>
                                                 </div>
                                             </div>
                                             <div className="space-y-3 flex-grow">
@@ -1017,56 +918,56 @@
                                                     href="https://docs.qq.com/sheet/DTG1WZmpQUGRRY1J3?tab=000001"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 group"
+                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-cyan-50 border border-cyan-400 hover:bg-cyan-100 hover:border-cyan-500/50 transition-all duration-300 group"
                                                 >
-                                                    <span style={{ color: "#06b6d4" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:sports-esports" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#155e75" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:sports-esports" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div className="flex-grow min-w-0">
-                                                        <div className="text-sm font-semibold text-cyan-300 truncate">简历附件-MEWC2024原题-魔兽世界</div>
-                                                        <div className="text-xs text-gray-500 truncate">数据分析竞赛作品</div>
+                                                        <div className="text-sm font-semibold text-cyan-800 truncate">简历附件-MEWC2024原题-魔兽世界</div>
+                                                        <div className="text-xs text-[#3d3d3a] truncate">数据分析竞赛作品</div>
                                                     </div>
-                                                    <span style={{ color: "#06b6d4" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#155e75" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
                                                 </a>
                                                 
                                                 <a 
                                                     href="https://docs.qq.com/sheet/DTG9YYXpQcXN6S0VF?tab=000001"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500/50 transition-all duration-300 group"
+                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500 transition-all duration-300 group"
                                                 >
-                                                    <span style={{ color: "#f59e0b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:send" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#92400e" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:send" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div className="flex-grow min-w-0">
-                                                        <div className="text-sm font-semibold text-amber-300 truncate">简历附件-MEMC2025原题-折纸</div>
-                                                        <div className="text-xs text-gray-500 truncate">数学建模竞赛作品</div>
+                                                        <div className="text-sm font-semibold text-amber-800 truncate">简历附件-MEMC2025原题-折纸</div>
+                                                        <div className="text-xs text-[#3d3d3a] truncate">数学建模竞赛作品</div>
                                                     </div>
-                                                    <span style={{ color: "#f59e0b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#92400e" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
                                                 </a>
                                                 
                                                 <a 
                                                     href="https://docs.qq.com/slide/DTHJ0RUtseFRUS1RC"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 hover:bg-red-500/20 hover:border-red-500/50 transition-all duration-300 group"
+                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-red-50 border border-red-500 hover:bg-red-200 hover:border-red-500/50 transition-all duration-300 group"
                                                 >
-                                                    <span style={{ color: "#ef4444" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:group" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#991b1b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:group" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div className="flex-grow min-w-0">
-                                                        <div className="text-sm font-semibold text-red-300 truncate">简历附件-降低经纪人流失率项目</div>
-                                                        <div className="text-xs text-gray-500 truncate">贝壳找房人力策略分析</div>
+                                                        <div className="text-sm font-semibold text-red-800 truncate">简历附件-降低经纪人流失率项目</div>
+                                                        <div className="text-xs text-[#3d3d3a] truncate">贝壳找房人力策略分析</div>
                                                     </div>
-                                                    <span style={{ color: "#ef4444" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#991b1b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
                                                 </a>
                                                 
                                                 <a 
                                                     href="https://docs.qq.com/slide/DTEFuZEN1eXZiQWt6"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-blue-500/10 border border-blue-500/30 hover:bg-blue-500/20 hover:border-blue-500/50 transition-all duration-300 group"
+                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-blue-50 border border-blue-500 hover:bg-blue-200 hover:border-blue-500/50 transition-all duration-300 group"
                                                 >
-                                                    <span style={{ color: "#3b82f6" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#1e40af" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:bar-chart" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div className="flex-grow min-w-0">
-                                                        <div className="text-sm font-semibold text-blue-300 truncate">简历附件-PowerBI看板示例</div>
-                                                        <div className="text-xs text-gray-500 truncate">数据可视化看板展示</div>
+                                                        <div className="text-sm font-semibold text-blue-800 truncate">简历附件-PowerBI看板示例</div>
+                                                        <div className="text-xs text-[#3d3d3a] truncate">数据可视化看板展示</div>
                                                     </div>
-                                                    <span style={{ color: "#3b82f6" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#1e40af" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
                                                 </a>
                                             </div>
                                         </div>
@@ -1075,12 +976,12 @@
                                     <Card delay={0.15}>
                                         <div className="h-full flex flex-col">
                                             <div className="flex items-center gap-4 mb-6">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
-                                                    <span style={{ color: "#a855f7" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:explore" style={{ fontSize: "28px" }}></iconify-icon></span>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0">
+                                                    <span style={{ color: "#6b21a8" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:explore" style={{ fontSize: "28px" }}></iconify-icon></span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">Insight</span>
-                                                    <h3 className="text-2xl font-bold text-gray-400">行业洞察</h3>
+                                                    <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">Insight</span>
+                                                    <h3 className="text-2xl font-bold text-[#3d3d3a]">行业洞察</h3>
                                                 </div>
                                             </div>
                                             <div className="space-y-3 flex-grow">
@@ -1088,27 +989,27 @@
                                                     href="./pages/memory_chip_price_analysis.html"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-purple-500/10 border border-purple-500/30 hover:bg-purple-500/20 hover:border-purple-500/50 transition-all duration-300 group"
+                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-purple-50 border border-purple-500 hover:bg-purple-200 hover:border-purple-500/50 transition-all duration-300 group"
                                                 >
-                                                    <span style={{ color: "#a855f7" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:memory" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#6b21a8" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:memory" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div className="flex-grow min-w-0">
-                                                        <div className="text-sm font-semibold text-purple-300 truncate">存储芯片涨价全景解读</div>
-                                                        <div className="text-xs text-gray-500 truncate">AI辅助 · 半导体行业分析报告</div>
+                                                        <div className="text-sm font-semibold text-purple-800 truncate">存储芯片涨价全景解读</div>
+                                                        <div className="text-xs text-[#3d3d3a] truncate">AI辅助 · 半导体行业分析报告</div>
                                                     </div>
-                                                    <span style={{ color: "#a855f7" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#6b21a8" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
                                                 </a>
                                                 <a 
                                                     href="./pages/china_phone_market_analysis.html"
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 hover:bg-red-500/20 hover:border-red-500/50 transition-all duration-300 group"
+                                                    className="flex items-center gap-4 px-4 py-3 rounded-xl bg-red-50 border border-red-500 hover:bg-red-200 hover:border-red-500/50 transition-all duration-300 group"
                                                 >
-                                                    <span style={{ color: "#ef4444" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:smartphone" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#991b1b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:smartphone" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div className="flex-grow min-w-0">
-                                                        <div className="text-sm font-semibold text-red-300 truncate">中国手机市场数据分析报告</div>
-                                                        <div className="text-xs text-gray-500 truncate">IDC数据 · 2016-2025年品牌演变</div>
+                                                        <div className="text-sm font-semibold text-red-800 truncate">中国手机市场数据分析报告</div>
+                                                        <div className="text-xs text-[#3d3d3a] truncate">IDC数据 · 2016-2025年品牌演变</div>
                                                     </div>
-                                                    <span style={{ color: "#ef4444" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#991b1b" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:open-in-new" style={{ fontSize: "16px" }}></iconify-icon></span>
                                                 </a>
                                             </div>
                                         </div>
@@ -1135,23 +1036,23 @@
                                     <Card delay={0.1}>
                                         <div className="h-full flex flex-col">
                                             <div className="flex items-center gap-4 mb-6">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-green-500/20 to-teal-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0">
-                                                    <span style={{ color: "#22c55e" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:pedal-bike" style={{ fontSize: "28px" }}></iconify-icon></span>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-green-50 to-teal-100 border border-green-500 flex items-center justify-center flex-shrink-0">
+                                                    <span style={{ color: "#166534" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:pedal-bike" style={{ fontSize: "28px" }}></iconify-icon></span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">Cycling</span>
-                                                    <h3 className="text-2xl font-bold text-gray-400">骑行</h3>
+                                                    <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">Cycling</span>
+                                                    <h3 className="text-2xl font-bold text-[#3d3d3a]">骑行</h3>
                                                 </div>
                                             </div>
-                                            <p className="text-sm md:text-base leading-relaxed flex-grow text-gray-400">
+                                            <p className="text-sm md:text-base leading-relaxed flex-grow text-[#3d3d3a]">
                                                 骑行是一项考验耐力与意志的运动。开始这项运动后，我的体能与心肺功能明显提升，精神状态也焕然一新。并逐渐掌握了自行车的修理维护技术，对自行车行业有了一定的了解。
                                             </p>
                                             <div className="mt-4 mb-4">
                                                 <ImageCarousel images={['images/0.png', 'images/1.jpg', 'images/2.jpg', 'images/3.jpg', 'images/4.jpg']} />
                                             </div>
-                                            <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                                                <span style={{ color: "rgba(34,197,94,0.7)" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:location-on" style={{ fontSize: "20px" }}></iconify-icon></span>
-                                                <span className="text-sm text-gray-600">耐力运动 · 探索精神</span>
+                                            <div className="flex items-center gap-3 pt-4 border-t border-[#e6dfd8]">
+                                                <span style={{ color: "rgba(22,101,52,0.85)" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:location-on" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                <span className="text-sm text-[#3d3d3a]">耐力运动 · 探索精神</span>
                                             </div>
                                         </div>
                                     </Card>
@@ -1159,27 +1060,27 @@
                                     <Card delay={0.15}>
                                         <div className="h-full flex flex-col">
                                             <div className="flex items-center gap-4 mb-6">
-                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center flex-shrink-0">
-                                                    <span style={{ color: "#a855f7", display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:auto-awesome" style={{fontSize: "28px"}}></iconify-icon></span>
+                                                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0">
+                                                    <span style={{ color: "#6b21a8", display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:auto-awesome" style={{fontSize: "28px"}}></iconify-icon></span>
                                                 </div>
                                                 <div>
-                                                    <span className="text-sm uppercase tracking-wider text-gray-600 block mb-1">Explorer</span>
-                                                    <h3 className="text-2xl font-bold text-gray-400">技术探索</h3>
+                                                    <span className="text-sm uppercase tracking-wider text-[#3d3d3a] block mb-1">Explorer</span>
+                                                    <h3 className="text-2xl font-bold text-[#3d3d3a]">技术探索</h3>
                                                 </div>
                                             </div>
-                                            <div className="text-sm md:text-base leading-relaxed flex-grow text-gray-400">
+                                            <div className="text-sm md:text-base leading-relaxed flex-grow text-[#3d3d3a]">
                                                 <div className="mb-3">
-                                                    <p className="text-gray-500 text-sm mb-1 font-semibold">模型选型与应用</p>
-                                                    <p className="text-gray-400">• 非计算机背景，但对前沿工具有着本能的探索欲。长期保持对市面上主流大模型的跟进，清楚每个模型的擅长领域与使用边界，能在日常分析场景中快速匹配最合适的工具。近期高频使用 WorkBuddy 辅助阅读长篇企业财报与研报，大幅提升基本面研究效率。本网站也是运用 Claude、Trae 等工具 Vibe Coding 完成——算是对自己"会用才是真懂"的一次实践。</p>
+                                                    <p className="text-[#3d3d3a] text-sm mb-1 font-semibold">模型选型与应用</p>
+                                                    <p className="text-[#3d3d3a]">• 非计算机背景，但对前沿工具有着本能的探索欲。长期保持对市面上主流大模型的跟进，清楚每个模型的擅长领域与使用边界，能在日常分析场景中快速匹配最合适的工具。近期高频使用 WorkBuddy 辅助阅读长篇企业财报与研报，大幅提升基本面研究效率。本网站也是运用 Claude、Trae 等工具 Vibe Coding 完成——算是对自己"会用才是真懂"的一次实践。</p>
                                                 </div>
                                                 <div>
-                                                    <p className="text-gray-500 text-sm mb-1 font-semibold">算法与数据分析</p>
-                                                    <p className="text-gray-400">• 闲时刷 LeetCode 保持代码思维，享受用精巧解法攻克难题的快感。曾两度参加 MEWC 数据分析竞赛（2024 魔兽世界玩家行为分析、2025 折纸几何建模），享受将数据转化为洞察的完整过程。</p>
+                                                    <p className="text-[#3d3d3a] text-sm mb-1 font-semibold">算法与数据分析</p>
+                                                    <p className="text-[#3d3d3a]">• 闲时刷 LeetCode 保持代码思维，享受用精巧解法攻克难题的快感。曾两度参加 MEWC 数据分析竞赛（2024 魔兽世界玩家行为分析、2025 折纸几何建模），享受将数据转化为洞察的完整过程。</p>
                                                 </div>
                                             </div>
-                                            <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                                                <span style={{ color: "#a855f7", display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:memory" style={{fontSize: "20px"}}></iconify-icon></span>
-                                                <span className="text-sm text-gray-600">模型选型 · Vibe Coding · WorkBuddy</span>
+                                            <div className="flex items-center gap-3 pt-4 border-t border-[#e6dfd8]">
+                                                <span style={{ color: "#6b21a8", display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:memory" style={{fontSize: "20px"}}></iconify-icon></span>
+                                                <span className="text-sm text-[#3d3d3a]">模型选型 · Vibe Coding · WorkBuddy</span>
                                             </div>
                                         </div>
                                     </Card>
@@ -1208,28 +1109,28 @@
                                             <div className="space-y-4 w-full">
                                                 <a 
                                                     href="mailto:linchengzhe1993@msn.cn"
-                                                    className="flex items-center gap-4 px-6 py-4 rounded-xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-300 text-gray-300 hover:text-white"
+                                                    className="flex items-center gap-4 px-6 py-4 rounded-xl bg-[#efe9de] border border-[#e6dfd8] hover:bg-[#e8e0d2] hover:border-[#cc785c] transition-all duration-300 text-[#252523] hover:text-[#141413]"
                                                 >
-                                                    <span style={{ color: "#4b5563" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:mail" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                    <span style={{ color: "#141413" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:mail" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div>
-                                                        <div className="text-sm mb-1 text-gray-500">邮箱</div>
-                                                        <span className="text-base text-gray-400">linchengzhe1993@msn.cn</span>
+                                                        <div className="text-sm mb-1 text-[#3d3d3a]">邮箱</div>
+                                                        <span className="text-base text-[#3d3d3a]">linchengzhe1993@msn.cn</span>
                                                     </div>
                                                 </a>
                                                 
-                                                <div className="flex items-center gap-4 px-6 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-gray-400">
-                                                    <span style={{ color: "#4b5563" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:call" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                <div className="flex items-center gap-4 px-6 py-4 rounded-xl bg-[#efe9de] border border-[#e6dfd8] text-[#3d3d3a]">
+                                                    <span style={{ color: "#141413" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:call" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div>
-                                                        <div className="text-sm mb-1 text-gray-500">电话/微信</div>
-                                                        <span className="text-base text-gray-400">193 0283 7251</span>
+                                                        <div className="text-sm mb-1 text-[#3d3d3a]">电话/微信</div>
+                                                        <span className="text-base text-[#3d3d3a]">193 0283 7251</span>
                                                     </div>
                                                 </div>
                                                 
-                                                <div className="flex items-center gap-4 px-6 py-4 rounded-xl bg-white/[0.03] border border-white/10 text-gray-400">
-                                                    <span style={{ color: "#4b5563" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:location-on" style={{ fontSize: "20px" }}></iconify-icon></span>
+                                                <div className="flex items-center gap-4 px-6 py-4 rounded-xl bg-[#efe9de] border border-[#e6dfd8] text-[#3d3d3a]">
+                                                    <span style={{ color: "#141413" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:location-on" style={{ fontSize: "20px" }}></iconify-icon></span>
                                                     <div>
-                                                        <div className="text-sm mb-1 text-gray-500">位置</div>
-                                                        <span className="text-base text-gray-400">成都 · 中国</span>
+                                                        <div className="text-sm mb-1 text-[#3d3d3a]">位置</div>
+                                                        <span className="text-base text-[#3d3d3a]">成都 · 中国</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1247,186 +1148,13 @@
                             viewport={{ once: true }}
                             className="text-center mt-24 space-y-2"
                         >
-                                <div className="text-gray-600 text-xs space-y-1">
+                                <div className="text-[#3d3d3a] text-xs space-y-1">
                                     <p>致谢：本网站由 Claude、Trae 辅助编程，DeepSeek、MiniMax、Gemini 提供模型支持，OpenClaw 协助部署，Vibe Coding 方式构建完成。</p>
-                                    <p className="text-gray-700">© 2026 LinSS. All rights reserved.</p>
+                                    <p className="text-[#3d3d3a]">© 2026 LinSS. All rights reserved.</p>
                                 </div>
                         </motion.div>
                     </div>
                 </section>
-            );
-        };
-
-        // Particle Network Animation Component
-        const ParticleNetwork = () => {
-            const canvasRef = useRef(null);
-            const animationRef = useRef(null);
-
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-
-                const ctx = canvas.getContext('2d');
-                let particles = [];
-                let mouse = { x: null, y: null, radius: 150 };
-
-                const resizeCanvas = () => {
-                    canvas.width = window.innerWidth;
-                    canvas.height = window.innerHeight;
-                };
-
-                resizeCanvas();
-                window.addEventListener('resize', resizeCanvas);
-
-                const handleMouseMove = (e) => {
-                    mouse.x = e.x;
-                    mouse.y = e.y;
-                };
-
-                const handleMouseOut = () => {
-                    mouse.x = null;
-                    mouse.y = null;
-                };
-
-                window.addEventListener('mousemove', handleMouseMove);
-                window.addEventListener('mouseout', handleMouseOut);
-
-                class Particle {
-                    constructor(x, y) {
-                        this.x = x;
-                        this.y = y;
-                        this.size = Math.random() * 2 + 1;
-                        this.baseX = x;
-                        this.baseY = y;
-                        this.density = Math.random() * 30 + 1;
-                        this.vx = (Math.random() - 0.5) * 0.5;
-                        this.vy = (Math.random() - 0.5) * 0.5;
-                    }
-
-                    draw() {
-                        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-                        ctx.beginPath();
-                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    update() {
-                        if (mouse.x && mouse.y) {
-                            let dx = mouse.x - this.x;
-                            let dy = mouse.y - this.y;
-                            let distance = Math.sqrt(dx * dx + dy * dy);
-                            let forceDirectionX = dx / distance;
-                            let forceDirectionY = dy / distance;
-                            let maxDistance = mouse.radius;
-                            let force = (maxDistance - distance) / maxDistance;
-                            let directionX = forceDirectionX * force * this.density;
-                            let directionY = forceDirectionY * force * this.density;
-
-                            if (distance < mouse.radius) {
-                                this.x -= directionX;
-                                this.y -= directionY;
-                            }
-                        }
-
-                        this.x += this.vx;
-                        this.y += this.vy;
-
-                        if (this.x > canvas.width || this.x < 0) {
-                            this.vx *= -1;
-                        }
-                        if (this.y > canvas.height || this.y < 0) {
-                            this.vy *= -1;
-                        }
-
-                        const drift = 0.02;
-                        this.vx += (Math.random() - 0.5) * drift;
-                        this.vy += (Math.random() - 0.5) * drift;
-
-                        const maxSpeed = 1;
-                        const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-                        if (speed > maxSpeed) {
-                            this.vx = (this.vx / speed) * maxSpeed;
-                            this.vy = (this.vy / speed) * maxSpeed;
-                        }
-                    }
-                }
-
-                const init = () => {
-                    particles = [];
-                    const numberOfParticles = (canvas.height * canvas.width) / 9000;
-                    for (let i = 0; i < numberOfParticles; i++) {
-                        const x = Math.random() * canvas.width;
-                        const y = Math.random() * canvas.height;
-                        particles.push(new Particle(x, y));
-                    }
-                };
-
-                const connect = () => {
-                    for (let a = 0; a < particles.length; a++) {
-                        for (let b = a; b < particles.length; b++) {
-                            let dx = particles[a].x - particles[b].x;
-                            let dy = particles[a].y - particles[b].y;
-                            let distance = Math.sqrt(dx * dx + dy * dy);
-
-                            if (distance < 120) {
-                                let opacity = 1 - distance / 120;
-                                ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.3})`;
-                                ctx.lineWidth = 1;
-                                ctx.beginPath();
-                                ctx.moveTo(particles[a].x, particles[a].y);
-                                ctx.lineTo(particles[b].x, particles[b].y);
-                                ctx.stroke();
-                            }
-                        }
-
-                        if (mouse.x && mouse.y) {
-                            let dx = particles[a].x - mouse.x;
-                            let dy = particles[a].y - mouse.y;
-                            let distance = Math.sqrt(dx * dx + dy * dy);
-
-                            if (distance < 150) {
-                                let opacity = 1 - distance / 150;
-                                ctx.strokeStyle = `rgba(59, 130, 246, ${opacity * 0.5})`;
-                                ctx.lineWidth = 1.5;
-                                ctx.beginPath();
-                                ctx.moveTo(particles[a].x, particles[a].y);
-                                ctx.lineTo(mouse.x, mouse.y);
-                                ctx.stroke();
-                            }
-                        }
-                    }
-                };
-
-                const animate = () => {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                    for (let i = 0; i < particles.length; i++) {
-                        particles[i].draw();
-                        particles[i].update();
-                    }
-                    connect();
-
-                    animationRef.current = requestAnimationFrame(animate);
-                };
-
-                init();
-                animate();
-
-                return () => {
-                    window.removeEventListener('resize', resizeCanvas);
-                    window.removeEventListener('mousemove', handleMouseMove);
-                    window.removeEventListener('mouseout', handleMouseOut);
-                    if (animationRef.current) {
-                        cancelAnimationFrame(animationRef.current);
-                    }
-                };
-            }, []);
-
-            return (
-                <canvas
-                    ref={canvasRef}
-                    className="particle-canvas"
-                />
             );
         };
 
@@ -1476,7 +1204,7 @@
                                     <motion.a
                                         key={index}
                                         href={item.href}
-                                        className="nav-link text-sm text-gray-400"
+                                        className="nav-link text-sm text-[#3d3d3a]"
                                         initial={{ opacity: 0, y: -20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.1 * index }}
@@ -1488,14 +1216,14 @@
                             </div>
 
                             <motion.button
-                                className="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors"
+                                className="md:hidden p-2 rounded-lg hover:bg-[#e8e0d2] transition-colors"
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                             >
                                 {mobileMenuOpen ? (
-                                    <span style={{ color: "#4b5563" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:close" style={{ fontSize: "24px" }}></iconify-icon></span>
+                                    <span style={{ color: "#141413" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:close" style={{ fontSize: "24px" }}></iconify-icon></span>
                                 ) : (
-                                    <span style={{ color: "#4b5563" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:menu" style={{ fontSize: "24px" }}></iconify-icon></span>
+                                    <span style={{ color: "#141413" , display: "inline-flex", alignItems: "center" }}><iconify-icon icon="material-symbols:menu" style={{ fontSize: "24px" }}></iconify-icon></span>
                                 )}
                             </motion.button>
                         </div>
@@ -1505,14 +1233,14 @@
                             <motion.div
                                 initial={{ opacity: 0, y: -20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="md:hidden bg-black/95 backdrop-blur-xl border-t border-white/10"
+                                className="md:hidden bg-[#faf9f5]/95 backdrop-blur-xl border-t border-[#e6dfd8]"
                             >
                                 <div className="py-4 space-y-2">
                                     {navItems.map((item, index) => (
                                         <motion.a
                                             key={index}
                                             href={item.href}
-                                            className="block px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                                            className="block px-4 py-3 text-[#3d3d3a] hover:text-[#141413] hover:bg-[#e8e0d2] transition-colors"
                                             initial={{ opacity: 0, x: -20 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: 0.05 * index }}
@@ -1532,15 +1260,8 @@
         // Main App
         const App = () => {
             return (
-                <div className="min-h-screen bg-black text-white overflow-x-hidden relative">
-                    <div className="dynamic-bg">
-                        <div className="gradient-orb orb-1" />
-                        <div className="gradient-orb orb-2" />
-                        <div className="gradient-orb orb-3" />
-                        <div className="gradient-orb orb-4" />
-                    </div>
-                    <div className="gradient-overlay" />
-                    <ParticleNetwork />
+                <div className="min-h-screen bg-[#faf9f5] text-[#141413] overflow-x-hidden relative">
+
                     
                     <div className="relative z-10">
                         <Navigation />
