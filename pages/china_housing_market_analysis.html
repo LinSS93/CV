@@ -81,16 +81,21 @@ hr{border:none;border-top:1px solid #d8d0c0;margin:40px 0}
 .toc ol{margin:0 0 0 18px;font-size:14.5px}
 .toc li{margin-bottom:6px}
 @media(max-width:680px){.wrap{padding:0 18px 60px}h1{font-size:29px}h2{font-size:21px}body{font-size:14.5px}}
+.nav-inner{max-width:940px;margin:0 auto;padding:0 28px}
+.nav-row{display:flex;align-items:center;justify-content:space-between;height:80px}
+.nav-title{font-size:20px;font-weight:700;color:#1a1a1a;text-decoration:none;font-family:'Noto Serif SC',Georgia,serif}
+.nav-title:hover{color:#2c5282}
+.back-button svg{width:16px;height:16px;flex-shrink:0}
 </style>
 </head>
 <body>
 <link rel="stylesheet" href="common.css?v=4">
-<nav class="nav-blur sticky top-0 z-50">
-<div class="nav-inner" style="max-width:940px;margin:0 auto;padding:0 28px">
-<div class="flex items-center justify-between" style="height:56px">
-<a href="../index.html" class="font-serif" style="font-size:16px;font-weight:600;color:#1a1a1a;text-decoration:none">林成哲的简历</a>
+<nav class="nav-blur" style="position:sticky;top:0;z-index:50">
+<div class="nav-inner">
+<div class="nav-row">
+<a href="../index.html" class="nav-title">林成哲的简历</a>
 <a href="../index.html" class="back-button">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
 返回主页
 </a>
 </div>
