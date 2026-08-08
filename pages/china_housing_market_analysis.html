@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国一二线城市房价深度研究 2020–2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+background:#f5f1e8;color:#1a1a1a;line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.ftitle,.tlt,.kpi .val{font-family:'Noto Serif SC','Source Han Serif SC','Songti SC',Georgia,serif;letter-spacing:-.01em}
+.kpi .val{font-variant-numeric:tabular-nums}
+.wrap{max-width:940px;margin:0 auto;padding:0 28px 100px}
+header{padding:48px 0 44px;border-bottom:1px solid #d8d0c0}
+.kicker{font-size:12px;letter-spacing:.14em;color:#8A8880;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:18px}
+.sub{font-size:16px;color:#5F5D57;max-width:660px}
+.meta{margin-top:26px;font-size:13px;color:#8A8880;display:flex;gap:22px;flex-wrap:wrap}
+.meta b{font-weight:500;color:#5F5D57}
+h2{font-size:25px;font-weight:600;letter-spacing:-.01em;margin:62px 0 8px;padding-top:26px;border-top:1px solid #d8d0c0}
+h2 .num{color:#B8B5AC;font-size:15px;font-weight:400;display:block;margin-bottom:8px;letter-spacing:.1em}
+h3{font-size:18px;font-weight:600;margin:36px 0 12px}
+h4{font-size:15px;font-weight:600;margin:24px 0 8px;color:#3D3B36}
+p{margin-bottom:15px}
+strong{font-weight:600;color:#111}
+em{font-style:normal;background:linear-gradient(transparent 62%,#FAE3B8 62%);font-weight:500}
+a{color:#185FA5;text-decoration:none;border-bottom:1px solid #C5D9EE}
+ul,ol{margin:0 0 16px 22px}
+li{margin-bottom:7px}
+.lead{font-size:17px;color:#3D3B36;line-height:1.8}
+.card{background:#fff;border:1px solid #d8d0c0;border-radius:12px;padding:26px 30px;margin:26px 0}
+.card.accent{border-left:3px solid #A32D2D}
+.card.blue{border-left:3px solid #185FA5}
+.card.amber{background:#FDF8EE;border-color:#F0E2C4;border-left:3px solid #BA7517}
+.card.gray{background:#F2F1EC;border-color:#d8d0c0}
+.card h4{margin-top:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:26px 0}
+.kpi{background:#fff;border:1px solid #d8d0c0;border-radius:10px;padding:17px 18px}
+.kpi .lbl{font-size:12px;color:#8A8880;margin-bottom:7px;line-height:1.4}
+.kpi .val{font-size:27px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.kpi .note{font-size:11.5px;color:#A3A099;margin-top:5px}
+.up{color:#C0392B}.down{color:#1D9E75}.neu{color:#3D3B36}
+figure{margin:32px 0;background:#fff;border:1px solid #d8d0c0;border-radius:12px;padding:24px 26px 20px}
+figcaption{font-size:12.5px;color:#8A8880;margin-top:14px;padding-top:12px;border-top:1px solid #EEEBE4;line-height:1.6}
+.ftitle{font-size:15px;font-weight:600;margin-bottom:3px}
+.fsub{font-size:12.5px;color:#8A8880;margin-bottom:16px}
+.legend{display:flex;flex-wrap:wrap;gap:15px;margin-bottom:13px;font-size:12px;color:#5F5D57}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+.sl{width:15px;height:3px;flex-shrink:0}
+.cw{position:relative;width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:20px 0;background:#fff}
+th{text-align:left;padding:11px 12px;border-bottom:1.5px solid #D8D5CC;font-weight:600;font-size:12.5px;color:#5F5D57;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #EEEBE4}
+tr:last-child td{border-bottom:none}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid #d8d0c0;border-radius:10px;margin:22px 0}
+.tw table{margin:0}
+tbody tr:hover{background:#FAF9F6}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#F0EEE8;color:#5F5D57;margin-left:7px;font-weight:500;vertical-align:middle}
+.tag.r{background:#FBEAEA;color:#A32D2D}
+.tag.g{background:#E4F3EC;color:#0F6E56}
+.tag.b{background:#E8F0FA;color:#185FA5}
+.tl{position:relative;padding-left:26px;margin:26px 0}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:1.5px;background:#d8d0c0}
+.tli{position:relative;margin-bottom:26px}
+.tli::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid #B8B5AC}
+.tli.k::before{border-color:#A32D2D;background:#A32D2D}
+.tld{font-size:12px;color:#8A8880;letter-spacing:.03em;margin-bottom:3px;font-weight:500}
+.tlt{font-size:15px;font-weight:600;margin-bottom:4px}
+.tlb{font-size:14px;color:#4A4843}
+.fn{font-size:13px;color:#7A7871;line-height:1.7}
+.fn li{margin-bottom:9px}
+hr{border:none;border-top:1px solid #d8d0c0;margin:40px 0}
+.toc{background:#fff;border:1px solid #d8d0c0;border-radius:12px;padding:24px 28px;margin:34px 0}
+.toc h4{margin:0 0 12px;font-size:13px;letter-spacing:.08em;color:#8A8880;text-transform:uppercase}
+.toc ol{margin:0 0 0 18px;font-size:14.5px}
+.toc li{margin-bottom:6px}
+@media(max-width:680px){.wrap{padding:0 18px 60px}h1{font-size:29px}h2{font-size:21px}body{font-size:14.5px}}
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="common.css?v=4">
+<nav class="nav-blur sticky top-0 z-50">
+<div class="nav-inner" style="max-width:940px;margin:0 auto;padding:0 28px">
+<div class="flex items-center justify-between" style="height:56px">
+<a href="../index.html" class="font-serif" style="font-size:16px;font-weight:600;color:#1a1a1a;text-decoration:none">林成哲的简历</a>
+<a href="../index.html" class="back-button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+返回主页
+</a>
+</div>
+</div>
+</nav>
+<div class="wrap">
+
+<header>
+<div class="kicker">Housing Market Research</div>
+<h1>中国一二线城市房价涨跌研究<br>2020 – 2026</h1>
+<p class="sub">以国家统计局 70 城指数为基准，还原本轮房地产周期的完整轨迹；聚焦成都在全国格局中的特殊位置，及其在 2026 年上半年发生的关键转折。</p>
+<div class="meta">
+<span>数据截至 <b>2026 年 6 月</b></span>
+<span>报告日期 <b>2026 年 8 月 8 日</b></span>
+<span>样本 <b>70 城指数 · 22 个重点城市</b></span>
+</div>
+</header>
+
+<div class="toc">
+<h4>目录</h4>
+<ol>
+<li>核心结论</li>
+<li>方法论与口径说明——为什么必须自己算</li>
+<li>全景：本轮周期的五个阶段</li>
+<li>城市分化图谱：谁在扛，谁在塌</li>
+<li>新房与二手的背离：统计幻觉如何产生</li>
+<li>成都专章：晚见顶两年，代价是补跌</li>
+<li>政策周期：六年，从"三道红线"到"努力稳定"</li>
+<li>判断与风险</li>
+<li>数据附录</li>
+<li>数据来源与研究局限</li>
+</ol>
+</div>
+
+<h2><span class="num">01</span>核心结论</h2>
+
+<p class="lead">本轮调整已进入第五年。全国层面价格跌幅正在收窄，但"止跌回稳"尚未在二手房市场兑现；城市之间的分化程度，已经远大于"涨"或"跌"这个整体判断本身的信息量。</p>
+
+<div class="kpis">
+<div class="kpi"><div class="lbl">70城二手住宅<br>自2021年高点累计</div><div class="val down">−22.8%</div><div class="note">国盛证券测算 · 2026年6月</div></div>
+<div class="kpi"><div class="lbl">70城新房<br>自2021年高点累计</div><div class="val down">−13.9%</div><div class="note">价格回到2018年末水平</div></div>
+<div class="kpi"><div class="lbl">成都二手<br>2026年6月定基指数</div><div class="val neu">98.1</div><div class="note">跌破2020年末基准线</div></div>
+<div class="kpi"><div class="lbl">上海新房<br>2026年6月同比</div><div class="val up">+3.1%</div><div class="note">一线唯一正增长</div></div>
+</div>
+
+<div class="card accent">
+<h4>五条判断</h4>
+<ol>
+<li><strong>成都是全国最晚见顶的主要城市，但不是不跌，只是迟到。</strong> 成都二手房价格指数在 2023 年 12 月才见顶（同期全国已跌两年），随后连跌 30 个月。到 2026 年 6 月，成都二手定基指数约 98.1，<em>五年半的累计涨幅已经归零</em>。新房指数尚存 +5.7%，但距 2023 年末峰值也已回撤约 9.7%。</li>
+<li><strong>新房数据系统性高估市场景气。</strong> 上海新房累计 +26.0%、二手 −4.3%，同城同期背离 30 个百分点。原因是备案价管理 + 产品结构上移（30 城 120㎡ 以上新房成交占比升至 48%），而非真实购买力回升。<em>研判市场应以二手指数为准。</em></li>
+<li><strong>分化的主轴不是"一线 vs 二线"，而是"产业密度 vs 土地依赖"。</strong> 二手跌幅最深的是武汉（−28.5%）、郑州（−26.1%）、厦门（−25.6%）、南昌（−25.0%），共同特征是 2015–2021 年郊区新城扩张过快、产业人口导入不足。最抗跌的成都（−1.9%）、上海（−4.3%）、北京（−4.8%）则是产业与人口持续净流入。</li>
+<li><strong>量在回来，价还没有。</strong> 2026 年上半年全国二手房网签面积同比 +10.2%，成都二手成交 11.95 万套（+8%）、全国第一；但同期成都二手成交均价同比仍跌 5%–8%。<em>典型的以价换量</em>，说明成交回暖靠的是卖方让价，而非需求自发扩张。</li>
+<li><strong>政策已从"刺激"转为"托底"，不应期待 V 型反转。</strong> 2026 年 4 月政治局会议表述由"着力稳定"改为"努力稳定"。5 年期 LPR 停在 3.5% 已 14 个月，新发房贷利率约 3.1%——<em>降息空间基本用尽</em>。居民杠杆率连续 8 个季度下降至 59.0%，个人房贷余额同比 −3.11%，说明加杠杆意愿仍在收缩。</li>
+</ol>
+</div>
+
+<h2><span class="num">02</span>方法论与口径说明</h2>
+
+<p>这一节看似枯燥，但决定了后文所有数字的可信度，建议不要跳过。</p>
+
+<h3>为什么必须自己计算定基指数</h3>
+
+<p>国家统计局的 70 城房价数据，2023 年起<strong>不再发布城市级定基指数</strong>，只公布环比、同比和"1–N 月平均"。这意味着市面上流传的所谓"某城房价累计跌了 X%"，绝大多数<strong>不是官方数据</strong>，而是自媒体用挂牌价、中介成交价或未披露口径拼凑的结果——彼此矛盾极大。</p>
+
+<div class="card gray">
+<h4>本研究采用的计算方法</h4>
+<p style="margin-bottom:10px">以 <strong>2020 年 12 月 = 100</strong> 为基准，逐年用统计局官方公布的<strong>当年 12 月同比</strong>链式相乘，还原各城市定基序列：</p>
+<p style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#fff;border:1px solid #d8d0c0;border-radius:7px;padding:12px 15px;margin-bottom:10px">Index(2021-12) = 100 × (1 + YoY₂₀₂₁)<br>Index(2022-12) = Index(2021-12) × (1 + YoY₂₀₂₂) &nbsp;…… 依此类推</p>
+<p style="margin-bottom:0"><strong>2026 年 6 月节点为估算值</strong>：以 2024-12 与 2025-12 的几何插值近似 2025-06，再乘 2026 年 6 月同比。该点在图表中标注为估算，不用于精确结论。</p>
+</div>
+
+<h4>这个方法的两个已知偏差</h4>
+<ul>
+<li><strong>会低估回撤幅度。</strong> 年末取样平滑掉了年内峰值。例如深圳二手实际见顶于 2021 年 5–6 月，但 2021 年 12 月同比仍为 +0.6%。本文测得的"距峰值回撤"普遍比券商用月度环比连乘的结果小 3–5 个百分点。<strong>本文所有回撤数字应理解为下限。</strong></li>
+<li><strong>一/二/三线汇总是统计局加权计算的</strong>，不等于城市指数的算术平均，两者不可混用。</li>
+</ul>
+
+<h4>三个必须区分的口径</h4>
+<div class="tw"><table>
+<thead><tr><th>口径</th><th>含义</th><th>典型数值（成都，2026年）</th><th>适用场景</th></tr></thead>
+<tbody>
+<tr><td><strong>统计局质量调整指数</strong></td><td>同质可比，剔除结构影响</td><td>新房同比 −5.1%、二手 −6.3%</td><td>判断真实价格趋势 <span class="tag g">本文主用</span></td></tr>
+<tr><td><strong>机构均价</strong></td><td>成交样本算术均价，受结构影响</td><td>中指口径新房同比 +9.23%</td><td>看总价水平，<strong>不能看涨跌</strong></td></tr>
+<tr><td><strong>平台挂牌价</strong></td><td>业主报价，非成交价</td><td>1.38万 / 1.435万 / 1.5695万（三平台）</td><td>看情绪，误差极大</td></tr>
+</tbody></table></div>
+
+<p>同一个成都，2025 年可以同时说"房价涨了 6.3%"（中指均价）和"房价跌了 0.9%"（统计局指数）——<strong>两者都没撒谎，但只有后者反映业主的真实盈亏。</strong>本文除特别注明外，一律采用统计局质量调整指数。</p>
+
+<h2><span class="num">03</span>全景：本轮周期的五个阶段</h2>
+
+<p class="lead">2020 年 8 月"三道红线"落地，是本轮周期公认的起点。此后六年，可以清晰划分为五个阶段——每一段的政策意图、市场反应和价格轨迹都不相同。</p>
+
+<figure>
+<div class="ftitle">一 / 二 / 三线城市价格指数走势</div>
+<div class="fsub">2020年12月 = 100 · 实线为新房，虚线为二手 · 2026-06 为估算值</div>
+<div class="legend">
+<span><span class="sl" style="background:#185FA5"></span>一线新房</span>
+<span><span class="sl" style="background:#1D9E75"></span>二线新房</span>
+<span><span class="sl" style="background:#BA7517"></span>三线新房</span>
+<span><span class="sl" style="background:#185FA5;height:2px;opacity:.45"></span>一线二手</span>
+<span><span class="sl" style="background:#1D9E75;height:2px;opacity:.45"></span>二线二手</span>
+<span><span class="sl" style="background:#BA7517;height:2px;opacity:.45"></span>三线二手</span>
+</div>
+<div class="cw" style="height:340px"><canvas id="ch1" role="img" aria-label="折线图：一二三线城市新房与二手房价格定基指数走势">一线新房指数2026年6月约100.6，二手87.5；二线新房92.1、二手79.7；三线新房84.0、二手76.1。</canvas></div>
+<figcaption>数据来源：国家统计局70个大中城市商品住宅销售价格指数，各年12月同比链乘还原。二手房各线城市跌幅均显著大于新房，三线二手累计跌幅达 23.9%。</figcaption>
+</figure>
+
+<div class="tl">
+<div class="tli k">
+<div class="tld">2020.08 – 2021.12</div>
+<div class="tlt">第一阶段：主动收紧，泡沫见顶</div>
+<div class="tlb">"三道红线"（2020.8）+ 房地产贷款集中度管理（2020.12）+ 22 城集中供地（2021.2）三管齐下。深圳 2021 年 2 月首创二手房成交参考价，随后扩散至成都、宁波、西安等城市。<strong>70 城二手价格指数在 2021 年 7–8 月见顶</strong>，恒大于 2021 年 12 月被惠誉下调至"限制性违约"。这一阶段一线新房仍在涨（2021 年末 +4.4%），风险尚未传导至核心资产。</div>
+</div>
+<div class="tli">
+<div class="tld">2022.01 – 2022.12</div>
+<div class="tlt">第二阶段：纾困托底，信用崩塌</div>
+<div class="tlb">5 年期 LPR 全年下调 35bp 至 4.30%。2022 年 6–7 月爆发停贷断供风波，7 月 28 日政治局会议首提"保交楼、稳民生"，累计投放专项借款 3500 亿元。11 月"金融十六条"与"三支箭"出台。<strong>但价格未止跌</strong>：二线二手全年 −3.2%，三线 −4.8%。政策救的是房企流动性，不是房价。</div>
+</div>
+<div class="tli k">
+<div class="tld">2023.01 – 2024.09</div>
+<div class="tlt">第三阶段：定调转向，一线破防</div>
+<div class="tlb">2023 年 7 月 24 日政治局会议首提<strong>"我国房地产市场供求关系发生重大变化"</strong>，"房住不炒"退场。8 月"认房不认贷"落地。但 2024 年成为跌幅最深的一年——<em>一线二手全年 −6.7%、二线 −7.9%、三线 −8.4%</em>，广州二手单年跌 10.9%、厦门跌 11.7%。此前坚挺的核心城市集体补跌。</div>
+</div>
+<div class="tli">
+<div class="tld">2024.09 – 2025.12</div>
+<div class="tlt">第四阶段：全力止跌，量先回稳</div>
+<div class="tlb">2024 年 9 月 26 日政治局会议明确<strong>"促进房地产市场止跌回稳"</strong>，配套 5·17 新政（取消房贷利率下限、首付降至 15%、3000 亿保障房再贷款）与 9·24 存量房贷降息约 50bp。四大一线城市 2024 年 9 月起相继大幅松绑限购，广州成为首个全面取消限购的一线城市。2025 年 5 月降准 0.5pct、LPR 降至 3.5%、公积金利率降至 2.6%。<strong>成交量明显回升，但价格仍在跌</strong>：2025 年一线二手 −7.0%，跌幅反而比 2024 年扩大。</div>
+</div>
+<div class="tli k">
+<div class="tld">2026.01 – 至今</div>
+<div class="tlt">第五阶段：收窄筑底，结构分化定型</div>
+<div class="tlb">2026 年 3 月政府工作报告时隔十年再提"去库存"，4 月政治局会议表述调整为"努力稳定房地产市场，扎实推进城市更新"。<strong>降幅确实在收窄</strong>：一线新房同比从 1 月 −2.1% 收窄至 6 月 −1.3%，一线二手从 −7.6% 收窄至 −4.9%，6 月新房环比上涨城市增至 20 个（2025 年 5 月以来最多）。但二线二手同比 −5.4%、三线 −6.0%，<em>下跌仍是主旋律，只是速度变慢</em>。</div>
+</div>
+</div>
+
+<div class="card blue">
+<h4>阶段划分的一个反直觉发现</h4>
+<p style="margin-bottom:0">政策力度最大的 2024–2025 年，恰恰是价格跌幅最深的两年（一线二手分别 −6.7%、−7.0%）。这不是政策失效，而是<strong>政策在加速出清</strong>——取消限购、放开限价、降低首付，本质是让被行政手段冻结的价格回归市场定价。成都 2021 年设立的二手房成交参考价机制在 2023 年 9 月被取消，此后二手价格开始加速下行，就是最直接的例证。</p>
+</div>
+
+<h2><span class="num">04</span>城市分化图谱：谁在扛，谁在塌</h2>
+
+<p>把 22 个重点城市按二手房累计跌幅排序，可以看到一条清晰的梯队结构。</p>
+
+<figure>
+<div class="ftitle">22 城二手住宅累计涨跌幅排序</div>
+<div class="fsub">2020年12月 → 2026年6月 · 定基指数变化</div>
+<div class="cw" style="height:700px"><canvas id="ch2" role="img" aria-label="横向条形图：22城二手住宅累计跌幅排序，成都跌1.9%最少，武汉跌28.5%最多">成都−1.9%跌幅最小，其次上海−4.3%、北京−4.8%；武汉−28.5%、郑州−26.1%、厦门−25.6%跌幅最深。</canvas></div>
+<figcaption>红色为跌幅超过 20% 的城市。注：因采用年末取样，实际回撤幅度普遍比此处大 3–5 个百分点。</figcaption>
+</figure>
+
+<h3>四个梯队</h3>
+
+<div class="tw"><table>
+<thead><tr><th>梯队</th><th>城市</th><th>二手累计</th><th>共同特征</th></tr></thead>
+<tbody>
+<tr><td><strong>韧性组</strong> <span class="tag g">跌幅&lt;10%</span></td><td>成都、上海、北京、杭州</td><td class="n">−1.9% ~ −9.2%</td><td>人口持续净流入、产业密度高、土地"缩量提质"、核心区供给稀缺</td></tr>
+<tr><td><strong>中间组</strong> <span class="tag">10–20%</span></td><td>无锡、长沙、西安、重庆、昆明、宁波、合肥、广州、深圳、天津</td><td class="n">−15.3% ~ −20.1%</td><td>有产业支撑但前期涨幅透支，或郊区库存偏高</td></tr>
+<tr><td><strong>深跌组</strong> <span class="tag r">20–25%</span></td><td>济南、南京、福州、青岛</td><td class="n">−20.9% ~ −22.6%</td><td>新城扩张过快、人口增长乏力、二手挂牌量堰塞湖</td></tr>
+<tr><td><strong>重灾组</strong> <span class="tag r">&gt;25%</span></td><td>南昌、厦门、郑州、武汉</td><td class="n">−25.0% ~ −28.5%</td><td>2015–2021 棚改/新城透支最严重，或前期投资客占比过高</td></tr>
+</tbody></table></div>
+
+<h4>为什么是武汉和郑州垫底</h4>
+<p>武汉二手累计跌 28.5%，是 22 城之最，2026 年 1–6 月平均指数 90.9 在 70 城中垫底。郑州跌 26.1%，土地财政依赖度仍高达约 55%，规上工业利润仅占 GDP 的 4.2%。两座城市的共性是：<strong>2015–2021 年郊区新城供地规模远超人口导入速度</strong>，光谷东、白沙洲、郑东新区外围等板块形成大量"有房无人"的库存，一旦投资需求退潮，价格失去支撑。</p>
+
+<h4>厦门是另一种失败模式</h4>
+<p>厦门二手累计跌 25.6%，但成因与武汉相反——不是供给过剩，而是<strong>价格与基本面严重脱节</strong>。厦门 2020 年末二手定基（2015=100）高达 148.7，房价收入比长期居全国前列，本地产业规模难以支撑该价格水平。2024 年单年二手跌 11.7%，是 22 城中最猛的年度跌幅。</p>
+
+<h4>一线城市内部也在分化</h4>
+<p>常被当作整体讨论的"一线"，实际差距不小。截至 2026 年 6 月，新房累计：上海 +26.0%、北京 +3.5%、广州 −11.7%、深圳 −12.0%；二手累计：上海 −4.3%、北京 −4.8%、广州 −19.8%、深圳 −19.9%。<strong>广深与京沪之间存在约 15 个百分点的裂口。</strong>广州的问题是外围（增城、南沙、花都）供给过量，深圳则是 2020 年前投机溢价过高——深圳 2020 年末二手定基（2015=100）为 185.7，全国最高。</p>
+
+<div class="card amber">
+<h4>需要修正的两个流行说法</h4>
+<ul style="margin-bottom:0">
+<li><strong>"土地财政依赖度越高，房价跌得越惨"——不成立。</strong> 2024 年土地财政依赖度（出让金／一般公共预算支出）杭州约 150% 居全国第一，佛山 145%，南京、武汉 125%，但杭州二手仅跌 9.2%，属韧性组。该指标衡量的是财政脆弱性，不是价格韧性。</li>
+<li><strong>"全国房价普跌 35–40%"——无可靠来源。</strong> 该数字流传于自媒体，口径未披露，且与统计局、券商测算（二手 −22.8%）差距过大。个别小区或远郊板块跌 30–50% 属实，但不能外推至城市整体。</li>
+</ul>
+</div>
+
+<h2><span class="num">05</span>新房与二手的背离：统计幻觉如何产生</h2>
+
+<p class="lead">这是本轮周期最容易误导人的地方。截至 2026 年 6 月，70 城新房累计跌 13.9%，二手跌 22.8%，<strong>差距接近 9 个百分点</strong>；具体到城市，上海的背离高达 30 个百分点。</p>
+
+<figure>
+<div class="ftitle">新房与二手累计涨跌幅差值</div>
+<div class="fsub">正值表示新房指数表现优于二手，单位：百分点</div>
+<div class="cw" style="height:620px"><canvas id="ch3" role="img" aria-label="条形图：22城新房与二手涨跌幅差值，上海差30.3个百分点最大">上海背离30.3个百分点最大，杭州25.0、合肥19.7、西安19.7，无锡7.1最小。</canvas></div>
+<figcaption>22 城中 21 城的新房指数表现优于二手，唯一例外是昆明（新房 −18.9%、二手 −17.0%，差值 −1.9 个百分点）——昆明是本轮下跌中少数新房比二手跌得更狠的城市，反映其新房库存压力极端严重。</figcaption>
+</figure>
+
+<h3>三个成因</h3>
+
+<ol>
+<li><strong>备案价管理造成调价滞后。</strong> 新房价格受地方限价与备案制约束，开发商降价往往通过装修包、车位赠送、首付分期等"暗折"实现，不体现在网签价格中。二手房则是买卖双方直接议价，价格发现更充分。</li>
+<li><strong>产品结构系统性上移。</strong> 这是最主要的原因。2026 年 1–5 月，30 个重点城市 <strong>120㎡ 以上新房成交占比达 48%</strong>（较 2025 年全年提升 2.3 个百分点），90㎡ 以下降至 15%；苏州、合肥、济南等 15 城 120㎡ 以上占比超过 50%。新版《住宅项目规范》推动的"好房子"产品普遍面积更大、单价更高，抬升了统计均价。</li>
+<li><strong>二手成交反向下沉。</strong> 与新房相反，二手成交正在向低总价段集中——北京、上海、深圳 300 万以下房源成交占比持续提升。成都 2026 年上半年二手成交套均面积仅 95.7㎡、套均总价 190 万以内。</li>
+</ol>
+
+<div class="card accent">
+<h4>实务含义</h4>
+<p style="margin-bottom:0">如果你关心的是<strong>自有房产的账面价值</strong>，请只看二手指数——那是同类房源的真实成交变化。新房指数上涨往往意味着"卖的房子变好了"，而不是"房子变贵了"。中指均价口径 2026 年 6 月显示成都新房同比 <strong>+9.23%</strong>、杭州 +8.77%、上海 +8.09%，而同期统计局质量调整指数分别为 <strong>−5.1%</strong>、+1.9%、+3.1%。<em>成都两个口径相差 14 个百分点，方向完全相反。</em></p>
+</div>
+
+
+<h2><span class="num">06</span>成都专章：晚见顶两年，代价是补跌</h2>
+
+<p class="lead">在全国 70 城的坐标系里，成都是一个真正的异类——它用两年多的时间延迟了下跌，但没有免除下跌。2026 年上半年，成都二手房价格指数跌破 2020 年末水平，这是本轮周期一个具有标志意义的节点。</p>
+
+<div class="kpis">
+<div class="kpi"><div class="lbl">新房定基指数<br>2026年6月</div><div class="val neu">105.7</div><div class="note">距2023年末峰值 −9.7%</div></div>
+<div class="kpi"><div class="lbl">二手定基指数<br>2026年6月</div><div class="val neu">98.1</div><div class="note">距2023年末峰值 −13.8%</div></div>
+<div class="kpi"><div class="lbl">2026上半年<br>二手成交</div><div class="val up">11.95万套</div><div class="note">同比 +8%，全国第一</div></div>
+<div class="kpi"><div class="lbl">二手成交<br>占全市比重</div><div class="val neu">79%</div><div class="note">已进入存量主导时代</div></div>
+</div>
+
+<figure>
+<div class="ftitle">成都房价指数：新房 vs 二手</div>
+<div class="fsub">2020年12月 = 100 · 灰色区域为上涨期</div>
+<div class="legend">
+<span><span class="sl" style="background:#185FA5"></span>新建商品住宅</span>
+<span><span class="sl" style="background:#A32D2D"></span>二手住宅</span>
+<span><span class="sl" style="background:#B8B5AC;height:1px;border-top:1px dashed #B8B5AC"></span>2020年末基准线</span>
+</div>
+<div class="cw" style="height:340px"><canvas id="ch4" role="img" aria-label="折线图：成都新房与二手房价格指数2020至2026走势，均在2023年末见顶">成都新房指数由2023年12月峰值117.1降至2026年6月105.7，二手由113.8降至98.1并跌破基准线。</canvas></div>
+<figcaption>成都新房与二手均在 2023 年 12 月见顶——当月成都新房同比 +4.9%、二手 +0.5%，均为 70 城第一，且是唯一二手房还在上涨的城市。</figcaption>
+</figure>
+
+<h3>三个阶段</h3>
+
+<h4>阶段一：逆势上涨（2021.06 – 2023.12）</h4>
+<p>当全国 70 城在 2021 年下半年集体转跌时，成都走出了独立行情。<strong>新房价格连续 24 个月环比上涨（2022.01–2023.12），为全国唯一</strong>；二手连续 18 个月环比上涨（2022.01–2023.06）。2023 年 10 月成都新房同比 +5.6% 领涨全国，12 月 +4.9% 居 70 城首位。</p>
+<p>这轮独立行情有三个支撑：一是 2021 年 5 月建立的<strong>二手房成交参考价机制</strong>锁死了挂牌价，人为压制了下跌；二是 2022 年 5 月"5·16 新政"打通了卖旧买新链条，释放置换需求；三是产业与人口的真实流入——成都 2020–2025 年常住人口净增 58.8 万，2025 年末达 2153.5 万，与北京的差距从 95.5 万收窄至 26.5 万。</p>
+
+<h4>阶段二：政策松绑与二次反弹（2024.01 – 2025.10）</h4>
+<p>2024 年 4 月 28 日成都宣布<strong>全域取消限购</strong>，结束了长达七年半的限购历史。市场反应很有代表性：贝壳数据显示新政后一周二手成交量 +22%、挂牌量 +12%，但<em>成交均价从 1.407 万元/㎡ 变为 1.408 万元/㎡，几乎零反应</em>。</p>
+<p>此后在 2024 年 9 月全国性政策与 2025 年降息推动下，成都新房指数一度二次反弹——2025 年 8 月同比转正，9 月达到 +1.3% 的年内峰值，是当时 70 城中仅有的 7 个新房同比上涨城市之一。但这轮反弹在 2025 年 10 月终结（当月环比 −1.0%），11 月同比转负 −0.5%。</p>
+
+<h4>阶段三：补跌加速（2025.11 – 至今）</h4>
+<p>2026 年成都进入本轮周期最快的下跌区间：新房同比 4 月 −5.0%、5 月 −5.2%、6 月 −5.1%；二手 4 月 −6.1%、6 月 −6.3%。<strong>成都新房 2026 年 6 月同比 −5.1%，在 22 个重点城市中已属跌幅偏大的一档</strong>（仅好于昆明、西安、郑州、福州）。</p>
+
+<div class="card accent">
+<h4>关键节点：二手房账面收益归零</h4>
+<p style="margin-bottom:0">按定基测算，成都二手指数在 2026 年上半年跌至约 <strong>98.1</strong>，<em>低于 2020 年 12 月的基准水平</em>。这意味着：<strong>2020 年底在成都买入二手房并持有至今的业主，账面已由盈转亏</strong>（未计交易税费与资金成本）。此前成都是 22 城中唯一二手累计收益为正的城市，这一地位在 2026 年上半年失守。</p>
+</div>
+
+<h3>量价背离：以价换量的典型样本</h3>
+
+<div class="tw"><table>
+<thead><tr><th>年份</th><th class="n">新房成交（套）</th><th class="n">二手成交（套）</th><th class="n">二手占比</th><th>价格指数方向</th></tr></thead>
+<tbody>
+<tr><td>2022</td><td class="n">14.3 万</td><td class="n">15.1 万</td><td class="n">51%</td><td>新房、二手双涨</td></tr>
+<tr><td>2023</td><td class="n">14.6 万</td><td class="n">22.1 万 <span class="tag g">+68%</span></td><td class="n">60%</td><td>年末见顶</td></tr>
+<tr><td>2024</td><td class="n">9.97 万 <span class="tag r">−31.7%</span></td><td class="n">23.1 万</td><td class="n">70%</td><td>新房 −4.0%、二手 −5.9%</td></tr>
+<tr><td>2025</td><td class="n">9.2–9.6 万</td><td class="n">23.1–23.4 万</td><td class="n">71%</td><td>新房 −1.8%、二手 −4.5%</td></tr>
+<tr><td>2026 H1</td><td class="n">约 3.2 万</td><td class="n">11.95 万 <span class="tag g">+8%</span></td><td class="n">79%</td><td>新房 −5.1%、二手 −6.3%</td></tr>
+</tbody></table></div>
+
+<p>成都二手房成交套数与成交面积（超 1100 万㎡）<strong>连续多年稳居全国第一</strong>，2026 年上半年 5 月、6 月连续两月同比正增长（+11.2%、+7.2%）。但同期二手成交均价同比仍跌 5%–8%。<strong>成交回暖建立在卖方让价的基础上</strong>——这是判断成都市场的关键：流动性没问题，定价权在买方。</p>
+
+<p>一个结构性变化值得注意：成都新房成交从 2023 年的 14.6 万套腰斩至 2025 年的约 9.2 万套，而二手稳定在 23 万套。<strong>成都的房价现在不是开发商定的，是约 22 万套二手挂牌房源相互博弈定出来的。</strong>这既让暴涨不可能（库存压顶、买方挑货），也让暴跌不容易（年换手超 23 万套，自住底盘极厚）。</p>
+
+<h3>区域分化：同一个成都，两个市场</h3>
+
+<figure>
+<div class="ftitle">成都各区二手房成交均价累计跌幅</div>
+<div class="fsub">2021年一季度 → 2025年一季度</div>
+<div class="cw" style="height:600px"><canvas id="ch5" role="img" aria-label="条形图：成都各区二手房跌幅，高新南跌4.4%最少，新津跌40%最多">高新南−4.36%跌幅最小，青白江−36%、新津−40%跌幅最大，主城区普遍跌11%至18%。</canvas></div>
+<figcaption>数据来源：中指研究院 / 贝壳研究院成交均价口径（非统计局质量调整指数）。跌幅与到市中心距离、产业密度高度相关。</figcaption>
+</figure>
+
+<p>分化呈现清晰的三层结构：</p>
+
+<div class="tw"><table>
+<thead><tr><th>层级</th><th>板块</th><th>价格水平（2026年）</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td><strong>核心资产层</strong></td><td>高新金融城/大源、锦江攀成钢、青羊金沙、天府麓湖</td><td>二手 2.3–4 万+/㎡<br>高新南成交均价 3.62 万</td><td>2026 上半年同比 −3.8%，仍在小幅回调，但流动性好、租售比 2.5–3.2%</td></tr>
+<tr><td><strong>主城刚需 / 近郊层</strong></td><td>成华、金牛、双流、龙泉驿、地铁沿线</td><td>1.3–1.56 万/㎡</td><td>2024 下半年已触底，2026 年同比仅 −1.7%，横盘</td></tr>
+<tr><td><strong>远郊库存层</strong></td><td>青白江、金堂、新津、都江堰、简阳</td><td>4000–8000 元/㎡</td><td>去化周期 30 个月以上，部分板块较高点回撤 30–50%，流动性折价严重</td></tr>
+</tbody></table></div>
+
+<p>2026 年上半年出现了首批筑底信号：贝壳研究院西南分院监测到三个片区成交均价较 2025 下半年上涨——<strong>金牛华侨城 +7.5%、龙泉驿航天城 +6.6%、高新神仙树 +4.1%</strong>。成交也在向成熟板块集中：上半年成交 TOP20 板块包揽全市 55% 的二手成交量。</p>
+
+<h3>成都为什么能扛这么久</h3>
+
+<ul>
+<li><strong>人口</strong>：2020–2025 年常住人口净增 58.8 万，2025 年末 2153.5 万。户籍人口增长更猛（2024 年 +25.3 万、2025 年 +13.8 万），近三年留蓉青年人才超 156 万。</li>
+<li><strong>产业</strong>：2025 年 GDP 2.48 万亿元（+5.8%），电子信息产业规模突破 1.2 万亿元，装备制造超 8000 亿元；2025 年集成电路产量 +23.3%、新能源车 +181%。</li>
+<li><strong>土地缩量提质</strong>：全市存量住宅用地从 2022 年一季度的 3202 公顷降至 2025 年三季度的 2307 公顷（<strong>−28%</strong>），未动工地块降幅达 50%。2025 年涉宅用地成交额反而 +22.6%，楼面价 +10.5%。这是核心区抗跌的直接原因。</li>
+<li><strong>可负担性</strong>：2024 年房价收入比 9.8，2025 年末租售比 2.45%（高于十年期国债收益率约 61bp），在全国重点城市中靠前。<em>成都从未积累起厦门、深圳那种级别的估值泡沫，因此下跌也相对温和。</em></li>
+</ul>
+
+<div class="card blue">
+<h4>成都的独特性正在消失</h4>
+<p style="margin-bottom:0">2021–2023 年成都的抗跌，很大程度依赖<strong>二手房成交参考价</strong>这一行政工具（2021.05 建立，2023.09 取消）。参考价取消后，价格发现机制恢复，成都在 2024–2026 年补跌。这提示：<strong>行政手段可以推迟价格调整，但不能取消它。</strong>目前成都相对全国的溢价主要来自真实基本面（人口、产业、土地收缩），而非政策保护——这部分溢价是可持续的，但幅度远小于 2023 年时的水平。</p>
+</div>
+
+<h2><span class="num">07</span>政策周期：从"三道红线"到"努力稳定"</h2>
+
+<p>六年间政策方向经历了 180 度转弯，但一个反复出现的规律是：<strong>每一轮政策都换来了"量"，很少换来"价"。</strong></p>
+
+<div class="tw"><table>
+<thead><tr><th>时间</th><th>政策</th><th>核心内容</th><th>价格反应</th></tr></thead>
+<tbody>
+<tr><td>2020.08</td><td>三道红线</td><td>剔预资产负债率&gt;70%、净负债率&gt;100%、现金短债比&lt;1</td><td>房企融资收缩，价格滞后一年见顶</td></tr>
+<tr><td>2020.12</td><td>贷款集中度管理</td><td>按机构分五档设房地产贷款占比上限</td><td>—</td></tr>
+<tr><td>2021.02</td><td>二手房参考价</td><td>深圳首创并与信贷挂钩，后扩散至成都等城市</td><td>挂牌价被冻结，延后下跌</td></tr>
+<tr><td>2022 全年</td><td>LPR 三次下调</td><td>5 年期 4.65% → 4.30%（−35bp）</td><td>无效，二线二手全年 −3.2%</td></tr>
+<tr><td>2022.07</td><td>保交楼</td><td>专项借款累计 3500 亿元，约 350 万套</td><td>救房企，非救房价</td></tr>
+<tr><td><strong>2023.07</strong></td><td><strong>政治局会议定调</strong></td><td>首提"供求关系发生重大变化"，"房住不炒"退场</td><td>信号意义大于实效</td></tr>
+<tr><td>2023.08</td><td>认房不认贷</td><td>四大一线 8 月底全部落地</td><td>成交短暂回升 2–3 个月</td></tr>
+<tr><td><strong>2024.05.17</strong></td><td><strong>5·17 新政</strong></td><td>取消房贷利率下限、首付降至 15%、3000 亿保障房再贷款</td><td>2024 全年一线二手仍跌 6.7%</td></tr>
+<tr><td><strong>2024.09.26</strong></td><td><strong>止跌回稳</strong></td><td>政治局会议首提；存量房贷降约 50bp；四大一线松绑限购</td><td>成交量明显回升，价格未止跌</td></tr>
+<tr><td>2025.05</td><td>一揽子金融政策</td><td>降准 0.5pct、LPR 降至 3.5%、公积金利率降至 2.6%</td><td>2025 年一线二手 −7.0%，跌幅反而扩大</td></tr>
+<tr><td>2025.07</td><td>中央城市工作会议</td><td>时隔十年召开，"从增量扩张转向存量提质"</td><td>确立长期方向</td></tr>
+<tr><td>2026.03</td><td>政府工作报告</td><td>时隔十年再提"去库存"，首提"多渠道盘活存量商品房"</td><td>—</td></tr>
+<tr><td><strong>2026.04.28</strong></td><td><strong>政治局会议</strong></td><td>表述由"着力稳定"改为<strong>"努力稳定"</strong>，扎实推进城市更新</td><td>此后至少 16 城调整政策</td></tr>
+</tbody></table></div>
+
+<h3>当前的政策空间还剩多少</h3>
+<ul>
+<li><strong>利率：基本用尽。</strong> 5 年期以上 LPR 停在 3.5%，自 2025 年 5 月起<strong>已连续 14 个月未调</strong>。2026 年 4 月新发放个人住房贷款加权平均利率约 <strong>3.1%</strong>，部分城市首套已低至 3.0%（广州 LPR−50bp），公积金五年以上首套 2.6%。继续下调空间受银行息差约束。</li>
+<li><strong>限购：一线仅剩象征性门槛。</strong> 上海外环外已不限套数，北京五环外不限套数，深圳八区放开，广州全面取消。二线城市基本清零。</li>
+<li><strong>收储：是当前主要抓手，但规模有限。</strong> 3000 亿保障房再贷款、专项债收购闲置土地与存量商品房，截至 2025 年 3 月公示拟收储地块超 300 宗、约 500 亿元——相对于全国 7.63 亿㎡ 的待售面积，杯水车薪。</li>
+</ul>
+
+<h3>基本面的硬约束</h3>
+<div class="kpis">
+<div class="kpi"><div class="lbl">全国总人口<br>2025年末</div><div class="val neu">14.05 亿</div><div class="note">同比减少 339 万人</div></div>
+<div class="kpi"><div class="lbl">常住人口<br>城镇化率</div><div class="val neu">67.89%</div><div class="note">年均提升约 0.8pct</div></div>
+<div class="kpi"><div class="lbl">居民杠杆率<br>2026Q1</div><div class="val down">59.0%</div><div class="note">连续8季度回落</div></div>
+<div class="kpi"><div class="lbl">个人住房贷款<br>余额同比</div><div class="val down">−3.11%</div><div class="note">连续12季度负增长</div></div>
+</div>
+
+<p>这四个数字共同说明一件事：<strong>需求端的中长期支撑正在弱化，且居民主动去杠杆的趋势尚未逆转。</strong>2026 年一季度居民债务增速为 −0.4%，是 1995 年三季度以来首次负增长。在这样的背景下，任何依赖"加杠杆买房"的复苏路径都难以走通。</p>
+
+<p>中指研究院测算"十五五"期间（2026–2030）城镇住房需求总量约 49.8 亿㎡，对应新建商品住宅年均 7–8 亿㎡。作为参照，2026 年上半年全国新建商品房销售面积 4.01 亿㎡（同比 −11.6%），年化约 8 亿㎡——<strong>当前销售规模已大致落在长期中枢附近，进一步大幅下滑的空间收窄，但也不存在报复性反弹的基础。</strong>（该测算为商业机构预测，非官方规划。）</p>
+
+
+<h2><span class="num">08</span>判断与风险</h2>
+
+<h3>三个可以确认的判断</h3>
+
+<div class="card">
+<h4>一、下跌速度在放缓，但拐点尚未出现</h4>
+<p style="margin-bottom:0">支持"收窄"的证据是确凿的：一线新房同比降幅从 2026 年 1 月的 −2.1% 收窄至 6 月的 −1.3%，一线二手从 −7.6% 收窄至 −4.9%；6 月新房环比上涨城市增至 20 个，为 2025 年 5 月以来最多。但<strong>收窄不等于企稳</strong>——70 城中二手房环比上涨的仅 9 个，且比上月还减少 1 个；二线二手环比降幅反而从 −0.2% 扩大至 −0.3%。<em>真正的拐点信号应是二手环比上涨城市数量持续过半，目前距此仍远。</em></p>
+</div>
+
+<div class="card">
+<h4>二、结构分化已经定型，不会均值回归</h4>
+<p style="margin-bottom:0">上海、杭州、成都核心区与武汉、郑州远郊之间的差距，不是周期性的，而是<strong>产业与人口格局的直接映射</strong>。一线出清周期 13.3 个月、二线 23.6 个月、三四线 32.4 个月，这个梯度决定了复苏必然是分层次、非同步的。上半年宅地出让金 TOP20 城占全国 61%（同比提升 9 个百分点），资本正在加速向少数城市集中。<em>"等大盘回暖带动我的房子"这个假设，对多数远郊房产不成立。</em></p>
+</div>
+
+<div class="card">
+<h4>三、成都仍是二线城市中的相对优等生，但光环已褪</h4>
+<p style="margin-bottom:0">成都二手累计跌幅 1.9%，仍是 22 城中最小；新房累计 +5.7%，排名第三。基本面（人口净增、1.2 万亿电子信息产业、土地缩量 28%、租售比 2.45%）真实且可持续。但要清楚两点：<strong>其一，2021–2023 年的独立行情有相当部分来自参考价机制的行政保护，该保护已于 2023 年 9 月撤除；其二，2026 年成都新房同比 −5.1% 已属 22 城中偏大的一档。</strong>成都从"全国最抗跌"正在回归"二线中等偏上"。</p>
+</div>
+
+<h3>四个需要警惕的风险</h3>
+
+<ol>
+<li><strong>二手挂牌堰塞湖尚未疏通。</strong> 成都二手挂牌量虽从高点回落 26%，但仍维持在约 22 万套的绝对高位。25 城 5 月末合计挂牌 211 万套。<em>在挂牌量实质性下降之前，任何价格反弹都会迅速被抛压压制。</em></li>
+<li><strong>限售解禁的集中抛压。</strong> 上海 2021 年限售房源将在 2026–2027 年集中解禁（约 4 万套）；成都自 2026 年 1 月 1 日起全部解除存量限售。这些房源入市会阶段性推高供给。</li>
+<li><strong>房企出清尚未结束。</strong> 2026 年 6 月广州中院裁定恒大地产三家一级子公司实质合并破产（负债 1925 亿元对应资产仅 6280 万元）；富力境内 122 亿元重组十个月仅完成 16.9%、逾期超 430 亿元。2025 年全口径销售 TOP20 中民营房企仅剩 4 家。<em>期房交付风险仍未完全解除。</em></li>
+<li><strong>"好房子"新规对老房子的挤压。</strong> 新版《住宅项目规范》推动的高得房率、大面宽产品，会系统性降低 2015–2021 年批量建设的老旧户型的相对价值。这是一个尚未被充分定价的长期折价因素，对二手房尤其不利。</li>
+</ol>
+
+<div class="card amber">
+<h4>对不同处境的实务含义</h4>
+<ul style="margin-bottom:0">
+<li><strong>自住刚需</strong>：当前是买方市场，议价空间充分，租售比（成都 2.45%）已高于十年期国债收益率。若资金稳定且计划长期持有，无需刻意等待"最低点"——核心区优质房源的流动性溢价，往往比等待省下的几个点更重要。</li>
+<li><strong>持有远郊房产</strong>：去化周期超 30 个月、带看量个位数的板块，问题不是"跌了多少"而是"能否卖出"。<em>流动性折价比价格折价更值得关注。</em></li>
+<li><strong>置换需求</strong>：卖旧买新的价差在缩小（远郊跌幅远大于核心区），这实际上是改善置换的有利窗口——但前提是旧房能卖掉。</li>
+<li><strong>投资视角</strong>：全国层面缺乏 beta 机会。若一定要参与，逻辑应建立在"产业密度 + 人口净流入 + 土地收缩"三重条件同时满足的少数核心板块，而非城市整体。</li>
+</ul>
+</div>
+
+<h2><span class="num">09</span>数据附录</h2>
+
+<h3>附表一：新建商品住宅定基指数（2020年12月 = 100）</h3>
+<div class="tw"><table>
+<thead><tr><th>城市</th><th class="n">2020-12</th><th class="n">2021-12</th><th class="n">2022-12</th><th class="n">2023-12</th><th class="n">2024-12</th><th class="n">2025-12</th><th class="n">2026-06*</th><th class="n">累计</th><th>峰值</th></tr></thead>
+<tbody id="tb1"></tbody>
+</table></div>
+
+<h3>附表二：二手住宅定基指数（2020年12月 = 100）</h3>
+<div class="tw"><table>
+<thead><tr><th>城市</th><th class="n">2020-12</th><th class="n">2021-12</th><th class="n">2022-12</th><th class="n">2023-12</th><th class="n">2024-12</th><th class="n">2025-12</th><th class="n">2026-06*</th><th class="n">累计</th><th>峰值</th></tr></thead>
+<tbody id="tb2"></tbody>
+</table></div>
+
+<p class="fn">* 2026-06 为插值估算值，方法见第 02 节。"峰值"列为年末取样口径下的最高点年份，因平滑效应，实际峰值时点可能落在年中。</p>
+
+<h3>附表三：2026年6月同比一览</h3>
+<div class="tw"><table>
+<thead><tr><th>城市</th><th class="n">新房同比</th><th class="n">二手同比</th><th class="n">新房1-6月平均</th><th class="n">二手1-6月平均</th></tr></thead>
+<tbody id="tb3"></tbody>
+</table></div>
+
+<h2><span class="num">10</span>数据来源与研究局限</h2>
+
+<h3>主要数据来源</h3>
+<ul class="fn">
+<li><strong>国家统计局</strong>——70个大中城市商品住宅销售价格变动情况（2020年12月至2026年6月各期）；2026年1–6月全国房地产市场基本情况；2025年国民经济和社会发展统计公报</li>
+<li><strong>成都市住建局</strong>——商品住房及二手房成交备案数据</li>
+<li><strong>中指研究院</strong>——百城价格指数、重点城市月报、2026上半年市场总结、"十五五"住房需求测算</li>
+<li><strong>贝壳研究院西南分院</strong>——成都分板块成交均价监测</li>
+<li><strong>克而瑞、易居研究院</strong>——50城/100城成交与库存数据</li>
+<li><strong>国盛证券、中泰证券、中银证券</strong>——70城定基指数测算与见顶时点研究</li>
+<li><strong>国家金融与发展实验室（NIFD）</strong>——2026年一季度宏观杠杆率报告</li>
+<li><strong>中国人民银行</strong>——2026年一季度货币政策执行报告</li>
+</ul>
+
+<h3>研究局限（请务必阅读）</h3>
+<ol class="fn">
+<li><strong>定基指数为本文自行还原，非官方发布。</strong> 统计局自 2023 年起不再公布城市级定基指数。本文用各年 12 月同比链乘还原，方法透明但存在年末取样的平滑偏差，<strong>系统性低估回撤幅度约 3–5 个百分点</strong>。券商用月度环比连乘的结果（70城二手 −22.8%）幅度更大，两者不矛盾，是口径差异。</li>
+<li><strong>2026 年 6 月节点为估算值。</strong> 通过几何插值近似 2025 年 6 月基数后推算，仅用于展示趋势方向，不应用于精确比较。</li>
+<li><strong>2025 年 12 月 70 城完整表格的官网原始链接当前返回 404。</strong> 该期城市级数据取自《中国经营报》逐字转载版本，已用统计局官方解读稿及浙江省统计局杭州调查队独立发布数据对四个一线城市及杭州完成交叉校验，全部吻合。</li>
+<li><strong>苏州不在 70 城样本内</strong>，因此无统计局指数，本文未纳入对比。无锡属统计局划分的三线城市，在"一二线"主题下已单独标注。</li>
+<li><strong>成都区域分化数据（附图五）采用成交均价口径</strong>，非统计局质量调整指数，含结构影响，与全文主口径不可直接混用。</li>
+<li><strong>本文未采用的数据</strong>：网传"全国房价真实跌幅 35–40%"、"某小区半年跌 36%"等自媒体数据，因口径未披露、样本极小或来源不可考，一律排除。中指研究院"十五五"需求测算为商业机构预测，已在正文标注。</li>
+<li><strong>本报告为市场研究，不构成投资建议。</strong> 房地产交易涉及重大资金决策，实际操作请结合自身财务状况与专业意见。</li>
+</ol>
+
+<hr>
+<p class="fn" style="text-align:center;color:#A3A099">报告生成于 2026 年 8 月 8 日 · 数据截至 2026 年 6 月<br>下一期 70 城数据（2026 年 7 月）预计于 2026 年 8 月中旬发布</p>
+
+</div>
+
+<script>
+const IDX_N={
+'上海':[100,104.2,108.5,113.3,119.4,125.1,126.0,26.0,'2026-06'],
+'杭州':[100,105.5,112.2,114.7,112.4,114.9,115.8,15.8,'2026-06'],
+'成都':[100,102.4,111.6,117.1,112.4,110.4,105.7,5.7,'2023-12'],
+'西安':[100,106.3,108.4,113.3,112.8,106.5,103.6,3.6,'2023-12'],
+'北京':[100,105.1,111.2,113.1,107.0,104.4,103.5,3.5,'2023-12'],
+'一线城市':[100,104.4,107.0,106.9,102.8,101.1,100.6,0.6,'2022-12'],
+'合肥':[100,103.5,105.2,105.9,99.2,100.7,100.3,0.3,'2023-12'],
+'长沙':[100,107.5,110.9,113.6,106.1,103.9,100.2,0.1,'2023-12'],
+'重庆':[100,107.9,107.9,110.3,104.2,101.2,98.3,-1.7,'2023-12'],
+'济南':[100,105.1,107.1,109.0,102.2,99.5,97.2,-2.8,'2023-12'],
+'青岛':[100,104.4,105.0,104.8,98.6,96.9,95.5,-4.5,'2022-12'],
+'宁波':[100,103.3,105.2,106.4,97.7,96.7,95.4,-4.6,'2023-12'],
+'天津':[100,102.4,98.3,100.6,98.2,95.3,92.3,-7.7,'2021-12'],
+'二线城市':[100,102.8,101.7,101.8,96.3,93.9,92.1,-7.9,'2021-12'],
+'无锡':[100,104.2,103.9,101.4,97.7,93.4,91.8,-8.2,'2021-12'],
+'南京':[100,104.1,104.4,101.2,95.1,92.7,91.7,-8.3,'2022-12'],
+'南昌':[100,100.6,102.4,101.3,94.8,90.5,88.8,-11.2,'2022-12'],
+'广州':[100,105.0,105.4,102.3,93.0,88.5,88.3,-11.7,'2022-12'],
+'深圳':[100,103.3,103.1,99.4,93.3,89.2,88.0,-12.0,'2021-12'],
+'武汉':[100,103.7,97.9,98.2,90.3,87.3,86.2,-13.8,'2021-12'],
+'福州':[100,103.4,101.0,99.2,91.0,88.2,84.6,-15.4,'2021-12'],
+'厦门':[100,103.9,99.8,96.5,88.2,85.4,84.5,-15.5,'2021-12'],
+'郑州':[100,101.9,98.4,96.9,91.0,86.6,84.2,-15.8,'2021-12'],
+'三线城市':[100,100.9,97.0,95.2,89.3,86.0,84.0,-16.0,'2021-12'],
+'昆明':[100,99.4,96.4,95.8,88.3,83.2,81.0,-18.9,'2020-12']};
+const IDX_O={
+'成都':[100,103.8,113.3,113.8,107.1,102.3,98.1,-1.9,'2023-12'],
+'上海':[100,106.5,109.3,105.5,102.0,95.8,95.7,-4.3,'2022-12'],
+'北京':[100,108.5,112.7,110.2,105.3,96.3,95.2,-4.8,'2022-12'],
+'杭州':[100,105.2,104.2,102.1,96.7,92.5,90.8,-9.2,'2021-12'],
+'一线城市':[100,105.3,105.9,102.2,95.4,88.7,87.5,-12.5,'2022-12'],
+'无锡':[100,103.4,103.8,99.7,91.8,86.7,84.7,-15.3,'2022-12'],
+'长沙':[100,105.1,105.0,103.6,94.4,87.1,84.2,-15.8,'2021-12'],
+'西安':[100,105.6,103.2,102.2,94.9,86.3,83.9,-16.1,'2021-12'],
+'重庆':[100,104.4,102.2,96.6,90.6,85.2,83.6,-16.4,'2021-12'],
+'昆明':[100,100.5,102.4,98.3,92.5,85.7,83.0,-17.0,'2022-12'],
+'宁波':[100,103.2,101.5,96.8,87.8,82.2,81.3,-18.7,'2021-12'],
+'合肥':[100,102.5,101.1,97.0,88.3,81.8,80.6,-19.4,'2021-12'],
+'广州':[100,105.8,105.3,99.8,88.9,82.0,80.2,-19.8,'2021-12'],
+'深圳':[100,100.6,96.9,93.9,86.4,81.7,80.0,-19.9,'2021-12'],
+'天津':[100,101.3,94.8,93.0,87.2,82.5,79.9,-20.1,'2021-12'],
+'二线城市':[100,101.5,98.2,94.3,86.9,81.7,79.7,-20.3,'2021-12'],
+'济南':[100,101.5,98.0,95.1,85.6,81.2,79.1,-20.9,'2021-12'],
+'南京':[100,103.8,100.0,93.9,87.8,80.4,79.0,-21.0,'2021-12'],
+'福州':[100,103.1,99.9,94.8,86.0,80.7,78.7,-21.3,'2021-12'],
+'青岛':[100,101.2,97.8,93.1,85.2,80.4,77.5,-22.6,'2021-12'],
+'三线城市':[100,100.0,95.2,91.2,83.5,78.5,76.1,-23.9,'2020-12'],
+'南昌':[100,99.6,97.9,93.1,83.2,77.7,75.0,-25.0,'2020-12'],
+'厦门':[100,101.4,99.8,92.7,81.8,75.6,74.4,-25.6,'2021-12'],
+'郑州':[100,100.9,95.2,89.3,82.5,75.2,73.9,-26.1,'2021-12'],
+'武汉':[100,102.2,96.0,90.8,81.4,74.1,71.5,-28.5,'2021-12']};
+const JUN=[['上海',3.1,-3.2,103.7,94.6],['杭州',1.9,-4.0,102.3,95.5],['合肥',0.3,-5.2,101.0,93.3],
+['宁波',-1.9,-4.3,98.1,94.1],['北京',-2.1,-5.5,97.8,92.5],['青岛',-2.3,-6.4,97.2,93.4],
+['南京',-2.4,-5.9,96.6,92.6],['广州',-2.6,-6.1,95.7,92.4],['厦门',-2.6,-5.4,96.9,93.4],
+['武汉',-2.9,-8.0,96.5,90.9],['深圳',-3.6,-4.7,95.1,93.8],['济南',-3.6,-5.1,96.6,94.7],
+['无锡',-3.9,-5.1,95.4,94.1],['南昌',-4.2,-6.7,95.0,93.0],['重庆',-4.3,-4.8,95.8,94.3],
+['天津',-4.6,-5.8,95.4,93.9],['长沙',-4.6,-7.2,96.7,91.9],['成都',-5.1,-6.3,95.5,94.2],
+['郑州',-5.1,-6.2,94.4,92.1],['昆明',-5.4,-6.8,93.9,92.8],['西安',-5.5,-7.3,94.4,91.6],
+['福州',-5.5,-5.5,95.3,94.2]];
+const f=v=>(v>0?'+':'')+v.toFixed(1)+'%';
+const cls=v=>v>0?'up':(v<-15?'down':'neu');
+function fill(id,d){document.getElementById(id).innerHTML=Object.entries(d).map(([c,v])=>{
+const b=/城市$/.test(c);return '<tr'+(b?' style="background:#F5F4EF"':'')+'><td'+(b?' style="font-weight:600"':'')+'>'+c+'</td>'+
+v.slice(0,7).map(x=>'<td class="n">'+x.toFixed(1)+'</td>').join('')+
+'<td class="n '+cls(v[7])+'" style="font-weight:600">'+f(v[7])+'</td><td style="font-size:12px;color:#8A8880">'+v[8]+'</td></tr>';}).join('');}
+fill('tb1',IDX_N);fill('tb2',IDX_O);
+document.getElementById('tb3').innerHTML=JUN.map(r=>'<tr><td>'+r[0]+'</td>'+
+'<td class="n '+cls(r[1])+'">'+f(r[1])+'</td><td class="n '+cls(r[2])+'">'+f(r[2])+'</td>'+
+'<td class="n" style="color:#7A7871">'+r[3].toFixed(1)+'</td><td class="n" style="color:#7A7871">'+r[4].toFixed(1)+'</td></tr>').join('');
+
+const L=['2020-12','2021-12','2022-12','2023-12','2024-12','2025-12','2026-06'];
+const ln=(l,d,c,w,dash)=>({label:l,data:d,borderColor:c,backgroundColor:c,borderWidth:w,borderDash:dash||[],tension:.3,pointRadius:3,pointHoverRadius:5});
+const OPT=(min,max)=>({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(1)}}},
+scales:{y:{min:min,max:max,grid:{color:'rgba(0,0,0,.06)'},ticks:{font:{size:11},color:'#5F5D57'}},
+x:{grid:{display:false},ticks:{font:{size:11},color:'#5F5D57',autoSkip:false,maxRotation:45}}}});
+
+new Chart(document.getElementById('ch1'),{type:'line',data:{labels:L,datasets:[
+ln('一线新房',IDX_N['一线城市'].slice(0,7),'#185FA5',2.5),
+ln('二线新房',IDX_N['二线城市'].slice(0,7),'#1D9E75',2.5),
+ln('三线新房',IDX_N['三线城市'].slice(0,7),'#BA7517',2.5),
+ln('一线二手',IDX_O['一线城市'].slice(0,7),'#85B7EB',2,[5,4]),
+ln('二线二手',IDX_O['二线城市'].slice(0,7),'#5DCAA5',2,[5,4]),
+ln('三线二手',IDX_O['三线城市'].slice(0,7),'#EF9F27',2,[5,4])]},options:OPT(70,112)});
+
+const so=Object.entries(IDX_O).filter(([c])=>!/城市$/.test(c)).sort((a,b)=>b[1][7]-a[1][7]);
+new Chart(document.getElementById('ch2'),{type:'bar',
+data:{labels:so.map(x=>x[0]),datasets:[{data:so.map(x=>x[1][7]),
+backgroundColor:so.map(x=>x[1][7]<-20?'#A32D2D':(x[1][7]<-10?'#D85A30':'#EF9F27')),borderWidth:0,barPercentage:.75}]},
+options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+tooltip:{callbacks:{label:c=>f(c.parsed.x)}}},
+scales:{x:{min:-32,max:2,grid:{color:'rgba(0,0,0,.06)'},ticks:{font:{size:11},color:'#5F5D57',callback:v=>v+'%'}},
+y:{grid:{display:false},ticks:{font:{size:12},color:'#2C2C2A'}}}}});
+
+const dv=Object.keys(IDX_N).filter(c=>!/城市$/.test(c)).map(c=>[c,IDX_N[c][7]-IDX_O[c][7]]).sort((a,b)=>b[1]-a[1]);
+new Chart(document.getElementById('ch3'),{type:'bar',
+data:{labels:dv.map(x=>x[0]),datasets:[{data:dv.map(x=>x[1]),
+backgroundColor:dv.map(x=>x[1]<0?'#888780':(x[1]>18?'#185FA5':'#85B7EB')),borderWidth:0,barPercentage:.75}]},
+options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+tooltip:{callbacks:{label:c=>c.parsed.x.toFixed(1)+' 个百分点'}}},
+scales:{x:{min:-4,max:32,grid:{color:'rgba(0,0,0,.06)'},ticks:{font:{size:11},color:'#5F5D57',callback:v=>v+'pct'}},
+y:{grid:{display:false},ticks:{font:{size:12},color:'#2C2C2A'}}}}});
+
+new Chart(document.getElementById('ch4'),{type:'line',data:{labels:L,datasets:[
+ln('新房',IDX_N['成都'].slice(0,7),'#185FA5',3),
+ln('二手',IDX_O['成都'].slice(0,7),'#A32D2D',3),
+{label:'基准线',data:[100,100,100,100,100,100,100],borderColor:'#B8B5AC',borderWidth:1,borderDash:[4,4],pointRadius:0,tension:0}]},
+options:OPT(92,122)});
+
+const CD=[['高新南',-4.4],['锦江',-11],['双流',-11],['成华',-14],['高新西',-15],['天府新区',-16],
+['青羊',-17],['武侯',-18],['金牛',-18],['新都',-23],['郫都',-24],['温江',-26],['龙泉驿',-29],['青白江',-36],['新津',-40]];
+new Chart(document.getElementById('ch5'),{type:'bar',
+data:{labels:CD.map(x=>x[0]),datasets:[{data:CD.map(x=>x[1]),
+backgroundColor:CD.map(x=>x[1]<-25?'#A32D2D':(x[1]<-15?'#D85A30':'#F0997B')),borderWidth:0,barPercentage:.75}]},
+options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+tooltip:{callbacks:{label:c=>c.parsed.x.toFixed(1)+'%'}}},
+scales:{x:{min:-44,max:2,grid:{color:'rgba(0,0,0,.06)'},ticks:{font:{size:11},color:'#5F5D57',callback:v=>v+'%'}},
+y:{grid:{display:false},ticks:{font:{size:12},color:'#2C2C2A'}}}}});
+</script>
+</div>
+</body>
+</html>
