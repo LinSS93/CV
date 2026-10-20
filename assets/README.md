@@ -1,6 +1,8 @@
 # 全站视觉系统
 
-已确定的方向：浅色编辑风。浅色背景、白色卡片、醒目无衬线标题、清晰留白，使用蓝色主色与稳定的品牌配色。正文16px，注释与图表最小14px。
+已确定的方向：B-lite（浅色编辑风的精修版）。暖纸底、近黑文字、宋体标题、系统无衬线正文、方角、发丝线与单一蓝强调。正文 16px，注释与图表最小 14px。
+
+视觉契约与标本见 `design/b-lite-spec.md`、`design/b-lite-styleguide.html`；方向稿见 `design/b-lite-preview.html`。`theme.css` 新增 `--site-bg-deep`、`--site-accent-light`、`--site-font-mono` 等 B-lite token。
 
 ## 文件职责
 

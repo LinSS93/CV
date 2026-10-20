@@ -903,3 +903,12 @@ HTML 文案可改，但不得新增未经验证的数字、日期、来源；不
 | P6 收尾 | 三页交叉导航矩阵、无障碍、`CODE_WIKI.md` 更新、分阶段提交 | 链接矩阵完整；三份 JS `node --check`；两脚本 PASS；Wiki 与实际一致 |
 
 通用验收：可见文字 ≥14px、正文 16px；键盘可完成导航/分段/滑块/弹窗；`prefers-reduced-motion` 生效；打印隐藏交互控件并展开 `<details>`；无 404、无控制台错误、无水平滚动。
+
+### 10.9 执行记录（2026-10-21）
+
+- **P0 基线**：`112a451`，分支 `design/2026-editorial-refresh`；提交当前站点、数据、校验脚本与 B-lite 方向稿。
+- **P1a token/共享样式**：`8a696c1`；`theme.css` 落 B-lite 暖纸底、近黑文字、方角、14px 下限；`site.css`/`editorial.css` 统一按钮、分段、表格、页脚、弹窗与进度样式。
+- **P1b 共享行为**：`05db746`；手机报告改用 `.site-header` 与 `reading.js`，新增九章阅读目录，移除自写进度条；统一页脚与两份报告互链；`reading.js` 支持 `data-reading-label`。
+- **校验**：`check_memory_report.py`、`check_phone_report.py`、`check_data_baseline.py` 全部 PASS；三份 JS `node --check` 通过；1440/390 截图无横向溢出、无控制台错误。
+- **待办**：P2 图标内联；P3 首页信息架构；P4 存储报告结构；P5 手机报告结构；P6 `check_site.py`、交叉导航与文档收尾。
+- **未纳入基线**：`.vite/` 缓存删除与 `.trae-html-share-packages/` 为工具产物，未提交。
