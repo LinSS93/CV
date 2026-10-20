@@ -6,6 +6,7 @@
   if(!sections.length||!dialog)return;
   const current=document.getElementById('readingCurrent');
   const nav=document.getElementById('readingNav');
+  const label=document.querySelector('[data-reading-label]')?.dataset.readingLabel||'阅读路线';
   sections.forEach((s,i)=>{
     const a=document.createElement('a'), n=document.createElement('span');
     a.href=`#${s.id}`;n.textContent=String(i+1).padStart(2,'0');
@@ -19,7 +20,7 @@
     document.documentElement.style.setProperty('--reading-progress',height>0?String(Math.max(0,Math.min(1,scrollY/height))):'0');
     let active=-1;
     sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.36)active=i;});
-    current.textContent=active<0?'存储芯片研究':`${String(active+1).padStart(2,'0')} / ${sections[active].dataset.readingTitle}`;
+    current.textContent=active<0?label:`${String(active+1).padStart(2,'0')} / ${sections[active].dataset.readingTitle}`;
     links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   }
   const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};

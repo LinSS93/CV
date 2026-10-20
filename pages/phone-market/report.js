@@ -414,8 +414,6 @@
     document.querySelectorAll('svg[viewBox]').forEach(svg=>chartSizes.observe(svg));
     readableCharts();
     if(location.hash)requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView({behavior:'instant',block:'start'}));
-    let scrollPending=false;
-    addEventListener('scroll',()=>{if(scrollPending)return;scrollPending=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('.reading-progress').style.width=`${max>0?scrollY/max*100:0}%`;scrollPending=false;});},{passive:true});
     if(!reducedMotion){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('scroll-reveal');observer.unobserve(entry.target);}}),{threshold:.06});document.querySelectorAll('.section-heading').forEach(el=>observer.observe(el));}
   }
   init().catch(error=>{console.error(error);$('insightGrid').innerHTML='';$('loadError').hidden=false;$('loadError').textContent='交互数据暂时无法加载，请刷新页面。若直接打开本地HTML，请通过本地预览地址查看；页面底部仍提供报告数据下载。';});
