@@ -1,0 +1,570 @@
+{
+  "meta": {
+    "title": "中国智能手机年度市场数据",
+    "periodStart": 2016,
+    "periodEnd": 2025,
+    "updated": "2026-10-02",
+    "unit": "百万台",
+    "shareUnit": "%",
+    "metric": "smartphone_shipments",
+    "sourceName": "IDC Quarterly Mobile Phone Tracker",
+    "selectionPolicy": "每个统计期和指标采用一项数值；优先直接发布资料，其次采用可追溯的发布稿或数据转载；预测不替代实际年度数据"
+  },
+  "methodology": {
+    "annualYoY": "采用来源公布同比，不以显示精度的总量覆盖公布值",
+    "brandScope": "品牌归并遵循各年发布口径；荣耀独立前后的华为不作为同一集团范围计算长期增速",
+    "reportedShipments": "reported 为来源发布的品牌出货量",
+    "estimatedShipments": "share-estimate 为年度总量乘公布份额，四舍五入至 0.1 百万台；展示时明确标为折算值",
+    "rounding": "公开数值保留来源精度，不强制归一化；份额合计容许 0.3 个百分点舍入差，出货量合计容许 0.3 百万台舍入差",
+    "missingBrand": "未进入当年 TOP5 的品牌不补零",
+    "ties": "并列排名遵循采用的榜单标注"
+  },
+  "annual": [
+    {
+      "year": 2016,
+      "total": 467.3,
+      "reportedYoY": 8.7,
+      "sourceIds": [
+        "idc2016"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "OPPO",
+          "rank": 1,
+          "share": 16.8,
+          "shipments": 78.4
+        },
+        {
+          "brand": "华为",
+          "rank": 2,
+          "share": 16.4,
+          "shipments": 76.6
+        },
+        {
+          "brand": "vivo",
+          "rank": 3,
+          "share": 14.8,
+          "shipments": 69.2
+        },
+        {
+          "brand": "苹果",
+          "rank": 4,
+          "share": 9.6,
+          "shipments": 44.9
+        },
+        {
+          "brand": "小米",
+          "rank": 5,
+          "share": 8.9,
+          "shipments": 41.5
+        }
+      ],
+      "others": {
+        "share": 33.5,
+        "shipments": 156.7
+      },
+      "shipmentsBasis": "reported"
+    },
+    {
+      "year": 2017,
+      "total": 444.3,
+      "reportedYoY": -4.9,
+      "sourceIds": [
+        "idc2017",
+        "idc2017table"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "华为",
+          "rank": 1,
+          "share": 20.4,
+          "shipments": 90.9
+        },
+        {
+          "brand": "OPPO",
+          "rank": 2,
+          "share": 18.1,
+          "shipments": 80.5
+        },
+        {
+          "brand": "vivo",
+          "rank": 3,
+          "share": 15.4,
+          "shipments": 68.6
+        },
+        {
+          "brand": "小米",
+          "rank": 4,
+          "share": 12.4,
+          "shipments": 55.1
+        },
+        {
+          "brand": "苹果",
+          "rank": 5,
+          "share": 9.3,
+          "shipments": 41.1
+        }
+      ],
+      "others": {
+        "share": 24.4,
+        "shipments": 108.2
+      },
+      "shipmentsBasis": "reported"
+    },
+    {
+      "year": 2018,
+      "total": 397.7,
+      "reportedYoY": -10.5,
+      "sourceIds": [
+        "idc2018"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "华为",
+          "rank": 1,
+          "share": 26.4,
+          "shipments": 105.0
+        },
+        {
+          "brand": "OPPO",
+          "rank": 2,
+          "share": 19.8,
+          "shipments": 78.9
+        },
+        {
+          "brand": "vivo",
+          "rank": 3,
+          "share": 19.1,
+          "shipments": 76.0
+        },
+        {
+          "brand": "小米",
+          "rank": 4,
+          "share": 13.1,
+          "shipments": 52.0
+        },
+        {
+          "brand": "苹果",
+          "rank": 5,
+          "share": 9.1,
+          "shipments": 36.3
+        }
+      ],
+      "others": {
+        "share": 12.5,
+        "shipments": 49.5
+      },
+      "shipmentsBasis": "reported"
+    },
+    {
+      "year": 2019,
+      "total": 366.7,
+      "reportedYoY": -7.5,
+      "sourceIds": [
+        "idc2019"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "华为",
+          "rank": 1,
+          "share": 38.3,
+          "shipments": 140.4
+        },
+        {
+          "brand": "vivo",
+          "rank": 2,
+          "share": 18.1,
+          "shipments": 66.4
+        },
+        {
+          "brand": "OPPO",
+          "rank": 3,
+          "share": 17.1,
+          "shipments": 62.7
+        },
+        {
+          "brand": "小米",
+          "rank": 4,
+          "share": 10.9,
+          "shipments": 40.0
+        },
+        {
+          "brand": "苹果",
+          "rank": 5,
+          "share": 8.9,
+          "shipments": 32.6
+        }
+      ],
+      "others": {
+        "share": 6.7,
+        "shipments": 24.6
+      },
+      "shipmentsBasis": "share-estimate"
+    },
+    {
+      "year": 2020,
+      "total": 325.7,
+      "reportedYoY": -11.2,
+      "sourceIds": [
+        "idc2020"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "华为",
+          "rank": 1,
+          "share": 38.3,
+          "shipments": 124.9
+        },
+        {
+          "brand": "vivo",
+          "rank": 2,
+          "share": 17.7,
+          "shipments": 57.5
+        },
+        {
+          "brand": "OPPO",
+          "rank": 3,
+          "share": 17.4,
+          "shipments": 56.7
+        },
+        {
+          "brand": "小米",
+          "rank": 4,
+          "share": 12.0,
+          "shipments": 39.0
+        },
+        {
+          "brand": "苹果",
+          "rank": 5,
+          "share": 11.1,
+          "shipments": 36.1
+        }
+      ],
+      "others": {
+        "share": 3.5,
+        "shipments": 11.5
+      },
+      "shipmentsBasis": "reported"
+    },
+    {
+      "year": 2021,
+      "total": 329.3,
+      "reportedYoY": 1.1,
+      "sourceIds": [
+        "idc2021"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "vivo",
+          "rank": 1,
+          "share": 21.5,
+          "shipments": 71.0
+        },
+        {
+          "brand": "OPPO",
+          "rank": 2,
+          "share": 20.4,
+          "shipments": 67.1
+        },
+        {
+          "brand": "小米",
+          "rank": 3,
+          "share": 15.5,
+          "shipments": 51.1
+        },
+        {
+          "brand": "苹果",
+          "rank": 4,
+          "share": 15.3,
+          "shipments": 50.3
+        },
+        {
+          "brand": "荣耀",
+          "rank": 5,
+          "share": 11.7,
+          "shipments": 38.6
+        }
+      ],
+      "others": {
+        "share": 15.6,
+        "shipments": 51.3
+      },
+      "shipmentsBasis": "reported"
+    },
+    {
+      "year": 2022,
+      "total": 285.8,
+      "reportedYoY": -13.2,
+      "sourceIds": [
+        "idc2022",
+        "idc2022table"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "vivo",
+          "rank": 1,
+          "share": 18.6,
+          "shipments": 53.2
+        },
+        {
+          "brand": "荣耀",
+          "rank": 2,
+          "share": 18.1,
+          "shipments": 51.8
+        },
+        {
+          "brand": "OPPO",
+          "rank": 3,
+          "share": 16.8,
+          "shipments": 48.0
+        },
+        {
+          "brand": "苹果",
+          "rank": 4,
+          "share": 16.8,
+          "shipments": 48.0
+        },
+        {
+          "brand": "小米",
+          "rank": 5,
+          "share": 13.7,
+          "shipments": 39.2
+        }
+      ],
+      "others": {
+        "share": 16.0,
+        "shipments": 45.8
+      },
+      "shipmentsBasis": "reported"
+    },
+    {
+      "year": 2023,
+      "total": 271.3,
+      "reportedYoY": -5.0,
+      "sourceIds": [
+        "idc2023",
+        "idc2023shares"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "苹果",
+          "rank": 1,
+          "share": 17.3,
+          "shipments": 46.9
+        },
+        {
+          "brand": "荣耀",
+          "rank": 2,
+          "share": 17.1,
+          "shipments": 46.4
+        },
+        {
+          "brand": "OPPO",
+          "rank": 3,
+          "share": 16.7,
+          "shipments": 45.3
+        },
+        {
+          "brand": "vivo",
+          "rank": 4,
+          "share": 16.5,
+          "shipments": 44.8
+        },
+        {
+          "brand": "小米",
+          "rank": 5,
+          "share": 13.2,
+          "shipments": 35.8
+        }
+      ],
+      "others": {
+        "share": 19.1,
+        "shipments": 51.8
+      },
+      "shipmentsBasis": "share-estimate"
+    },
+    {
+      "year": 2024,
+      "total": 286.2,
+      "reportedYoY": 5.6,
+      "sourceIds": [
+        "idc2024",
+        "idc2025"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "vivo",
+          "rank": 1,
+          "share": 17.2,
+          "shipments": 49.2
+        },
+        {
+          "brand": "华为",
+          "rank": 2,
+          "share": 16.6,
+          "shipments": 47.5
+        },
+        {
+          "brand": "苹果",
+          "rank": 3,
+          "share": 15.5,
+          "shipments": 44.4
+        },
+        {
+          "brand": "荣耀",
+          "rank": 4,
+          "share": 14.9,
+          "shipments": 42.6
+        },
+        {
+          "brand": "OPPO",
+          "rank": 5,
+          "share": 14.8,
+          "shipments": 42.4
+        }
+      ],
+      "others": {
+        "share": 21.0,
+        "shipments": 60.1
+      },
+      "shipmentsBasis": "share-estimate"
+    },
+    {
+      "year": 2025,
+      "total": 284.4,
+      "reportedYoY": -0.6,
+      "sourceIds": [
+        "idc2025"
+      ],
+      "brandScope": "采用当年 IDC 年度榜单的品牌归并口径",
+      "brands": [
+        {
+          "brand": "华为",
+          "rank": 1,
+          "share": 16.4,
+          "shipments": 46.7
+        },
+        {
+          "brand": "苹果",
+          "rank": 2,
+          "share": 16.2,
+          "shipments": 46.2
+        },
+        {
+          "brand": "vivo",
+          "rank": 2,
+          "share": 16.2,
+          "shipments": 46.1
+        },
+        {
+          "brand": "小米",
+          "rank": 4,
+          "share": 15.4,
+          "shipments": 43.8
+        },
+        {
+          "brand": "OPPO",
+          "rank": 4,
+          "share": 15.3,
+          "shipments": 43.4
+        }
+      ],
+      "others": {
+        "share": 20.5,
+        "shipments": 58.2
+      },
+      "shipmentsBasis": "reported"
+    }
+  ],
+  "sources": {
+    "idc2016": {
+      "label": "2016 年度市场数据",
+      "publisher": "IDC / Financial Express 转载",
+      "url": "https://www.financialexpress.com/business/industry-apple-samsung-getting-pushed-around-in-china-by-local-phone-brands-oppo-and-huawei-539897/",
+      "type": "data-reprint"
+    },
+    "idc2017": {
+      "label": "2017 年度市场报告",
+      "publisher": "IDC / TelecomTV 发布",
+      "url": "https://www.telecomtv.com/content/devices/the-china-smartphone-market-declined-by-15-7-yoy-in-2017q4-and-4-9-in-2017-29803/",
+      "type": "release-reprint"
+    },
+    "idc2017table": {
+      "label": "2017 品牌出货量与份额",
+      "publisher": "IDC / Gizmochina 转载",
+      "url": "https://www.gizmochina.com/2018/02/07/idc-report-2017-china-suffers-5-decline-smartphone-market/",
+      "type": "data-reprint"
+    },
+    "idc2018": {
+      "label": "2018 年度市场数据",
+      "publisher": "IDC / 杰美特招股资料转载",
+      "url": "https://qccdata.qichacha.com/ReportData/PDF/210ce7bfa218f700491699163d0fd828.pdf",
+      "type": "data-reprint"
+    },
+    "idc2019": {
+      "label": "2019 年度市场报告",
+      "publisher": "IDC / Display Daily 发布",
+      "url": "https://displaydaily.com/china-s-smartphone-market-dropped-7-5-in-2019-as-outlook-for-2020-remains-challenging-due-to-coronavirus-idc-reports/",
+      "type": "release-reprint"
+    },
+    "idc2020": {
+      "label": "2020 年度市场数据",
+      "publisher": "IDC / 前瞻数据库整理",
+      "url": "https://d.qianzhan.com/xnews/detail/541/210312-c64285da.html",
+      "type": "data-reprint"
+    },
+    "idc2021": {
+      "label": "2021 年度市场报告",
+      "publisher": "IDC / Communications Today 发布",
+      "url": "https://www.communicationstoday.co.in/chinas-smartphone-market-grew-1-1-in-2021-despite-supply-chain-disruptions/",
+      "type": "release-reprint"
+    },
+    "idc2022": {
+      "label": "2022 年度市场报告",
+      "publisher": "IDC / Communications Today 发布",
+      "url": "https://www.communicationstoday.co.in/chinas-smartphone-market-fell-13-2-to-a-decade-low-in-2022/",
+      "type": "release-reprint"
+    },
+    "idc2022table": {
+      "label": "2022 品牌出货量与份额",
+      "publisher": "IDC / 智动力公开披露文件转载",
+      "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=9253688&stockid=300686",
+      "type": "data-reprint"
+    },
+    "idc2023": {
+      "label": "2023 年度市场报告",
+      "publisher": "IDC / Light Reading 发布",
+      "url": "https://www.lightreading.com/smartphones-devices/apple-captures-top-spot-in-china-smartphone-market-in-2023-for-the-first-time-ever-idc",
+      "type": "release-reprint"
+    },
+    "idc2023shares": {
+      "label": "2023 品牌年度份额",
+      "publisher": "IDC / 电子产品世界转载",
+      "url": "https://www.eepw.com.cn/article/202402/455420.htm",
+      "type": "data-reprint"
+    },
+    "idc2024": {
+      "label": "2024 年度市场报告",
+      "publisher": "IDC / TelecomTV 发布",
+      "url": "https://www.telecomtv.com/content/access-evolution/china-s-smartphone-market-rebounds-with-5-6-growth-in-2024-fueled-by-vivo-and-huawei-52211/",
+      "type": "release-reprint"
+    },
+    "idc2025": {
+      "label": "2025 年度市场报告",
+      "publisher": "IDC",
+      "url": "https://www.idc.com/resource-center/press-releases/2025年中国智能手机市场出货维稳，huawei重登榜首/",
+      "tableUrl": "https://www.idc.com/wp-content/uploads/2026/01/ArthurGuo20250121c.png",
+      "type": "primary",
+      "published": "2026-01-20"
+    }
+  }
+}

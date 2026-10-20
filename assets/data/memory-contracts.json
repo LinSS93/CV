@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "verified": "2026-10-02",
+    "unit": "% QoQ",
+    "priceBasis": "contract",
+    "statistic": "publication_forecast",
+    "scope": {
+      "dram": "传统DRAM，不含HBM",
+      "nand": "整体NAND Flash"
+    },
+    "methodology": "各季度采用已核对的TrendForce公开预测区间；保留发布日期与预测属性，不连乘为全年实际涨幅。"
+  },
+  "contracts": [
+    {
+      "quarter": "2026 Q1",
+      "dram": [
+        90,
+        95
+      ],
+      "nand": [
+        55,
+        60
+      ],
+      "source": "tf1",
+      "status": "当时预测"
+    },
+    {
+      "quarter": "2026 Q2",
+      "dram": [
+        58,
+        63
+      ],
+      "nand": [
+        70,
+        75
+      ],
+      "source": "tf2",
+      "status": "当时预测"
+    },
+    {
+      "quarter": "2026 Q3",
+      "dram": [
+        13,
+        18
+      ],
+      "nand": [
+        10,
+        15
+      ],
+      "source": "tf3",
+      "status": "当时预测"
+    },
+    {
+      "quarter": "2026 Q4",
+      "dram": [
+        10,
+        15
+      ],
+      "nand": [
+        15,
+        20
+      ],
+      "source": "tf4",
+      "status": "季度预测"
+    }
+  ],
+  "sources": {
+    "tf1": {
+      "label": "TrendForce · Q1预测修订",
+      "date": "2026-02-02",
+      "url": "https://www.trendforce.com/presscenter/news/20260202-12911.html",
+      "evidence": "Q1传统DRAM合同价预计环比+90–95%，整体NAND +55–60%；手机LPDDR4X/5X另预计约+90%。",
+      "kind": "forecast"
+    },
+    "tf2": {
+      "label": "TrendForce · Q2预测",
+      "date": "2026-03-31",
+      "url": "https://www.trendforce.com/presscenter/news/20260331-12995.html",
+      "evidence": "Q2传统DRAM合同价预计环比+58–63%，整体NAND +70–75%；手机品牌面对成本压力，eMMC/UFS供给也受挤压。",
+      "kind": "forecast"
+    },
+    "tf3": {
+      "label": "TrendForce · Q3预测",
+      "date": "2026-07-03",
+      "url": "https://www.trendforce.com/presscenter/news/20260703-13134.html",
+      "evidence": "Q3传统DRAM合同价预计环比+13–18%，整体NAND +10–15%；手机零售价可能上调，消费需求放缓使涨幅趋缓。",
+      "kind": "forecast"
+    },
+    "tf4": {
+      "label": "TrendForce · Q4预测",
+      "date": "2026-09-30",
+      "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
+      "evidence": "Q4传统DRAM合同价预计环比+10–15%，整体NAND +15–20%；仍为预测，尚非季度结算结果。",
+      "kind": "forecast"
+    }
+  }
+}

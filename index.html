@@ -1,260 +1,288 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>林成哲的简历</title>
-    <script src="./vendor/tailwind.min.js"></script>
-    <script src="./vendor/react.production.min.js"></script>
-    <script src="./vendor/react-dom.production.min.js"></script>
-    <script src="./vendor/framer-motion.js"></script>
-    <script src="./vendor/iconify-icon.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --ink: #1a1a1a;
-            --ink-secondary: #4a4a4a;
-            --ink-muted: #6c6a64;
-            --parchment: #f5f1e8;
-            --parchment-card: #ede8db;
-            --parchment-border: #d8d0c0;
-            --parchment-hover: #e8e2d4;
-            --ink-blue: #2c5282;
-            --ink-blue-light: #3a6ba5;
-        }
-
-        body {
-            background: var(--parchment);
-            color: var(--ink);
-            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-        }
-
-        html {
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        .font-serif {
-            font-family: 'Source Han Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes breathe {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-
-        .float-animation {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .breathe-animation {
-            animation: breathe 2s ease-in-out infinite;
-        }
-
-        .card-hover {
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 20px rgba(44, 82, 130, 0.08);
-            border-color: var(--ink-blue);
-        }
-
-        .glass-effect {
-            background: var(--parchment-card);
-            border: 1px solid var(--parchment-border);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .glass-effect:hover {
-            background: var(--parchment-hover);
-            border-color: var(--ink-blue);
-        }
-
-        .gradient-text {
-            color: var(--ink);
-        }
-
-        .scroll-indicator {
-            animation: breathe 2s ease-in-out infinite;
-        }
-
-        .nav-blur {
-            background: rgba(245, 241, 232, 0.92);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--parchment-border);
-        }
-
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--ink-blue);
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .nav-link:hover {
-            color: var(--ink-blue);
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei', Georgia, 'Times New Roman', serif;
-            letter-spacing: -0.01em;
-        }
-
-        .kpi-value {
-            font-family: 'Source Han Serif SC', 'Microsoft YaHei', Georgia, serif;
-            font-variant-numeric: tabular-nums;
-        }
-
-        </style>
-</head>
-<body>
+    <meta name="theme-color" content="#f4f3ef">
+    <meta name="description" content="林成哲的简历：市场营销专业，数据分析与商业分析方向。覆盖人力、招聘、销售与经营数据，附存储芯片与中国手机市场研究报告。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:site_name" content="林成哲的简历">
+    <meta property="og:title" content="林成哲的简历 · 数据分析与商业分析">
+    <meta property="og:description" content="市场营销专业，具备人力、招聘、销售与经营数据分析经验，附存储芯片与中国手机市场研究报告。">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/theme.css">
+    <title>林成哲的简历</title>
+    <script src="./vendor/tailwind.min.js"></script>
+    <script src="./vendor/react.production.min.js"></script>
+    <script src="./vendor/react-dom.production.min.js"></script>
+    <script src="./vendor/framer-motion.js"></script>
+    <script src="./vendor/iconify-icon.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink: var(--site-text);
+            --ink-secondary: var(--site-muted);
+            --ink-muted: var(--site-faint);
+            --parchment: var(--site-bg);
+            --parchment-card: var(--site-panel);
+            --parchment-border: var(--site-line);
+            --parchment-hover: var(--site-raised);
+            --ink-blue: var(--site-accent);
+            --ink-blue-light: var(--site-accent-hover);
+        }
+
+        body {
+            background: var(--parchment);
+            color: var(--ink);
+            font-family: var(--site-font);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        html {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-serif {
+            font-family: 'Source Han Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .breathe-animation {
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        .card-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(44, 82, 130, 0.08);
+            border-color: var(--ink-blue);
+        }
+
+        .glass-effect {
+            background: var(--parchment-card);
+            border: 1px solid var(--parchment-border);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-effect:hover {
+            background: var(--parchment-hover);
+            border-color: var(--ink-blue);
+        }
+
+        .gradient-text {
+            color: var(--ink);
+        }
+
+        .scroll-indicator {
+            animation: breathe 2s ease-in-out infinite;
+        }
+
+        .nav-blur {
+            background: color-mix(in srgb,var(--site-bg) 94%,transparent);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--parchment-border);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ink-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--ink-blue);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei', Georgia, 'Times New Roman', serif;
+            letter-spacing: -0.01em;
+        }
+
+        .kpi-value {
+            font-family: 'Source Han Serif SC', 'Microsoft YaHei', Georgia, serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        </style>
+    <link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/editorial.css">
+</head>
+<body>
     <div id="root"></div>
 
-    <script>
-const {
-  useState,
-  useEffect,
-  useRef
-} = React;
-const {
-  motion,
-  useInView
-} = Motion;
-
-// Card Component
-const Card = ({
-  children,
-  className = "",
-  delay = 0
-}) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    once: true,
-    margin: "-50px"
-  });
-  return /*#__PURE__*/React.createElement(motion.div, {
-    ref: ref,
-    initial: {
-      opacity: 0,
-      y: 60,
-      scale: 0.95
-    },
-    animate: isInView ? {
-      opacity: 1,
-      y: 0,
-      scale: 1
-    } : {},
-    transition: {
-      duration: 0.8,
-      delay,
-      ease: [0.22, 1, 0.36, 1]
-    },
-    whileHover: {
-      y: -8,
-      scale: 1.02
-    },
-    className: `relative group ${className}`
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "relative h-full glass-effect rounded-3xl p-8 transition-all duration-500 overflow-hidden"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "relative z-10"
-  }, children)));
-};
-
-// Image Carousel Component
+    <noscript>
+      <div class="site-container" style="padding:48px 0 96px">
+        <h1 style="margin-bottom:16px">林成哲 · 数据分析与商业分析</h1>
+        <p>延边大学（211）市场营销专业 · 成都</p>
+        <p style="margin-top:16px">本页由 React 渲染，启用 JavaScript 可查看完整履历、作品与交互报告。以下内容可直接访问：</p>
+        <ul style="margin:16px 0 0 22px">
+          <li><a class="site-link" href="./pages/memory_chip_price_analysis.html">从手机到 AI 服务器：存储芯片为什么涨价？</a></li>
+          <li><a class="site-link" href="./pages/china_phone_market_analysis.html">2026 中国手机市场观察</a></li>
+        </ul>
+        <p style="margin-top:16px">联系：<a class="site-link" href="mailto:linchengzhe1993@msn.cn">linchengzhe1993@msn.cn</a></p>
+      </div>
+    </noscript>
+
+    <script>
+const {
+  useState,
+  useEffect,
+  useRef
+} = React;
+const {
+  motion,
+  useInView
+} = Motion;
+
+// Card Component
+const Card = ({
+  children,
+  className = "",
+  delay = 0
+}) => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, {
+    once: true,
+    margin: "-50px"
+  });
+  return /*#__PURE__*/React.createElement(motion.div, {
+    ref: ref,
+    initial: {
+      opacity: 0,
+      y: 60,
+      scale: 0.95
+    },
+    animate: isInView ? {
+      opacity: 1,
+      y: 0,
+      scale: 1
+    } : {},
+    transition: {
+      duration: 0.8,
+      delay,
+      ease: [0.22, 1, 0.36, 1]
+    },
+    whileHover: {
+      y: -8,
+      scale: 1.02
+    },
+    className: `relative group ${className}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative h-full glass-effect rounded-3xl p-8 transition-all duration-500 overflow-hidden"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative z-10"
+  }, children)));
+};
+
+// Image Carousel Component
 const ImageCarousel = ({
-  images
-}) => {
-  const [current, setCurrent] = useState(0);
-  const [nextIdx, setNextIdx] = useState(null);
-  const [dir, setDir] = useState(0);
-  const [slide, setSlide] = useState(false);
-  const [lightbox, setLightbox] = useState(false);
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
-  useEffect(() => {
-    if (nextIdx !== null) {
-      const raf = requestAnimationFrame(() => {
-        requestAnimationFrame(() => setSlide(true));
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-  }, [nextIdx]);
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = e => {
-      if (e.key === 'Escape') setLightbox(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox]);
-  const go = d => {
-    if (nextIdx !== null) return;
-    const next = d === 1 ? current === images.length - 1 ? 0 : current + 1 : current === 0 ? images.length - 1 : current - 1;
-    setDir(d);
-    setSlide(false);
-    setNextIdx(next);
-    setTimeout(() => {
-      setCurrent(next);
-      setNextIdx(null);
-      setSlide(false);
-    }, 380);
-  };
-  const prev = () => go(-1);
-  const next = () => go(1);
-  const onTouchStart = e => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-  const onTouchMove = e => {
-    touchEndX.current = e.touches[0].clientX;
-  };
-  const onTouchEnd = () => {
-    const delta = touchStartX.current - touchEndX.current;
-    if (Math.abs(delta) > 50) delta > 0 ? next() : prev();
-  };
-  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: "relative overflow-hidden rounded-xl group/carousel cursor-pointer",
-    onTouchStart: onTouchStart,
-    onTouchMove: onTouchMove,
-    onTouchEnd: onTouchEnd
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "relative w-full",
-    style: {
-      aspectRatio: '4/3'
-    },
-    onClick: () => setLightbox(true)
+  images,
+  alts = []
+}) => {
+  const [current, setCurrent] = useState(0);
+  const [nextIdx, setNextIdx] = useState(null);
+  const [dir, setDir] = useState(0);
+  const [slide, setSlide] = useState(false);
+  const [lightbox, setLightbox] = useState(false);
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
+  useEffect(() => {
+    if (nextIdx !== null) {
+      const raf = requestAnimationFrame(() => {
+        requestAnimationFrame(() => setSlide(true));
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [nextIdx]);
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = e => {
+      if (e.key === 'Escape') setLightbox(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
+  const go = d => {
+    if (nextIdx !== null) return;
+    const next = d === 1 ? current === images.length - 1 ? 0 : current + 1 : current === 0 ? images.length - 1 : current - 1;
+    setDir(d);
+    setSlide(false);
+    setNextIdx(next);
+    setTimeout(() => {
+      setCurrent(next);
+      setNextIdx(null);
+      setSlide(false);
+    }, 380);
+  };
+  const prev = () => go(-1);
+  const next = () => go(1);
+  const onTouchStart = e => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchMove = e => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = () => {
+    const delta = touchStartX.current - touchEndX.current;
+    if (Math.abs(delta) > 50) delta > 0 ? next() : prev();
+  };
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "relative overflow-hidden rounded-xl group/carousel cursor-pointer",
+    onTouchStart: onTouchStart,
+    onTouchMove: onTouchMove,
+    onTouchEnd: onTouchEnd
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative w-full",
+    style: {
+      aspectRatio: '4/3'
+    },
+    onClick: () => setLightbox(true)
   }, /*#__PURE__*/React.createElement("img", {
     src: images[current],
-    alt: "",
+    alt: alts[current] || "",
+    loading: "lazy",
+    decoding: "async",
     className: "w-full h-auto object-contain select-none absolute top-1/2 left-0",
     draggable: false,
     style: {
@@ -263,1627 +291,1604 @@ const ImageCarousel = ({
     }
   }), nextIdx !== null && /*#__PURE__*/React.createElement("img", {
     src: images[nextIdx],
-    alt: "",
-    className: "w-full h-auto object-contain select-none absolute top-1/2 left-0",
-    draggable: false,
-    style: {
-      transform: `translateY(-50%) translateX(${slide ? 0 : dir * 100}%)`,
-      transition: slide ? 'transform 0.35s ease-in-out' : 'none'
-    }
-  })), images.length > 1 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
-    onClick: e => {
-      e.stopPropagation();
-      prev();
-    },
-    className: "absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f5f1e8]/50 border border-[#d8d0c0] flex items-center justify-center text-[#1a1a1a]/60 hover:text-[#1a1a1a] hover:bg-[#f5f1e8]/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10"
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:chevron-left",
-    style: {
-      fontSize: "16px"
-    }
-  })), /*#__PURE__*/React.createElement("button", {
-    onClick: e => {
-      e.stopPropagation();
-      next();
-    },
-    className: "absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#f5f1e8]/50 border border-[#d8d0c0] flex items-center justify-center text-[#1a1a1a]/60 hover:text-[#1a1a1a] hover:bg-[#f5f1e8]/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10"
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:chevron-right",
-    style: {
-      fontSize: "16px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"
-  }, images.map((_, i) => /*#__PURE__*/React.createElement("button", {
-    key: i,
-    onClick: e => {
-      e.stopPropagation();
-      if (i !== current && nextIdx === null) go(i > current ? 1 : -1);
-    },
-    className: `w-2 h-2 rounded-full transition-all ${i === current ? 'bg-white scale-110' : 'bg-white/30 hover:bg-[#e8e2d4]'}`
-  }))))), lightbox && ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
-    className: "fixed inset-0 z-[9999] bg-[#f5f1e8]/95 flex items-center justify-center",
-    onClick: () => setLightbox(false)
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: () => setLightbox(false),
-    className: "absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 border border-[#2c5282] flex items-center justify-center text-[#1a1a1a] hover:bg-white/20 transition-all z-10"
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:close",
-    style: {
-      fontSize: "24px"
-    }
+    alt: alts[nextIdx] || "",
+    loading: "lazy",
+    decoding: "async",
+    className: "w-full h-auto object-contain select-none absolute top-1/2 left-0",
+    draggable: false,
+    style: {
+      transform: `translateY(-50%) translateX(${slide ? 0 : dir * 100}%)`,
+      transition: slide ? 'transform 0.35s ease-in-out' : 'none'
+    }
+  })), images.length > 1 && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    onClick: e => {
+      e.stopPropagation();
+      prev();
+    },
+    className: "absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[var(--site-bg)]/50 border border-[var(--site-line)] flex items-center justify-center text-[var(--site-text)]/60 hover:text-[var(--site-text)] hover:bg-[var(--site-bg)]/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10"
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:chevron-left",
+    style: {
+      fontSize: "16px"
+    }
+  })), /*#__PURE__*/React.createElement("button", {
+    onClick: e => {
+      e.stopPropagation();
+      next();
+    },
+    className: "absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[var(--site-bg)]/50 border border-[var(--site-line)] flex items-center justify-center text-[var(--site-text)]/60 hover:text-[var(--site-text)] hover:bg-[var(--site-bg)]/70 transition-all opacity-0 group-hover/carousel:opacity-100 z-10"
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:chevron-right",
+    style: {
+      fontSize: "16px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"
+  }, images.map((_, i) => /*#__PURE__*/React.createElement("button", {
+    key: i,
+    onClick: e => {
+      e.stopPropagation();
+      if (i !== current && nextIdx === null) go(i > current ? 1 : -1);
+    },
+    className: `w-2 h-2 rounded-full transition-all ${i === current ? 'bg-white scale-110' : 'bg-white/30 hover:bg-[var(--site-raised)]'}`
+  }))))), lightbox && ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
+    className: "fixed inset-0 z-[9999] bg-[var(--site-bg)]/95 flex items-center justify-center",
+    onClick: () => setLightbox(false)
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setLightbox(false),
+    className: "absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 border border-[var(--site-accent)] flex items-center justify-center text-[var(--site-text)] hover:bg-white/20 transition-all z-10"
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:close",
+    style: {
+      fontSize: "24px"
+    }
   })), /*#__PURE__*/React.createElement("img", {
     src: images[current],
-    alt: "",
-    className: "max-w-full max-h-full object-contain p-8",
-    onClick: e => e.stopPropagation()
-  })), document.body));
-};
-
-// Hero Section
-const HeroSection = () => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  useEffect(() => {
-    setTimeout(() => setIsLoaded(true), 100);
-  }, []);
-  return /*#__PURE__*/React.createElement("section", {
-    className: "h-screen flex flex-col items-center justify-center relative px-6 pt-20"
-  }, /*#__PURE__*/React.createElement(motion.div, {
-    initial: {
-      opacity: 0,
-      y: 30
-    },
-    animate: isLoaded ? {
-      opacity: 1,
-      y: 0
-    } : {},
-    transition: {
-      duration: 1,
-      ease: [0.22, 1, 0.36, 1]
-    },
-    className: "text-center max-w-5xl mx-auto relative z-10"
-  }, /*#__PURE__*/React.createElement(motion.h1, {
-    className: "text-3xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight gradient-text",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    animate: isLoaded ? {
-      opacity: 1,
-      y: 0
-    } : {},
-    transition: {
-      duration: 0.8,
-      delay: 0.2
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text block mb-2"
-  }, "\u81EA\u5E26\u5168\u76D8\u7ECF\u8425\u89C6\u89D2\u7684\u5206\u6790\u5E08"), /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u61C2\u5B8F\u89C2\u5546\u4E1A\u5468\u671F\uFF0C\u7CBE\u5FAE\u89C2\u6570\u636E\u843D\u5730")), /*#__PURE__*/React.createElement(motion.p, {
-    className: "text-lg md:text-xl lg:text-2xl text-[#4a4a4a] font-bold mb-4 tracking-wide max-w-3xl mx-auto",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    animate: isLoaded ? {
-      opacity: 1,
-      y: 0
-    } : {},
-    transition: {
-      duration: 0.8,
-      delay: 0.4
-    }
-  }, "\u5E94\u8058\u4EBA\uFF1A\u6797\u6210\u54F2"), /*#__PURE__*/React.createElement(motion.p, {
-    className: "text-lg md:text-xl lg:text-2xl text-[#4a4a4a] font-bold mb-4 tracking-wide max-w-3xl mx-auto",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    animate: isLoaded ? {
-      opacity: 1,
-      y: 0
-    } : {},
-    transition: {
-      duration: 0.8,
-      delay: 0.5
-    }
-  }, "\u5EF6\u8FB9\u5927\u5B66(211) \xB7 \u5E02\u573A\u8425\u9500\u4E13\u4E1A"), /*#__PURE__*/React.createElement(motion.p, {
-    className: "text-lg md:text-xl lg:text-2xl text-[#4a4a4a] font-bold mb-12 tracking-wide max-w-3xl mx-auto",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    animate: isLoaded ? {
-      opacity: 1,
-      y: 0
-    } : {},
-    transition: {
-      duration: 0.8,
-      delay: 0.6
-    }
-  }, "\u4E00\u4F4D\u517C\u5177\u5B8F\u89C2\u5546\u4E1A\u89C6\u89D2\u4E0E\u5FAE\u89C2\u6570\u636E\u843D\u5730\u80FD\u529B\u7684\u5206\u6790\u5E08\uFF0C\u62E5\u6709\u964D\u672C\u5B9E\u6218\u7ECF\u9A8C\uFF0C\u80FD\u654F\u9510\u8FD0\u7528AI\u5DE5\u5177\u63D0\u6548\u3002"), /*#__PURE__*/React.createElement(motion.div, {
-    className: "flex items-center justify-center gap-4 text-[#4a4a4a]",
-    initial: {
-      opacity: 0
-    },
-    animate: isLoaded ? {
-      opacity: 1
-    } : {},
-    transition: {
-      duration: 0.8,
-      delay: 0.6
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-16 h-[1px] bg-gradient-to-r from-[#f5f1e8] to-[#4a4a4a]"
-  }), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-[0.3em]"
-  }, "\u4E0A\u6ED1\u5C55\u5F00\u7B80\u5386"), /*#__PURE__*/React.createElement("div", {
-    className: "w-16 h-[1px] bg-gradient-to-l from-[#f5f1e8] to-[#4a4a4a]"
-  }))), /*#__PURE__*/React.createElement(motion.div, {
-    className: "absolute bottom-16 left-1/2 -translate-x-1/2 scroll-indicator",
-    initial: {
-      opacity: 0
-    },
-    animate: isLoaded ? {
-      opacity: 1
-    } : {},
-    transition: {
-      duration: 0.8,
-      delay: 0.8
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1a1a1a",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:keyboard-arrow-down",
-    style: {
-      fontSize: "32px"
-    }
-  }))));
-};
-
-// Bento Grid Section
-const BentoGrid = () => {
-  return /*#__PURE__*/React.createElement("section", {
-    id: "core",
-    className: "min-h-screen py-24 px-6 md:px-12 lg:px-20"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "max-w-7xl mx-auto"
-  }, /*#__PURE__*/React.createElement(motion.div, {
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "text-center mb-12"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u6838\u5FC3\u4F18\u52BF"))), /*#__PURE__*/React.createElement(Card, {
-    delay: 0.1,
-    className: "lg:col-span-2 mb-12"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-start gap-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-400 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#155e75",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:bolt",
-    style: {
-      fontSize: "32px"
-    }
-  })), "                                "), /*#__PURE__*/React.createElement("div", {
-    className: "text-base md:text-lg text-[#4a4a4a] leading-relaxed pt-2 space-y-3"
-  }, /*#__PURE__*/React.createElement("p", null, "\u62E5\u670910\u5E74+\u6570\u636E\u5206\u6790\u4E0E\u9500\u552E\u8FD0\u8425\u7ECF\u9A8C\uFF0C\u6DF1\u8015\"\u533A\u57DF\u76EE\u6807\u62C6\u89E3-\u9500\u552E\u7B56\u7565\u5236\u5B9A-\u6267\u884C\u843D\u5730\"\u5168\u94FE\u8DEF\u3002\u5728\u6597\u7C73\u4F18\u8058\u671F\u95F4\u8D1F\u8D23\u5DDD\u6E1D\u4E91\u8D354\u7701\u9500\u552E\u4E1A\u52A1\u6570\u636E\u5206\u6790\u4E0E\u76EE\u6807\u7BA1\u7406\uFF0C\u7D2F\u8BA1\u8F93\u51FA\u5B9A\u671F\u62A5\u8868500\u4F59\u4EFD\u3001\u4E13\u9879\u5206\u679080\u4F59\u4EFD\uFF0C\u5177\u5907\u4E30\u5BCC\u7684\u533A\u57DF\u9500\u552E\u8FD0\u8425\u5B9E\u6218\u7ECF\u9A8C\u3002"), /*#__PURE__*/React.createElement("p", null, "\u5728\u8D1D\u58F3\u627E\u623F\u4E3B\u5BFC\u4EBA\u529B\u6210\u672C\u4F18\u5316\u9879\u76EE\uFF0C\u901A\u8FC7\u6570\u636E\u5EFA\u6A21\u4E0E\u8DE8\u90E8\u95E8\u534F\u540C\uFF0C\u4E3A\u516C\u53F8\u8282\u7701\u7EA65400\u4E07\u5143\u4EBA\u529B\u6210\u672C\u3002\u7D2F\u8BA1\u8F93\u51FA\u4E13\u9898\u5206\u6790\u62A5\u544A\u4E0E\u5B9A\u671F\u62A5\u8868900\u4F59\u4EFD\uFF0C\u89C4\u8303\u6307\u6807150\u4F59\u4E2A\uFF0C\u5177\u5907\u4E30\u5BCC\u7684SOP\u6D41\u7A0B\u5EFA\u8BBE\u7ECF\u9A8C\u3002"), /*#__PURE__*/React.createElement("p", null, "\u719F\u7EC3\u8FD0\u7528SQL\u3001Python\u3001Power BI\u7B49\u6570\u636E\u5DE5\u5177\uFF0C\u64C5\u957F\u5C06\u6570\u636E\u6D1E\u5BDF\u8F6C\u5316\u4E3A\u53EF\u6267\u884C\u7684\u9500\u552E\u7B56\u7565\u4E0E\u54C1\u7C7B\u4F18\u5316\u65B9\u6848\u3002\u5BF9\u7535\u5B50\u6D88\u8D39\u54C1\u884C\u4E1A\u6709\u6301\u7EED\u5173\u6CE8\uFF0C\u957F\u671F\u8DDF\u8E2A\u534A\u5BFC\u4F53\u3001\u6D88\u8D39\u7535\u5B50\u8D5B\u9053\u6295\u8D44\u673A\u4F1A\uFF0C\u719F\u6089\u884C\u4E1A\u52A8\u6001\u4E0E\u5E02\u573A\u8D8B\u52BF\u3002")))), /*#__PURE__*/React.createElement(motion.div, {
-    id: "work",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "mt-20 mb-16"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-4xl md:text-5xl lg:text-6xl font-bold mb-10 text-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u5DE5\u4F5C\u8F68\u8FF9")), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-6"
-  }, /*#__PURE__*/React.createElement(Card, {
-    delay: 0.1,
-    className: "lg:col-span-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row gap-8"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-1/3 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-50 to-orange-50 border border-yellow-500 flex items-center justify-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#854d0e",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:storefront",
-    style: {
-      fontSize: "28px"
-    }
-  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-[#4a4a4a] block"
-  }, "2022.07 - \u81F3\u4ECA"), /*#__PURE__*/React.createElement("h4", {
-    className: "text-xl font-bold text-[#4a4a4a] leading-tight"
-  }, "\u5496\u5561\u5E97\u5408\u4F19\u4EBA \xB7 \u91D1\u878D\u6295\u8D44\u4EBA"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800"
-  }, "\u91D1\u878D\u6295\u8D44\u4EBA"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800"
-  }, "\u5496\u5561\u5E97\u5408\u4F19\u4EBA"))), /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-2/3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 text-base text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a] text-sm mb-1 font-semibold"
-  }, "\u5E02\u573A\u6D1E\u5BDF\u4E0E\u884C\u4E1A\u7814\u7A76"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 \u6301\u7EED\u8DDF\u8E2A\u6D88\u8D39\u7535\u5B50\u3001\u534A\u5BFC\u4F53\u5B58\u50A8\u8D5B\u9053\uFF0C\u6DF1\u5EA6\u7814\u7A76\u4F01\u4E1A\u8D22\u62A5\u4E0E\u884C\u4E1A\u52A8\u6001\uFF0C\u8FD0\u7528AI\u5DE5\u5177\u5FEB\u901F\u63D0\u53D6\u6838\u5FC3\u8D22\u52A1\u6307\u6807\u4E0E\u5E02\u573A\u8D8B\u52BF\uFF0C\u5F62\u6210\u5BF9\u7535\u5B50\u6D88\u8D39\u54C1\u5E02\u573A\u7684\u654F\u9510\u6D1E\u5BDF\u529B\uFF0C\u4E3A\u54C1\u7C7B\u8FD0\u8425\u63D0\u4F9B\u5E02\u573A\u5224\u65AD\u4F9D\u636E\u3002")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a] text-sm mb-1 font-semibold"
-  }, "\u54C1\u7C7B\u5168\u751F\u547D\u5468\u671F\u7BA1\u7406"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 \u6295\u8D44\u6210\u7ACB\"\u65E9\u5496\u591C\u9152\"\u6A21\u5F0F\u95E8\u5E97\uFF0C\u8D1F\u8D23\u54C1\u7C7B\u8FD0\u8425\u5168\u6D41\u7A0B\u3002\u4ECE\u65B0\u54C1\u5BFC\u5165\u671F\u7684\u5E02\u573A\u8C03\u7814\u4E0E\u9009\u54C1\u5B9A\u4EF7\uFF0C\u5230\u6210\u957F\u671F\u7684\u4E3B\u63A8\u7B56\u7565\u4E0E\u5C55\u9648\u4F18\u5316\uFF0C\u5230\u6210\u719F\u671F\u7684\u9500\u91CF\u6700\u5927\u5316\u4E0E\u5E93\u5B58\u7CBE\u7EC6\u5316\u7BA1\u7406\uFF0C\u518D\u5230\u9000\u5E02\u671F\u7684\u6C70\u6362\u51B3\u7B56\uFF0C\u5B9E\u64CD\u4EA7\u54C1\u5168\u751F\u547D\u5468\u671F\u7BA1\u7406\u3002\u642D\u5EFA\u7ECF\u8425\u6570\u636E\u6A21\u578B\uFF0C\u76D8\u70B9\u8425\u6536\u3001\u7545\u9500\u5355\u54C1\u6392\u540D\u3001\u65F6\u6BB5\u5BA2\u6D41\u5360\u6BD4\u53CA\u6210\u672C\u7ED3\u6784\uFF0C\u5F62\u6210\u65E5\u5E38\u7ECF\u8425\u62A5\u8868\uFF0C\u4EE5\u6570\u636E\u9A71\u52A8\u8C03\u6574\u4EA7\u54C1\u63A8\u5355\u7B56\u7565\u3001\u8FDB\u8D27\u5907\u6599\u4E0E\u5B9A\u4EF7\u65B9\u6848\uFF0C\u5B9E\u73B0\u95E8\u5E97\u6301\u7EED\u76C8\u5229\u3002")))))), /*#__PURE__*/React.createElement(Card, {
-    delay: 0.2,
-    className: "lg:col-span-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row gap-8"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-1/3 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-red-50 to-orange-50 border border-red-500 flex items-center justify-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#991b1b",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:apartment",
-    style: {
-      fontSize: "28px"
-    }
-  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-[#4a4a4a] block"
-  }, "2020.05 - 2022.06"), /*#__PURE__*/React.createElement("h4", {
-    className: "text-xl font-bold text-[#4a4a4a]"
-  }, "\u8D1D\u58F3\u627E\u623F"))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-2 text-sm text-[#4a4a4a] mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0"
-  }), /*#__PURE__*/React.createElement("span", null, "2020.05 - 2021.08 ", /*#__PURE__*/React.createElement("span", {
-    className: "text-[#4a4a4a]"
-  }, "HRSSC \u6570\u636E\u5206\u6790\u4E13\u5458"), " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-red-800/80 text-xs"
-  }, "\u7EE9\u6548 A+/\u7EE9\u4F18"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0"
-  }), /*#__PURE__*/React.createElement("span", null, "2021.08 - 2022.03 ", /*#__PURE__*/React.createElement("span", {
-    className: "text-[#4a4a4a]"
-  }, "\u4EBA\u529B\u7B56\u7565\u90E8 \u9AD8\u7EA7\u7B56\u7565\u4E13\u5458"), " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-orange-800/80 text-xs"
-  }, "\u7EE9\u6548 3.75/\u7EE9\u4F18"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"
-  }), /*#__PURE__*/React.createElement("span", null, "2022.04 - 2022.06 ", /*#__PURE__*/React.createElement("span", {
-    className: "text-[#4a4a4a]"
-  }, "\u85AA\u916C\u7EE9\u6548\u90E8 \u9AD8\u7EA7\u85AA\u916C\u4E13\u5458")))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800"
-  }, "\u8DE8\u90E8\u95E8\u534F\u540C"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800"
-  }, "\u4EBA\u529B\u6570\u636E\u5206\u6790"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800"
-  }, "SOP\u5EFA\u8BBE"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
-  }, "\u6570\u636E\u57FA\u5EFA"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800"
-  }, "\u85AA\u916C\u7EE9\u6548"))), /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-2/3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 text-base text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u4E3B\u5BFC\u300A\u964D\u4F4E\u94FE\u5BB6\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\u300B\u9879\u76EE\uFF08\u8DE8\u90E8\u95E8\u534F\u540C\u63A8\u8FDB\u9500\u552E\u7B56\u7565\uFF09\uFF1A"), "\u9488\u5BF9\u9AD8\u5CF0\u671F\u8FBE12.0%\u7684\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\uFF0C\u901A\u8FC7\u63CF\u8FF0\u6027\u5206\u6790\u3001\u76F8\u5173\u6027\u5206\u6790\u4E0E\u751F\u5B58\u5206\u6790\uFF0C\u6784\u5EFA\u6D41\u5931\u9884\u8B66\u6A21\u578B\uFF0C\u8BC6\u522B\u51FA\u65B0\u4EBA\u9AD8\u6D41\u5931\u4E3A\u6838\u5FC3\u75DB\u70B9\u3002\u5BF9\u63A5\u603B\u90E8\u62DB\u8058\u8FD0\u8425\u90E8\u95E8\u4E0E\u533A\u57DF\u9500\u552E\u90E8\u95E8\uFF0C\u534F\u540C\u4F18\u5316\u62DB\u8058\u753B\u50CF\u4E0E\u6E20\u9053\u7B56\u7565\uFF1B\u4E0E\u4E1A\u52A1\u7B56\u7565\u53CA\u85AA\u916C\u7EE9\u6548\u90E8\u534F\u4F5C\uFF0C\u8C03\u6574\u6FC0\u52B1\u673A\u5236\u4E0E\u85AA\u916C\u5236\u5EA6\uFF0C\u63A8\u52A8\u9500\u552E\u653F\u7B56\u5728\u533A\u57DF\u7684\u843D\u5730\u6267\u884C\u3002\u6700\u7EC8\u4F7F\u6D41\u5931\u7387\u4ECE12.0%\u964D\u4F4E\u81F34.5%\uFF0C\u7D2F\u8BA1\u51CF\u5C11\u6D41\u5931\u7EA64500\u4EBA\uFF0C\u8282\u7701\u4EBA\u529B\u6210\u672C\u7EA65400\u4E07\u5143\u3002"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u7BA1\u7406\u300A\u4EBA\u529B\u6307\u6807\u5E93\u300B\u9879\u76EE\uFF08SOP\u6D41\u7A0B\u5EFA\u8BBE\uFF09\uFF1A"), "\u4E3A\u89E3\u51B3\u8DE8\u90E8\u95E8\u6307\u6807\u53E3\u5F84\u4E0D\u4E00\u3001\u6C9F\u901A\u6210\u672C\u9AD8\u7684\u95EE\u9898\uFF0C\u4E3B\u5BFC\u5EFA\u7ACB\u7EDF\u4E00\u7684\u6307\u6807\u7BA1\u7406SOP\uFF0C\u89C4\u8303\u6307\u6807\u7684\u65B0\u589E\u3001\u4FEE\u6539\u3001\u4F5C\u5E9F\u6D41\u7A0B\uFF0C\u5B9E\u73B0\u603B\u90E8\u653F\u7B56\u5230\u5404\u533A\u57DF\u7684\u9AD8\u6548\u4F20\u8FBE\u4E0E\u6807\u51C6\u5316\u6267\u884C\u3002\u5171\u89C4\u8303\u5316\u6307\u6807150\u4F59\u4E2A\uFF0C\u5C06\u6307\u6807\u4F7F\u7528\u6B63\u786E\u7387\u4ECE60%\u63D0\u5347\u81F395%\uFF0C\u663E\u8457\u63D0\u5347\u8DE8\u90E8\u95E8\u534F\u540C\u6548\u7387\u4E0E\u6570\u636E\u51B3\u7B56\u51C6\u786E\u6027\u3002"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u62DB\u8058\u8FD0\u8425\u4E0E\u4EBA\u624D\u6570\u636E\u5206\u6790\uFF1A"), "\u5B9A\u671F\u8F93\u51FA\u62DB\u8058\u8BA1\u5212\u3001\u4EBA\u5458\u54C1\u8D28\u3001\u4EBA\u5458\u6D41\u5931\u3001\u4EBA\u5DE5\u6210\u672C\u7B49\u4E13\u9898\u5206\u6790\u62A5\u544A\u4E0E\u5B9A\u671F\u62A5\u8868900\u4F59\u4EFD\uFF0C\u53D1\u73B0\u5E76\u63D0\u51FA\u6838\u5FC3\u95EE\u9898\u4E0E\u89E3\u51B3\u65B9\u6848\uFF0C\u63A8\u52A8\u4EBA\u5458\u5408\u7406\u914D\u7F6E\uFF0C\u5177\u5907\u4E30\u5BCC\u7684\u62DB\u8058\u8FD0\u8425\u6570\u636E\u5206\u6790\u7ECF\u9A8C\u3002"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u6570\u636E\u57FA\u5EFA\u4E0E\u53EF\u89C6\u5316\u62A5\u8868\u5EFA\u8BBE\uFF1A"), "\u8D1F\u8D23\u642D\u5EFA\u5E76\u7EF4\u62A4Power BI Report Server\u53EF\u89C6\u5316\u770B\u677F\u4E0EMySQL\u6570\u636E\u5E93\uFF0C\u7EF4\u62A4\u5E95\u886823\u5F20\u3001\u7EBF\u4E0A\u62A5\u886812\u5F20\u3002\u5B9E\u73B0\u62A5\u8868\u7EBF\u4E0A\u5316\u3001\u53EF\u89C6\u5316\u3001\u6570\u636E\u5373\u65F6\u751F\u6210\uFF0C\u5FEB\u901F\u54CD\u5E94\u4E1A\u52A1\u90E8\u95E8\u6570\u636E\u9700\u6C42\uFF0C\u5C06\u533A\u57DF\u6570\u636E\u83B7\u53D6\u6548\u7387\u63D0\u53473\u500D\u4EE5\u4E0A\u3002"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u9500\u552E\u6FC0\u52B1\u65B9\u6848\u8BBE\u8BA1\u4E0E\u85AA\u916C\u7EE9\u6548\u7BA1\u7406\uFF1A"), "\u8D1F\u8D23\u8D1D\u8054CA\uFF08Customer Associate\uFF09\u7684\u85AA\u916C\u7EE9\u6548\u6838\u7B97\uFF0C\u8986\u76D6CA\u7EA6300\u4EBA\u3002\u54CD\u5E94\u4E1A\u52A1\u53D8\u5316\u53CA\u65F6\u8C03\u6574\u85AA\u916C\u7EE9\u6548\u65B9\u6848\uFF0C\u5C06CR\u503C\u63A7\u5236\u57280.8~1.2\u533A\u95F4\u5185\u30023\u6B21\u5728\u4E00\u5468\u5185\u5B8C\u6210\u85AA\u916C\u7EE9\u6548\u65B9\u6848\u7684\u6D4B\u7B97\u4E0E\u786E\u8BA4\u3002\u901A\u8FC7\u4F01\u4E1A\u5FAE\u4FE1\u642D\u5EFACA\u5DE5\u8D44\u660E\u7EC6\u67E5\u8BE2\u7CFB\u7EDF\uFF0C\u63D0\u6210\u65E0\u4E89\u8BAE\u7387100%\u3002"))))), /*#__PURE__*/React.createElement(Card, {
-    delay: 0.3,
-    className: "lg:col-span-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row gap-8"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-1/3 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#6b21a8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:bar-chart",
-    style: {
-      fontSize: "28px"
-    }
-  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-[#4a4a4a] block"
-  }, "2018.09 - 2020.04"), /*#__PURE__*/React.createElement("h4", {
-    className: "text-xl font-bold text-[#4a4a4a]"
-  }, "\u6597\u7C73\u4F18\u8058"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800"
-  }, "\u533A\u57DF\u9500\u552E\u8FD0\u8425\u4E13\u5458"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800"
-  }, "\u9500\u552E\u6F0F\u6597\u4F18\u5316"))), /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-2/3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 text-base text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u533A\u57DF\u9500\u552E\u76EE\u6807\u7BA1\u7406\u4E0E\u7B56\u7565\u5236\u5B9A\uFF1A"), "\u8D1F\u8D23\u5DDD\u6E1D\u4E91\u8D354\u7701\u5E02\u7684\u9500\u552E\u4E1A\u52A1\u6570\u636E\u5206\u6790\u4E0E\u76EE\u6807\u7BA1\u7406\u3002\u5BF9\u63A5\u603B\u90E8\u9500\u552E\u8FD0\u8425\u90E8\u95E8\uFF0C\u4F20\u8FBE\u5E76\u843D\u5730\u6267\u884C\u9500\u552E\u653F\u7B56\uFF0C\u8BBE\u5B9A\u533A\u57DF\u9500\u552E\u76EE\u6807\u4E0E\u9500\u552E\u8BA1\u5212\u3002\u8F93\u51FA\u9500\u552E\u65E5\u62A5\u3001\u5468\u62A5\u3001\u6708\u62A5\uFF0C\u8F93\u51FA\u4EA7\u54C1\u9500\u552E\u60C5\u51B5\u4E13\u9879\u5206\u6790\uFF0C\u534F\u52A9\u533A\u57DF\u603B\u7ECF\u7406\u62C6\u89E3\u4E1A\u52A1\u76EE\u6807\u3002\u7D2F\u8BA1\u8F93\u51FA\u5B9A\u671F\u62A5\u8868500\u4F59\u4EFD\uFF0C\u4E13\u9879\u5206\u679080\u4F59\u4EFD\uFF0C\u7CBE\u51C6\u9884\u6D4B\u533A\u57DF\u5E02\u573A\u60C5\u51B5\u5E76\u5236\u5B9A\u5408\u7406\u9500\u552E\u7B56\u7565\u3002"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u4EBA\u5458\u57F9\u8BAD\u4E0E\u9500\u552E\u6548\u80FD\u63D0\u5347\uFF1A"), "\u901A\u8FC7\u5BF9\u9500\u552E\u6F0F\u6597\u5173\u952E\u73AF\u8282\u8FDB\u884C\u6570\u636E\u8BCA\u65AD\u5206\u6790\uFF0C\u8BC6\u522B\u8584\u5F31\u70B9\u3002\u63A8\u52A8\u4EA7\u54C1\u4E3B\u63A8\u7B56\u7565\u4F18\u5316\uFF0C\u534F\u52A9\u57F9\u8BAD\u5BFC\u5E08\u9488\u5BF9\u6027\u8BBE\u8BA1\u5E76\u5B9E\u65BD12\u671F\u57F9\u8BAD\uFF0C\u5E76\u8F93\u51FA\u5B66\u5458\u4E1A\u52A1\u80FD\u529B\u62A5\u8868\u4EE5\u76D1\u63A7\u57F9\u8BAD\u6548\u679C\uFF0C\u6709\u6548\u63D0\u5347\u9500\u552E\u56E2\u961F\u5DE5\u4F5C\u6548\u7387\u4E0E\u4E1A\u7EE9\u8FBE\u6210\u3002"))))), /*#__PURE__*/React.createElement(Card, {
-    delay: 0.4,
-    className: "lg:col-span-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row gap-8"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-1/3 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-500 flex items-center justify-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1e40af",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:payments",
-    style: {
-      fontSize: "28px"
-    }
-  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-[#4a4a4a] block"
-  }, "2016.08 - 2018.08"), /*#__PURE__*/React.createElement("h4", {
-    className: "text-xl font-bold text-[#4a4a4a]"
-  }, "\u6709\u5229\u7F51"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
-  }, "\u4E1A\u52A1\u6570\u636E\u5206\u6790\u4E13\u5458"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800"
-  }, "\u98CE\u63A7\u9884\u8B66"))), /*#__PURE__*/React.createElement("div", {
-    className: "lg:w-2/3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 text-base text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u4E1A\u52A1\u5065\u5EB7\u5EA6\u76D1\u63A7\u4E0E\u5E02\u573A\u9884\u6D4B\u5206\u6790\uFF1A"), "\u8D1F\u8D23\u5168\u56FD\u653E\u6B3E\u4E0E\u8FD8\u6B3E\u60C5\u51B5\u7684\u6DF1\u5EA6\u5206\u6790\uFF0C\u6BCF\u65E5\u3001\u6BCF\u6708\u8F93\u51FA\u76D1\u63A7\u62A5\u544A\uFF0C\u5B9E\u65F6\u8FFD\u8E2A\u5404\u7701\u5E02\u76EE\u6807\u5B8C\u6210\u8FDB\u5EA6\uFF0C\u7CBE\u51C6\u9884\u6D4B\u5E02\u573A\u52A8\u6001\u4E0E\u5BA2\u6237\u884C\u4E3A\u53D8\u5316\uFF0C\u4E3A\u7B56\u7565\u8C03\u6574\u63D0\u4F9B\u6570\u636E\u652F\u6491\u3002"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#4a4a4a]"
-  }, "\u6570\u636E\u53EF\u89C6\u5316\u4E0E\u4EA7\u54C1\u7B56\u7565\u5EFA\u8BAE\uFF1A"), "\u5229\u7528Power BI\u53EF\u89C6\u5316\u5173\u952E\u98CE\u9669\u6307\u6807\u7684\u53D8\u5316\u8D8B\u52BF\uFF0C\u4E3A\u65B0\u4EA7\u54C1\u8BBE\u8BA1\u4E0E\u4EA7\u54C1\u5168\u751F\u547D\u5468\u671F\u7BA1\u7406\u63D0\u4F9B\u6570\u636E\u652F\u6301\u4E0E\u7B56\u7565\u5EFA\u8BAE\u3002"))))))), /*#__PURE__*/React.createElement(motion.div, {
-    id: "achievements",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "text-center mt-20 mb-12"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u4E3B\u8981\u6210\u7EE9"))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[minmax(300px,auto)]"
-  }, /*#__PURE__*/React.createElement(Card, {
-    className: "md:col-span-2",
-    delay: 0.1
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col h-full"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-red-50 to-orange-50 border border-red-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#991b1b",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:trending-down",
-    style: {
-      fontSize: "28px"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-2"
-  }, "\u964D\u672C\u63D0\u6548"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-xl md:text-2xl font-bold text-[#4a4a4a]"
-  }, "\u964D\u4F4E\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-3 mb-4"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800"
-  }, "\u8D1D\u58F3\u627E\u623F"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
-  }, "\u964D\u4F4E\u6D41\u5931\u7387"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800"
-  }, "\u4EBA\u529B\u6210\u672C\u4F18\u5316")), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm md:text-base leading-relaxed mb-6 flex-grow text-[#4a4a4a]"
-  }, "\u9488\u5BF9\u9AD8\u5CF0\u671F\u8FBE12.0%\u7684\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\uFF0C\u901A\u8FC7\u63CF\u8FF0\u6027\u5206\u6790\u3001\u76F8\u5173\u6027\u5206\u6790\u4E0E\u751F\u5B58\u5206\u6790\uFF0C \u6784\u5EFA\u6D41\u5931\u9884\u8B66\u6A21\u578B\uFF0C\u8BC6\u522B\u51FA\u65B0\u4EBA\u9AD8\u6D41\u5931\u4E3A\u6838\u5FC3\u75DB\u70B9\u3002\u5BF9\u63A5\u603B\u90E8\u62DB\u8058\u8FD0\u8425\u90E8\u95E8\u4E0E\u533A\u57DF\u9500\u552E\u90E8\u95E8\uFF0C \u534F\u540C\u4F18\u5316\u62DB\u8058\u753B\u50CF\u4E0E\u6E20\u9053\u7B56\u7565\uFF1B\u4E0E\u4E1A\u52A1\u7B56\u7565\u53CA\u85AA\u916C\u7EE9\u6548\u90E8\u534F\u4F5C\uFF0C\u63A8\u52A8\u9500\u552E\u653F\u7B56\u843D\u5730\u6267\u884C\u3002"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-3 gap-4 mt-auto"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-4 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-red-800 mb-1"
-  }, "12.0%"), /*#__PURE__*/React.createElement("div", {
-    className: "text-sm text-[#4a4a4a]"
-  }, "\u4F18\u5316\u524D\u6D41\u5931\u7387")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-4 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-green-800 mb-1"
-  }, "4.5%"), /*#__PURE__*/React.createElement("div", {
-    className: "text-sm text-[#4a4a4a]"
-  }, "\u4F18\u5316\u540E\u6D41\u5931\u7387")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-4 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-blue-800 mb-1"
-  }, "5400\u4E07"), /*#__PURE__*/React.createElement("div", {
-    className: "text-sm text-[#4a4a4a]"
-  }, "\u8282\u7701\u6210\u672C"))))), /*#__PURE__*/React.createElement(Card, {
-    className: "md:col-span-2",
-    delay: 0.15
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col h-full"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-amber-500/20 border border-yellow-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#854d0e",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:bolt",
-    style: {
-      fontSize: "28px"
-    }
-  })), "                                        "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-2"
-  }, "\u654F\u6377\u54CD\u5E94"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-xl md:text-2xl font-bold text-[#4a4a4a]"
-  }, "\u85AA\u916C\u7EE9\u6548\u6838\u7B97"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-3 mb-4"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800"
-  }, "\u8D1D\u58F3\u627E\u623F"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800"
-  }, "\u706B\u7EBF\u9876\u5C97")), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm md:text-base leading-relaxed mb-4 flex-grow text-[#4a4a4a]"
-  }, "\u8D1F\u8D23\u8D1D\u8054CA\uFF08Customer Associate\uFF09\u7684\u9500\u552E\u6FC0\u52B1\u65B9\u6848\u8BBE\u8BA1\u4E0E\u85AA\u916C\u7EE9\u6548\u6838\u7B97\uFF0C\u8986\u76D6CA\u7EA6300\u4EBA\u3002\u54CD\u5E94\u4E1A\u52A1\u53D8\u5316\u53CA\u65F6\u8C03\u6574\u85AA\u916C\u7EE9\u6548\u65B9\u6848\uFF0C\u5C06CR\u503C\u63A7\u5236\u57280.8~1.2\u533A\u95F4\u5185\u30023\u6B21\u5728\u4E00\u5468\u5185\u5B8C\u6210\u85AA\u916C\u7EE9\u6548\u65B9\u6848\u7684\u6D4B\u7B97\u4E0E\u786E\u8BA4\u3002\u5E76\u901A\u8FC7\u4F01\u4E1A\u5FAE\u4FE1\u642D\u5EFACA\u5DE5\u8D44\u660E\u7EC6\u67E5\u8BE2\u7CFB\u7EDF\uFF0C\u63D0\u6210\u65E0\u4E89\u8BAE\u7387100%\u3002"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-2 gap-3 mt-auto"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-3 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-yellow-800 mb-1"
-  }, "300\u4F59\u4EBA"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a]"
-  }, "\u8986\u76D6CA\u4EBA\u6570")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-3 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-green-800 mb-1"
-  }, "100%"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a]"
-  }, "\u63D0\u6210\u65E0\u4E89\u8BAE\u7387"))))), /*#__PURE__*/React.createElement(Card, {
-    className: "md:col-span-2",
-    delay: 0.15
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-5"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1e40af",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:bar-chart",
-    style: {
-      fontSize: "28px"
-    }
-  })), "                                            "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "\u6570\u636E\u6CBB\u7406"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-xl md:text-2xl font-bold text-[#4a4a4a]"
-  }, "\u4EBA\u529B\u6307\u6807\u5E93\u5EFA\u8BBE"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-3 mb-4"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
-  }, "\u8D1D\u58F3\u627E\u623F"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800"
-  }, "\u6570\u636E\u6CBB\u7406"), /*#__PURE__*/React.createElement("span", {
-    className: "inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800"
-  }, "\u6307\u6807\u6807\u51C6\u5316")), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3 text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("p", null, "\u2022 \u4E3B\u5BFC\u5EFA\u7ACB\u7EDF\u4E00\u7684\u6307\u6807\u7BA1\u7406SOP\uFF0C\u89C4\u8303150\u4F59\u4E2A\u6307\u6807\u7684\u65B0\u589E\u3001\u4FEE\u6539\u3001\u4F5C\u5E9F\u6D41\u7A0B\uFF0C\u5B9E\u73B0\u603B\u90E8\u653F\u7B56\u5230\u5404\u533A\u57DF\u7684\u9AD8\u6548\u4F20\u8FBE\u4E0E\u6807\u51C6\u5316\u6267\u884C\uFF0C\u5C06\u6307\u6807\u4F7F\u7528\u6B63\u786E\u7387\u4ECE60%\u63D0\u5347\u81F395%"), /*#__PURE__*/React.createElement("p", null, "\u2022 \u5B9A\u671F\u8F93\u51FA\u62DB\u3001\u80B2\u3001\u7559\u4E13\u9898\u5206\u6790\u62A5\u544A\u4E0E900\u4F59\u4EFD\u5B9A\u671F\u62A5\u8868\uFF0C\u63A8\u52A8\u4EBA\u5458\u5408\u7406\u914D\u7F6E"), /*#__PURE__*/React.createElement("p", null, "\u2022 \u642D\u5EFAPower BI\u53EF\u89C6\u5316\u770B\u677F\u4E0EMySQL\u6570\u636E\u5E93\uFF0C\u7EF4\u62A4\u5E95\u886823\u5F20\u3001\u62A5\u886812\u5F20\uFF0C\u5B9E\u73B0\u6570\u636E\u5373\u65F6\u751F\u6210\uFF0C\u5C06\u533A\u57DF\u6570\u636E\u83B7\u53D6\u6548\u7387\u63D0\u53473\u500D\u4EE5\u4E0A"))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-3 gap-4 mt-auto"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-3 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-blue-800 mb-1"
-  }, "150+"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a]"
-  }, "\u89C4\u8303\u5316\u6307\u6807")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-3 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-green-800 mb-1"
-  }, "95%"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a]"
-  }, "\u6307\u6807\u6B63\u786E\u7387")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-[#ede8db] rounded-xl p-3 border border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-lg md:text-xl font-bold text-purple-800 mb-1"
-  }, "900+"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a]"
-  }, "\u5B9A\u671F\u62A5\u8868"))))), /*#__PURE__*/React.createElement(Card, {
-    className: "md:col-span-2",
-    delay: 0.2
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-5"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-green-50 to-teal-100 border border-green-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#166534",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:storefront",
-    style: {
-      fontSize: "28px"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "\u5B9E\u4F53\u5546\u4E1A"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-xl md:text-2xl font-bold text-[#4a4a4a]"
-  }, "\u63A2\u7D22\"\u65E9\u5496\u591C\u9152\"\u5546\u4E1A\u6A21\u578B"))), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm md:text-base leading-relaxed flex-grow text-[#4a4a4a]"
-  }, "\u6295\u8D44\u6210\u7ACB\"\u65E9\u5496\u591C\u9152\"\u6A21\u5F0F\u95E8\u5E97\u5E76\u8D1F\u8D23\u65E5\u5E38\u6570\u636E\u8FD0\u8425\u3002\u901A\u8FC7\u6D4B\u7B97\u76C8\u4E8F\u5E73\u8861\u7EBF\uFF0C\u7CBE\u51C6\u628A\u63A7\u8425\u6536\u4E0E\u6210\u672C\u7684\u5E73\u8861\u70B9\uFF0C\u786E\u4FDD\u95E8\u5E97\u5728\u53EF\u63A7\u98CE\u9669\u4E0B\u7A33\u6B65\u7ECF\u8425\u3002\u540C\u65F6\u8D1F\u8D23\u65E5\u5E38\u5E93\u5B58\u7BA1\u7406\uFF0C\u4EE5\u6570\u636E\u9A71\u52A8\u8FDB\u8D27\u5907\u6599\u8282\u594F\uFF0C\u51CF\u5C11\u635F\u8017\u3001\u4F18\u5316\u5468\u8F6C\uFF0C\u5B9E\u73B0\u95E8\u5E97\u6301\u7EED\u76C8\u5229\u3002"), /*#__PURE__*/React.createElement("div", {
-    className: "mt-4 mb-4"
+    alt: alts[current] || "",
+    decoding: "async",
+    className: "max-w-full max-h-full object-contain p-8",
+    onClick: e => e.stopPropagation()
+  })), document.body));
+};
+
+// Hero Section
+const HeroSection = () => {
+  const [isLoaded, setIsLoaded] = useState(false);
+  useEffect(() => {
+    setTimeout(() => setIsLoaded(true), 100);
+  }, []);
+  return /*#__PURE__*/React.createElement("section", {
+    className: "h-screen flex flex-col items-center justify-center relative px-6 pt-20"
+  }, /*#__PURE__*/React.createElement(motion.div, {
+    initial: {
+      opacity: 0,
+      y: 30
+    },
+    animate: isLoaded ? {
+      opacity: 1,
+      y: 0
+    } : {},
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1]
+    },
+    className: "text-center max-w-5xl mx-auto relative z-10"
+  }, /*#__PURE__*/React.createElement(motion.h1, {
+    className: "text-3xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight gradient-text",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    animate: isLoaded ? {
+      opacity: 1,
+      y: 0
+    } : {},
+    transition: {
+      duration: 0.8,
+      delay: 0.2
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text block mb-2"
+  }, "\u81EA\u5E26\u5168\u76D8\u7ECF\u8425\u89C6\u89D2\u7684\u5206\u6790\u5E08"), /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u61C2\u5B8F\u89C2\u5546\u4E1A\u5468\u671F\uFF0C\u7CBE\u5FAE\u89C2\u6570\u636E\u843D\u5730")), /*#__PURE__*/React.createElement(motion.p, {
+    className: "text-lg md:text-xl lg:text-2xl text-[var(--site-muted)] font-bold mb-4 tracking-wide max-w-3xl mx-auto",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    animate: isLoaded ? {
+      opacity: 1,
+      y: 0
+    } : {},
+    transition: {
+      duration: 0.8,
+      delay: 0.4
+    }
+  }, "\u5E94\u8058\u4EBA\uFF1A\u6797\u6210\u54F2"), /*#__PURE__*/React.createElement(motion.p, {
+    className: "text-lg md:text-xl lg:text-2xl text-[var(--site-muted)] font-bold mb-4 tracking-wide max-w-3xl mx-auto",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    animate: isLoaded ? {
+      opacity: 1,
+      y: 0
+    } : {},
+    transition: {
+      duration: 0.8,
+      delay: 0.5
+    }
+  }, "\u5EF6\u8FB9\u5927\u5B66(211) \xB7 \u5E02\u573A\u8425\u9500\u4E13\u4E1A"), /*#__PURE__*/React.createElement(motion.p, {
+    className: "text-lg md:text-xl lg:text-2xl text-[var(--site-muted)] font-bold mb-12 tracking-wide max-w-3xl mx-auto",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    animate: isLoaded ? {
+      opacity: 1,
+      y: 0
+    } : {},
+    transition: {
+      duration: 0.8,
+      delay: 0.6
+    }
+  }, "\u4E00\u4F4D\u517C\u5177\u5B8F\u89C2\u5546\u4E1A\u89C6\u89D2\u4E0E\u5FAE\u89C2\u6570\u636E\u843D\u5730\u80FD\u529B\u7684\u5206\u6790\u5E08\uFF0C\u62E5\u6709\u964D\u672C\u5B9E\u6218\u7ECF\u9A8C\uFF0C\u80FD\u654F\u9510\u8FD0\u7528AI\u5DE5\u5177\u63D0\u6548\u3002"), /*#__PURE__*/React.createElement(motion.div, {
+    className: "flex items-center justify-center gap-4 text-[var(--site-muted)]",
+    initial: {
+      opacity: 0
+    },
+    animate: isLoaded ? {
+      opacity: 1
+    } : {},
+    transition: {
+      duration: 0.8,
+      delay: 0.6
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-16 h-[1px] bg-gradient-to-r from-[var(--site-bg)] to-[var(--site-muted)]"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-[0.3em]"
+  }, "\u4E0A\u6ED1\u5C55\u5F00\u7B80\u5386"), /*#__PURE__*/React.createElement("div", {
+    className: "w-16 h-[1px] bg-gradient-to-l from-[var(--site-bg)] to-[var(--site-muted)]"
+  }))), /*#__PURE__*/React.createElement(motion.div, {
+    className: "absolute bottom-16 left-1/2 -translate-x-1/2 scroll-indicator",
+    initial: {
+      opacity: 0
+    },
+    animate: isLoaded ? {
+      opacity: 1
+    } : {},
+    transition: {
+      duration: 0.8,
+      delay: 0.8
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--site-text)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:keyboard-arrow-down",
+    style: {
+      fontSize: "32px"
+    }
+  }))));
+};
+
+// Bento Grid Section
+const BentoGrid = () => {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "core",
+    className: "min-h-screen py-24 px-6 md:px-12 lg:px-20"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "max-w-7xl mx-auto"
+  }, /*#__PURE__*/React.createElement(motion.div, {
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "text-center mb-12"
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u6838\u5FC3\u4F18\u52BF"))), /*#__PURE__*/React.createElement(Card, {
+    delay: 0.1,
+    className: "lg:col-span-2 mb-12"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-start gap-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-400 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#155e75",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:bolt",
+    style: {
+      fontSize: "32px"
+    }
+  })), "                                "), /*#__PURE__*/React.createElement("div", {
+    className: "text-base md:text-lg text-[var(--site-muted)] leading-relaxed pt-2 space-y-3"
+  }, /*#__PURE__*/React.createElement("p", null, "\u62E5\u670910\u5E74+\u6570\u636E\u5206\u6790\u4E0E\u9500\u552E\u8FD0\u8425\u7ECF\u9A8C\uFF0C\u6DF1\u8015\"\u533A\u57DF\u76EE\u6807\u62C6\u89E3-\u9500\u552E\u7B56\u7565\u5236\u5B9A-\u6267\u884C\u843D\u5730\"\u5168\u94FE\u8DEF\u3002\u5728\u6597\u7C73\u4F18\u8058\u671F\u95F4\u8D1F\u8D23\u5DDD\u6E1D\u4E91\u8D354\u7701\u9500\u552E\u4E1A\u52A1\u6570\u636E\u5206\u6790\u4E0E\u76EE\u6807\u7BA1\u7406\uFF0C\u7D2F\u8BA1\u8F93\u51FA\u5B9A\u671F\u62A5\u8868500\u4F59\u4EFD\u3001\u4E13\u9879\u5206\u679080\u4F59\u4EFD\uFF0C\u5177\u5907\u4E30\u5BCC\u7684\u533A\u57DF\u9500\u552E\u8FD0\u8425\u5B9E\u6218\u7ECF\u9A8C\u3002"), /*#__PURE__*/React.createElement("p", null, "\u5728\u8D1D\u58F3\u627E\u623F\u4E3B\u5BFC\u4EBA\u529B\u6210\u672C\u4F18\u5316\u9879\u76EE\uFF0C\u901A\u8FC7\u6570\u636E\u5EFA\u6A21\u4E0E\u8DE8\u90E8\u95E8\u534F\u540C\uFF0C\u4E3A\u516C\u53F8\u8282\u7701\u7EA65400\u4E07\u5143\u4EBA\u529B\u6210\u672C\u3002\u7D2F\u8BA1\u8F93\u51FA\u4E13\u9898\u5206\u6790\u62A5\u544A\u4E0E\u5B9A\u671F\u62A5\u8868900\u4F59\u4EFD\uFF0C\u89C4\u8303\u6307\u6807150\u4F59\u4E2A\uFF0C\u5177\u5907\u4E30\u5BCC\u7684SOP\u6D41\u7A0B\u5EFA\u8BBE\u7ECF\u9A8C\u3002"), /*#__PURE__*/React.createElement("p", null, "\u719F\u7EC3\u8FD0\u7528SQL\u3001Python\u3001Power BI\u7B49\u6570\u636E\u5DE5\u5177\uFF0C\u64C5\u957F\u5C06\u6570\u636E\u6D1E\u5BDF\u8F6C\u5316\u4E3A\u53EF\u6267\u884C\u7684\u9500\u552E\u7B56\u7565\u4E0E\u54C1\u7C7B\u4F18\u5316\u65B9\u6848\u3002\u5BF9\u7535\u5B50\u6D88\u8D39\u54C1\u884C\u4E1A\u6709\u6301\u7EED\u5173\u6CE8\uFF0C\u957F\u671F\u8DDF\u8E2A\u534A\u5BFC\u4F53\u3001\u6D88\u8D39\u7535\u5B50\u8D5B\u9053\u6295\u8D44\u673A\u4F1A\uFF0C\u719F\u6089\u884C\u4E1A\u52A8\u6001\u4E0E\u5E02\u573A\u8D8B\u52BF\u3002")))), /*#__PURE__*/React.createElement(motion.div, {
+    id: "work",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "mt-20 mb-16"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-4xl md:text-5xl lg:text-6xl font-bold mb-10 text-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u5DE5\u4F5C\u8F68\u8FF9")), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-6"
+  }, /*#__PURE__*/React.createElement(Card, {
+    delay: 0.1,
+    className: "lg:col-span-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col lg:flex-row gap-8"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-1/3 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-50 to-orange-50 border border-yellow-500 flex items-center justify-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#854d0e",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:storefront",
+    style: {
+      fontSize: "28px"
+    }
+  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm text-[var(--site-muted)] block"
+  }, "2022.07 - \u81F3\u4ECA"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-xl font-bold text-[var(--site-muted)] leading-tight"
+  }, "\u5496\u5561\u5E97\u5408\u4F19\u4EBA \xB7 \u91D1\u878D\u6295\u8D44\u4EBA"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800"
+  }, "\u91D1\u878D\u6295\u8D44\u4EBA"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800"
+  }, "\u5496\u5561\u5E97\u5408\u4F19\u4EBA"))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-2/3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 text-base text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)] text-sm mb-1 font-semibold"
+  }, "\u5E02\u573A\u6D1E\u5BDF\u4E0E\u884C\u4E1A\u7814\u7A76"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 \u6301\u7EED\u8DDF\u8E2A\u6D88\u8D39\u7535\u5B50\u3001\u534A\u5BFC\u4F53\u5B58\u50A8\u8D5B\u9053\uFF0C\u6DF1\u5EA6\u7814\u7A76\u4F01\u4E1A\u8D22\u62A5\u4E0E\u884C\u4E1A\u52A8\u6001\uFF0C\u8FD0\u7528AI\u5DE5\u5177\u5FEB\u901F\u63D0\u53D6\u6838\u5FC3\u8D22\u52A1\u6307\u6807\u4E0E\u5E02\u573A\u8D8B\u52BF\uFF0C\u5F62\u6210\u5BF9\u7535\u5B50\u6D88\u8D39\u54C1\u5E02\u573A\u7684\u654F\u9510\u6D1E\u5BDF\u529B\uFF0C\u4E3A\u54C1\u7C7B\u8FD0\u8425\u63D0\u4F9B\u5E02\u573A\u5224\u65AD\u4F9D\u636E\u3002")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)] text-sm mb-1 font-semibold"
+  }, "\u54C1\u7C7B\u5168\u751F\u547D\u5468\u671F\u7BA1\u7406"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 \u6295\u8D44\u6210\u7ACB\"\u65E9\u5496\u591C\u9152\"\u6A21\u5F0F\u95E8\u5E97\uFF0C\u8D1F\u8D23\u54C1\u7C7B\u8FD0\u8425\u5168\u6D41\u7A0B\u3002\u4ECE\u65B0\u54C1\u5BFC\u5165\u671F\u7684\u5E02\u573A\u8C03\u7814\u4E0E\u9009\u54C1\u5B9A\u4EF7\uFF0C\u5230\u6210\u957F\u671F\u7684\u4E3B\u63A8\u7B56\u7565\u4E0E\u5C55\u9648\u4F18\u5316\uFF0C\u5230\u6210\u719F\u671F\u7684\u9500\u91CF\u6700\u5927\u5316\u4E0E\u5E93\u5B58\u7CBE\u7EC6\u5316\u7BA1\u7406\uFF0C\u518D\u5230\u9000\u5E02\u671F\u7684\u6C70\u6362\u51B3\u7B56\uFF0C\u5B9E\u64CD\u4EA7\u54C1\u5168\u751F\u547D\u5468\u671F\u7BA1\u7406\u3002\u642D\u5EFA\u7ECF\u8425\u6570\u636E\u6A21\u578B\uFF0C\u76D8\u70B9\u8425\u6536\u3001\u7545\u9500\u5355\u54C1\u6392\u540D\u3001\u65F6\u6BB5\u5BA2\u6D41\u5360\u6BD4\u53CA\u6210\u672C\u7ED3\u6784\uFF0C\u5F62\u6210\u65E5\u5E38\u7ECF\u8425\u62A5\u8868\uFF0C\u4EE5\u6570\u636E\u9A71\u52A8\u8C03\u6574\u4EA7\u54C1\u63A8\u5355\u7B56\u7565\u3001\u8FDB\u8D27\u5907\u6599\u4E0E\u5B9A\u4EF7\u65B9\u6848\uFF0C\u5B9E\u73B0\u95E8\u5E97\u6301\u7EED\u76C8\u5229\u3002")))))), /*#__PURE__*/React.createElement(Card, {
+    delay: 0.2,
+    className: "lg:col-span-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col lg:flex-row gap-8"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-1/3 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-red-50 to-orange-50 border border-red-500 flex items-center justify-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#991b1b",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:apartment",
+    style: {
+      fontSize: "28px"
+    }
+  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm text-[var(--site-muted)] block"
+  }, "2020.05 - 2022.06"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-xl font-bold text-[var(--site-muted)]"
+  }, "\u8D1D\u58F3\u627E\u623F"))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2 text-sm text-[var(--site-muted)] mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "w-1.5 h-1.5 rounded-full bg-red-400 flex-shrink-0"
+  }), /*#__PURE__*/React.createElement("span", null, "2020.05 - 2021.08 ", /*#__PURE__*/React.createElement("span", {
+    className: "text-[var(--site-muted)]"
+  }, "HRSSC \u6570\u636E\u5206\u6790\u4E13\u5458"), " ", /*#__PURE__*/React.createElement("span", {
+    className: "text-red-800/80 text-sm"
+  }, "\u7EE9\u6548 A+/\u7EE9\u4F18"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0"
+  }), /*#__PURE__*/React.createElement("span", null, "2021.08 - 2022.03 ", /*#__PURE__*/React.createElement("span", {
+    className: "text-[var(--site-muted)]"
+  }, "\u4EBA\u529B\u7B56\u7565\u90E8 \u9AD8\u7EA7\u7B56\u7565\u4E13\u5458"), " ", /*#__PURE__*/React.createElement("span", {
+    className: "text-orange-800/80 text-sm"
+  }, "\u7EE9\u6548 3.75/\u7EE9\u4F18"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"
+  }), /*#__PURE__*/React.createElement("span", null, "2022.04 - 2022.06 ", /*#__PURE__*/React.createElement("span", {
+    className: "text-[var(--site-muted)]"
+  }, "\u85AA\u916C\u7EE9\u6548\u90E8 \u9AD8\u7EA7\u85AA\u916C\u4E13\u5458")))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800"
+  }, "\u8DE8\u90E8\u95E8\u534F\u540C"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800"
+  }, "\u4EBA\u529B\u6570\u636E\u5206\u6790"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800"
+  }, "SOP\u5EFA\u8BBE"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
+  }, "\u6570\u636E\u57FA\u5EFA"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800"
+  }, "\u85AA\u916C\u7EE9\u6548"))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-2/3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 text-base text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u4E3B\u5BFC\u300A\u964D\u4F4E\u94FE\u5BB6\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\u300B\u9879\u76EE\uFF08\u8DE8\u90E8\u95E8\u534F\u540C\u63A8\u8FDB\u9500\u552E\u7B56\u7565\uFF09\uFF1A"), "\u9488\u5BF9\u9AD8\u5CF0\u671F\u8FBE12.0%\u7684\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\uFF0C\u901A\u8FC7\u63CF\u8FF0\u6027\u5206\u6790\u3001\u76F8\u5173\u6027\u5206\u6790\u4E0E\u751F\u5B58\u5206\u6790\uFF0C\u6784\u5EFA\u6D41\u5931\u9884\u8B66\u6A21\u578B\uFF0C\u8BC6\u522B\u51FA\u65B0\u4EBA\u9AD8\u6D41\u5931\u4E3A\u6838\u5FC3\u75DB\u70B9\u3002\u5BF9\u63A5\u603B\u90E8\u62DB\u8058\u8FD0\u8425\u90E8\u95E8\u4E0E\u533A\u57DF\u9500\u552E\u90E8\u95E8\uFF0C\u534F\u540C\u4F18\u5316\u62DB\u8058\u753B\u50CF\u4E0E\u6E20\u9053\u7B56\u7565\uFF1B\u4E0E\u4E1A\u52A1\u7B56\u7565\u53CA\u85AA\u916C\u7EE9\u6548\u90E8\u534F\u4F5C\uFF0C\u8C03\u6574\u6FC0\u52B1\u673A\u5236\u4E0E\u85AA\u916C\u5236\u5EA6\uFF0C\u63A8\u52A8\u9500\u552E\u653F\u7B56\u5728\u533A\u57DF\u7684\u843D\u5730\u6267\u884C\u3002\u6700\u7EC8\u4F7F\u6D41\u5931\u7387\u4ECE12.0%\u964D\u4F4E\u81F34.5%\uFF0C\u7D2F\u8BA1\u51CF\u5C11\u6D41\u5931\u7EA64500\u4EBA\uFF0C\u8282\u7701\u4EBA\u529B\u6210\u672C\u7EA65400\u4E07\u5143\u3002"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u7BA1\u7406\u300A\u4EBA\u529B\u6307\u6807\u5E93\u300B\u9879\u76EE\uFF08SOP\u6D41\u7A0B\u5EFA\u8BBE\uFF09\uFF1A"), "\u4E3A\u89E3\u51B3\u8DE8\u90E8\u95E8\u6307\u6807\u53E3\u5F84\u4E0D\u4E00\u3001\u6C9F\u901A\u6210\u672C\u9AD8\u7684\u95EE\u9898\uFF0C\u4E3B\u5BFC\u5EFA\u7ACB\u7EDF\u4E00\u7684\u6307\u6807\u7BA1\u7406SOP\uFF0C\u89C4\u8303\u6307\u6807\u7684\u65B0\u589E\u3001\u4FEE\u6539\u3001\u4F5C\u5E9F\u6D41\u7A0B\uFF0C\u5B9E\u73B0\u603B\u90E8\u653F\u7B56\u5230\u5404\u533A\u57DF\u7684\u9AD8\u6548\u4F20\u8FBE\u4E0E\u6807\u51C6\u5316\u6267\u884C\u3002\u5171\u89C4\u8303\u5316\u6307\u6807150\u4F59\u4E2A\uFF0C\u5C06\u6307\u6807\u4F7F\u7528\u6B63\u786E\u7387\u4ECE60%\u63D0\u5347\u81F395%\uFF0C\u663E\u8457\u63D0\u5347\u8DE8\u90E8\u95E8\u534F\u540C\u6548\u7387\u4E0E\u6570\u636E\u51B3\u7B56\u51C6\u786E\u6027\u3002"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u62DB\u8058\u8FD0\u8425\u4E0E\u4EBA\u624D\u6570\u636E\u5206\u6790\uFF1A"), "\u5B9A\u671F\u8F93\u51FA\u62DB\u8058\u8BA1\u5212\u3001\u4EBA\u5458\u54C1\u8D28\u3001\u4EBA\u5458\u6D41\u5931\u3001\u4EBA\u5DE5\u6210\u672C\u7B49\u4E13\u9898\u5206\u6790\u62A5\u544A\u4E0E\u5B9A\u671F\u62A5\u8868900\u4F59\u4EFD\uFF0C\u53D1\u73B0\u5E76\u63D0\u51FA\u6838\u5FC3\u95EE\u9898\u4E0E\u89E3\u51B3\u65B9\u6848\uFF0C\u63A8\u52A8\u4EBA\u5458\u5408\u7406\u914D\u7F6E\uFF0C\u5177\u5907\u4E30\u5BCC\u7684\u62DB\u8058\u8FD0\u8425\u6570\u636E\u5206\u6790\u7ECF\u9A8C\u3002"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u6570\u636E\u57FA\u5EFA\u4E0E\u53EF\u89C6\u5316\u62A5\u8868\u5EFA\u8BBE\uFF1A"), "\u8D1F\u8D23\u642D\u5EFA\u5E76\u7EF4\u62A4Power BI Report Server\u53EF\u89C6\u5316\u770B\u677F\u4E0EMySQL\u6570\u636E\u5E93\uFF0C\u7EF4\u62A4\u5E95\u886823\u5F20\u3001\u7EBF\u4E0A\u62A5\u886812\u5F20\u3002\u5B9E\u73B0\u62A5\u8868\u7EBF\u4E0A\u5316\u3001\u53EF\u89C6\u5316\u3001\u6570\u636E\u5373\u65F6\u751F\u6210\uFF0C\u5FEB\u901F\u54CD\u5E94\u4E1A\u52A1\u90E8\u95E8\u6570\u636E\u9700\u6C42\uFF0C\u5C06\u533A\u57DF\u6570\u636E\u83B7\u53D6\u6548\u7387\u63D0\u53473\u500D\u4EE5\u4E0A\u3002"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u9500\u552E\u6FC0\u52B1\u65B9\u6848\u8BBE\u8BA1\u4E0E\u85AA\u916C\u7EE9\u6548\u7BA1\u7406\uFF1A"), "\u8D1F\u8D23\u8D1D\u8054CA\uFF08Customer Associate\uFF09\u7684\u85AA\u916C\u7EE9\u6548\u6838\u7B97\uFF0C\u8986\u76D6CA\u7EA6300\u4EBA\u3002\u54CD\u5E94\u4E1A\u52A1\u53D8\u5316\u53CA\u65F6\u8C03\u6574\u85AA\u916C\u7EE9\u6548\u65B9\u6848\uFF0C\u5C06CR\u503C\u63A7\u5236\u57280.8~1.2\u533A\u95F4\u5185\u30023\u6B21\u5728\u4E00\u5468\u5185\u5B8C\u6210\u85AA\u916C\u7EE9\u6548\u65B9\u6848\u7684\u6D4B\u7B97\u4E0E\u786E\u8BA4\u3002\u901A\u8FC7\u4F01\u4E1A\u5FAE\u4FE1\u642D\u5EFACA\u5DE5\u8D44\u660E\u7EC6\u67E5\u8BE2\u7CFB\u7EDF\uFF0C\u63D0\u6210\u65E0\u4E89\u8BAE\u7387100%\u3002"))))), /*#__PURE__*/React.createElement(Card, {
+    delay: 0.3,
+    className: "lg:col-span-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col lg:flex-row gap-8"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-1/3 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#6b21a8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:bar-chart",
+    style: {
+      fontSize: "28px"
+    }
+  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm text-[var(--site-muted)] block"
+  }, "2018.09 - 2020.04"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-xl font-bold text-[var(--site-muted)]"
+  }, "\u6597\u7C73\u4F18\u8058"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800"
+  }, "\u533A\u57DF\u9500\u552E\u8FD0\u8425\u4E13\u5458"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800"
+  }, "\u9500\u552E\u6F0F\u6597\u4F18\u5316"))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-2/3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 text-base text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u533A\u57DF\u9500\u552E\u76EE\u6807\u7BA1\u7406\u4E0E\u7B56\u7565\u5236\u5B9A\uFF1A"), "\u8D1F\u8D23\u5DDD\u6E1D\u4E91\u8D354\u7701\u5E02\u7684\u9500\u552E\u4E1A\u52A1\u6570\u636E\u5206\u6790\u4E0E\u76EE\u6807\u7BA1\u7406\u3002\u5BF9\u63A5\u603B\u90E8\u9500\u552E\u8FD0\u8425\u90E8\u95E8\uFF0C\u4F20\u8FBE\u5E76\u843D\u5730\u6267\u884C\u9500\u552E\u653F\u7B56\uFF0C\u8BBE\u5B9A\u533A\u57DF\u9500\u552E\u76EE\u6807\u4E0E\u9500\u552E\u8BA1\u5212\u3002\u8F93\u51FA\u9500\u552E\u65E5\u62A5\u3001\u5468\u62A5\u3001\u6708\u62A5\uFF0C\u8F93\u51FA\u4EA7\u54C1\u9500\u552E\u60C5\u51B5\u4E13\u9879\u5206\u6790\uFF0C\u534F\u52A9\u533A\u57DF\u603B\u7ECF\u7406\u62C6\u89E3\u4E1A\u52A1\u76EE\u6807\u3002\u7D2F\u8BA1\u8F93\u51FA\u5B9A\u671F\u62A5\u8868500\u4F59\u4EFD\uFF0C\u4E13\u9879\u5206\u679080\u4F59\u4EFD\uFF0C\u7CBE\u51C6\u9884\u6D4B\u533A\u57DF\u5E02\u573A\u60C5\u51B5\u5E76\u5236\u5B9A\u5408\u7406\u9500\u552E\u7B56\u7565\u3002"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u4EBA\u5458\u57F9\u8BAD\u4E0E\u9500\u552E\u6548\u80FD\u63D0\u5347\uFF1A"), "\u901A\u8FC7\u5BF9\u9500\u552E\u6F0F\u6597\u5173\u952E\u73AF\u8282\u8FDB\u884C\u6570\u636E\u8BCA\u65AD\u5206\u6790\uFF0C\u8BC6\u522B\u8584\u5F31\u70B9\u3002\u63A8\u52A8\u4EA7\u54C1\u4E3B\u63A8\u7B56\u7565\u4F18\u5316\uFF0C\u534F\u52A9\u57F9\u8BAD\u5BFC\u5E08\u9488\u5BF9\u6027\u8BBE\u8BA1\u5E76\u5B9E\u65BD12\u671F\u57F9\u8BAD\uFF0C\u5E76\u8F93\u51FA\u5B66\u5458\u4E1A\u52A1\u80FD\u529B\u62A5\u8868\u4EE5\u76D1\u63A7\u57F9\u8BAD\u6548\u679C\uFF0C\u6709\u6548\u63D0\u5347\u9500\u552E\u56E2\u961F\u5DE5\u4F5C\u6548\u7387\u4E0E\u4E1A\u7EE9\u8FBE\u6210\u3002"))))), /*#__PURE__*/React.createElement(Card, {
+    delay: 0.4,
+    className: "lg:col-span-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col lg:flex-row gap-8"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-1/3 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-500 flex items-center justify-center"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#1e40af",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:payments",
+    style: {
+      fontSize: "28px"
+    }
+  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm text-[var(--site-muted)] block"
+  }, "2016.08 - 2018.08"), /*#__PURE__*/React.createElement("h4", {
+    className: "text-xl font-bold text-[var(--site-muted)]"
+  }, "\u6709\u5229\u7F51"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
+  }, "\u4E1A\u52A1\u6570\u636E\u5206\u6790\u4E13\u5458"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800"
+  }, "\u98CE\u63A7\u9884\u8B66"))), /*#__PURE__*/React.createElement("div", {
+    className: "lg:w-2/3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 text-base text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u4E1A\u52A1\u5065\u5EB7\u5EA6\u76D1\u63A7\u4E0E\u5E02\u573A\u9884\u6D4B\u5206\u6790\uFF1A"), "\u8D1F\u8D23\u5168\u56FD\u653E\u6B3E\u4E0E\u8FD8\u6B3E\u60C5\u51B5\u7684\u6DF1\u5EA6\u5206\u6790\uFF0C\u6BCF\u65E5\u3001\u6BCF\u6708\u8F93\u51FA\u76D1\u63A7\u62A5\u544A\uFF0C\u5B9E\u65F6\u8FFD\u8E2A\u5404\u7701\u5E02\u76EE\u6807\u5B8C\u6210\u8FDB\u5EA6\uFF0C\u7CBE\u51C6\u9884\u6D4B\u5E02\u573A\u52A8\u6001\u4E0E\u5BA2\u6237\u884C\u4E3A\u53D8\u5316\uFF0C\u4E3A\u7B56\u7565\u8C03\u6574\u63D0\u4F9B\u6570\u636E\u652F\u6491\u3002"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[var(--site-muted)]"
+  }, "\u6570\u636E\u53EF\u89C6\u5316\u4E0E\u4EA7\u54C1\u7B56\u7565\u5EFA\u8BAE\uFF1A"), "\u5229\u7528Power BI\u53EF\u89C6\u5316\u5173\u952E\u98CE\u9669\u6307\u6807\u7684\u53D8\u5316\u8D8B\u52BF\uFF0C\u4E3A\u65B0\u4EA7\u54C1\u8BBE\u8BA1\u4E0E\u4EA7\u54C1\u5168\u751F\u547D\u5468\u671F\u7BA1\u7406\u63D0\u4F9B\u6570\u636E\u652F\u6301\u4E0E\u7B56\u7565\u5EFA\u8BAE\u3002"))))))), /*#__PURE__*/React.createElement(motion.div, {
+    id: "achievements",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "text-center mt-20 mb-12"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u4E3B\u8981\u6210\u7EE9"))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[minmax(300px,auto)]"
+  }, /*#__PURE__*/React.createElement(Card, {
+    className: "md:col-span-2",
+    delay: 0.1
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col h-full"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-red-50 to-orange-50 border border-red-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#991b1b",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:trending-down",
+    style: {
+      fontSize: "28px"
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-2"
+  }, "\u964D\u672C\u63D0\u6548"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-xl md:text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u964D\u4F4E\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-3 mb-4"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800"
+  }, "\u8D1D\u58F3\u627E\u623F"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
+  }, "\u964D\u4F4E\u6D41\u5931\u7387"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800"
+  }, "\u4EBA\u529B\u6210\u672C\u4F18\u5316")), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm md:text-base leading-relaxed mb-6 flex-grow text-[var(--site-muted)]"
+  }, "\u9488\u5BF9\u9AD8\u5CF0\u671F\u8FBE12.0%\u7684\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\uFF0C\u901A\u8FC7\u63CF\u8FF0\u6027\u5206\u6790\u3001\u76F8\u5173\u6027\u5206\u6790\u4E0E\u751F\u5B58\u5206\u6790\uFF0C \u6784\u5EFA\u6D41\u5931\u9884\u8B66\u6A21\u578B\uFF0C\u8BC6\u522B\u51FA\u65B0\u4EBA\u9AD8\u6D41\u5931\u4E3A\u6838\u5FC3\u75DB\u70B9\u3002\u5BF9\u63A5\u603B\u90E8\u62DB\u8058\u8FD0\u8425\u90E8\u95E8\u4E0E\u533A\u57DF\u9500\u552E\u90E8\u95E8\uFF0C \u534F\u540C\u4F18\u5316\u62DB\u8058\u753B\u50CF\u4E0E\u6E20\u9053\u7B56\u7565\uFF1B\u4E0E\u4E1A\u52A1\u7B56\u7565\u53CA\u85AA\u916C\u7EE9\u6548\u90E8\u534F\u4F5C\uFF0C\u63A8\u52A8\u9500\u552E\u653F\u7B56\u843D\u5730\u6267\u884C\u3002"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-3 gap-4 mt-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-4 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-red-800 mb-1"
+  }, "12.0%"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u4F18\u5316\u524D\u6D41\u5931\u7387")), /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-4 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-green-800 mb-1"
+  }, "4.5%"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u4F18\u5316\u540E\u6D41\u5931\u7387")), /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-4 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-blue-800 mb-1"
+  }, "5400\u4E07"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u8282\u7701\u6210\u672C"))))), /*#__PURE__*/React.createElement(Card, {
+    className: "md:col-span-2",
+    delay: 0.15
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col h-full"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-yellow-500/20 to-amber-500/20 border border-yellow-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#854d0e",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:bolt",
+    style: {
+      fontSize: "28px"
+    }
+  })), "                                        "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-2"
+  }, "\u654F\u6377\u54CD\u5E94"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-xl md:text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u85AA\u916C\u7EE9\u6548\u6838\u7B97"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-3 mb-4"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-yellow-50 border border-yellow-500 text-sm text-yellow-800"
+  }, "\u8D1D\u58F3\u627E\u623F"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-red-50 border border-red-500 text-sm text-red-800"
+  }, "\u706B\u7EBF\u9876\u5C97")), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm md:text-base leading-relaxed mb-4 flex-grow text-[var(--site-muted)]"
+  }, "\u8D1F\u8D23\u8D1D\u8054CA\uFF08Customer Associate\uFF09\u7684\u9500\u552E\u6FC0\u52B1\u65B9\u6848\u8BBE\u8BA1\u4E0E\u85AA\u916C\u7EE9\u6548\u6838\u7B97\uFF0C\u8986\u76D6CA\u7EA6300\u4EBA\u3002\u54CD\u5E94\u4E1A\u52A1\u53D8\u5316\u53CA\u65F6\u8C03\u6574\u85AA\u916C\u7EE9\u6548\u65B9\u6848\uFF0C\u5C06CR\u503C\u63A7\u5236\u57280.8~1.2\u533A\u95F4\u5185\u30023\u6B21\u5728\u4E00\u5468\u5185\u5B8C\u6210\u85AA\u916C\u7EE9\u6548\u65B9\u6848\u7684\u6D4B\u7B97\u4E0E\u786E\u8BA4\u3002\u5E76\u901A\u8FC7\u4F01\u4E1A\u5FAE\u4FE1\u642D\u5EFACA\u5DE5\u8D44\u660E\u7EC6\u67E5\u8BE2\u7CFB\u7EDF\uFF0C\u63D0\u6210\u65E0\u4E89\u8BAE\u7387100%\u3002"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 gap-3 mt-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-3 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-yellow-800 mb-1"
+  }, "300\u4F59\u4EBA"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u8986\u76D6CA\u4EBA\u6570")), /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-3 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-green-800 mb-1"
+  }, "100%"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u63D0\u6210\u65E0\u4E89\u8BAE\u7387"))))), /*#__PURE__*/React.createElement(Card, {
+    className: "md:col-span-2",
+    delay: 0.15
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col justify-between"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#1e40af",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:bar-chart",
+    style: {
+      fontSize: "28px"
+    }
+  })), "                                            "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "\u6570\u636E\u6CBB\u7406"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-xl md:text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u4EBA\u529B\u6307\u6807\u5E93\u5EFA\u8BBE"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-3 mb-4"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800"
+  }, "\u8D1D\u58F3\u627E\u623F"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-cyan-50 border border-cyan-400 text-sm text-cyan-800"
+  }, "\u6570\u636E\u6CBB\u7406"), /*#__PURE__*/React.createElement("span", {
+    className: "inline-block px-4 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800"
+  }, "\u6307\u6807\u6807\u51C6\u5316")), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("p", null, "\u2022 \u4E3B\u5BFC\u5EFA\u7ACB\u7EDF\u4E00\u7684\u6307\u6807\u7BA1\u7406SOP\uFF0C\u89C4\u8303150\u4F59\u4E2A\u6307\u6807\u7684\u65B0\u589E\u3001\u4FEE\u6539\u3001\u4F5C\u5E9F\u6D41\u7A0B\uFF0C\u5B9E\u73B0\u603B\u90E8\u653F\u7B56\u5230\u5404\u533A\u57DF\u7684\u9AD8\u6548\u4F20\u8FBE\u4E0E\u6807\u51C6\u5316\u6267\u884C\uFF0C\u5C06\u6307\u6807\u4F7F\u7528\u6B63\u786E\u7387\u4ECE60%\u63D0\u5347\u81F395%"), /*#__PURE__*/React.createElement("p", null, "\u2022 \u5B9A\u671F\u8F93\u51FA\u62DB\u3001\u80B2\u3001\u7559\u4E13\u9898\u5206\u6790\u62A5\u544A\u4E0E900\u4F59\u4EFD\u5B9A\u671F\u62A5\u8868\uFF0C\u63A8\u52A8\u4EBA\u5458\u5408\u7406\u914D\u7F6E"), /*#__PURE__*/React.createElement("p", null, "\u2022 \u642D\u5EFAPower BI\u53EF\u89C6\u5316\u770B\u677F\u4E0EMySQL\u6570\u636E\u5E93\uFF0C\u7EF4\u62A4\u5E95\u886823\u5F20\u3001\u62A5\u886812\u5F20\uFF0C\u5B9E\u73B0\u6570\u636E\u5373\u65F6\u751F\u6210\uFF0C\u5C06\u533A\u57DF\u6570\u636E\u83B7\u53D6\u6548\u7387\u63D0\u53473\u500D\u4EE5\u4E0A"))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-3 gap-4 mt-auto"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-3 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-blue-800 mb-1"
+  }, "150+"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u89C4\u8303\u5316\u6307\u6807")), /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-3 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-green-800 mb-1"
+  }, "95%"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u6307\u6807\u6B63\u786E\u7387")), /*#__PURE__*/React.createElement("div", {
+    className: "bg-[var(--site-panel)] rounded-xl p-3 border border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-lg md:text-xl font-bold text-purple-800 mb-1"
+  }, "900+"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u5B9A\u671F\u62A5\u8868"))))), /*#__PURE__*/React.createElement(Card, {
+    className: "md:col-span-2",
+    delay: 0.2
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-green-50 to-teal-100 border border-green-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#166534",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:storefront",
+    style: {
+      fontSize: "28px"
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "\u5B9E\u4F53\u5546\u4E1A"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-xl md:text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u63A2\u7D22\"\u65E9\u5496\u591C\u9152\"\u5546\u4E1A\u6A21\u578B"))), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm md:text-base leading-relaxed flex-grow text-[var(--site-muted)]"
+  }, "\u6295\u8D44\u6210\u7ACB\"\u65E9\u5496\u591C\u9152\"\u6A21\u5F0F\u95E8\u5E97\u5E76\u8D1F\u8D23\u65E5\u5E38\u6570\u636E\u8FD0\u8425\u3002\u901A\u8FC7\u6D4B\u7B97\u76C8\u4E8F\u5E73\u8861\u7EBF\uFF0C\u7CBE\u51C6\u628A\u63A7\u8425\u6536\u4E0E\u6210\u672C\u7684\u5E73\u8861\u70B9\uFF0C\u786E\u4FDD\u95E8\u5E97\u5728\u53EF\u63A7\u98CE\u9669\u4E0B\u7A33\u6B65\u7ECF\u8425\u3002\u540C\u65F6\u8D1F\u8D23\u65E5\u5E38\u5E93\u5B58\u7BA1\u7406\uFF0C\u4EE5\u6570\u636E\u9A71\u52A8\u8FDB\u8D27\u5907\u6599\u8282\u594F\uFF0C\u51CF\u5C11\u635F\u8017\u3001\u4F18\u5316\u5468\u8F6C\uFF0C\u5B9E\u73B0\u95E8\u5E97\u6301\u7EED\u76C8\u5229\u3002"), /*#__PURE__*/React.createElement("div", {
+    className: "mt-4 mb-4"
   }, /*#__PURE__*/React.createElement(ImageCarousel, {
-    images: ['images/50.jpg', 'images/51.jpg', 'images/52.png', 'images/53.png', 'images/54.png']
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 pt-4 border-t border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1a1a1a",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:bar-chart",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-[#4a4a4a]"
-  }, "\u5496\u5561\u5E97\u5408\u4F19\u4EBA \xB7 \u5168\u76D8\u6570\u636E\u8FD0\u8425")))), /*#__PURE__*/React.createElement("div", {
-    className: "col-span-full mt-20"
-  }, /*#__PURE__*/React.createElement(motion.div, {
-    id: "skills",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "text-center mb-8"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u6280\u672F\u6808"))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 w-full"
-  }, /*#__PURE__*/React.createElement(Card, {
-    delay: 0.1
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#6b21a8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:auto-awesome",
-    style: {
-      fontSize: "28px"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "Tech Stack"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-2xl font-bold text-[#4a4a4a]"
-  }, "\u786C\u6838\u6280\u672F\u6808"))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 flex-grow"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-[#4a4a4a] mb-2"
-  }, "SQL & Python"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a] text-sm mb-3"
-  }, "\u6D77\u91CF\u5E95\u5C42\u6570\u636E\u6E05\u6D17\u3001\u63D0\u6570\u4E0E\u81EA\u52A8\u5316\u5EFA\u6A21"), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-2 mb-4"
-  }, ['SQL (Hive/MySQL)', 'Python (Pandas/NumPy)', 'MySQL', 'Excel'].map((skill, index) => /*#__PURE__*/React.createElement(motion.span, {
-    key: index,
-    initial: {
-      opacity: 0,
-      scale: 0.8
-    },
-    whileInView: {
-      opacity: 1,
-      scale: 1
-    },
-    transition: {
-      duration: 0.3,
-      delay: 0.2 + index * 0.05
-    },
-    viewport: {
-      once: true
-    },
-    className: "px-3 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-xs text-purple-800 hover:bg-purple-200 transition-all duration-300 cursor-default"
-  }, skill)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-[#4a4a4a] mb-2"
-  }, "BI \u53EF\u89C6\u5316"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a] text-sm mb-3"
-  }, "\u4F01\u4E1A\u7EA7\u590D\u6742\u770B\u677F\u4E0E\u81EA\u52A8\u5316\u7ECF\u8425\u62A5\u8868"), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-2 mb-4"
-  }, ['Power BI (DAX)', 'Tableau', 'Fine BI'].map((skill, index) => /*#__PURE__*/React.createElement(motion.span, {
-    key: index,
-    initial: {
-      opacity: 0,
-      scale: 0.8
-    },
-    whileInView: {
-      opacity: 1,
-      scale: 1
-    },
-    transition: {
-      duration: 0.3,
-      delay: 0.4 + index * 0.05
-    },
-    viewport: {
-      once: true
-    },
-    className: "px-3 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-xs text-blue-800 hover:bg-blue-200 transition-all duration-300 cursor-default"
-  }, skill)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-[#4a4a4a] mb-2"
-  }, "\u5206\u6790\u7B97\u6CD5"), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-2"
-  }, ['生存分析预警', '销售漏斗诊断', 'A/B 测试'].map((skill, index) => /*#__PURE__*/React.createElement(motion.span, {
-    key: index,
-    initial: {
-      opacity: 0,
-      scale: 0.8
-    },
-    whileInView: {
-      opacity: 1,
-      scale: 1
-    },
-    transition: {
-      duration: 0.3,
-      delay: 0.6 + index * 0.05
-    },
-    viewport: {
-      once: true
-    },
-    className: "px-3 py-1.5 rounded-full bg-green-50 border border-green-500 text-xs text-green-800 hover:bg-green-200 transition-all duration-300 cursor-default"
-  }, skill))))), /*#__PURE__*/React.createElement("div", {
-    className: "relative mt-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "absolute inset-0 bg-gradient-to-r from-cyan-50 to-blue-50"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "relative flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-400"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#155e75",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:auto-awesome",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm font-semibold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent"
-  }, "AI \u63D0\u6548\uFF1A\u6A21\u578B\u9009\u578B\u4E0E\u5E94\u7528 / Vibe Coding / AI \u8F85\u52A9\u957F\u6587\u672C\u89E3\u6790\u4E0E\u4EE3\u7801\u63D0\u6548"))))), /*#__PURE__*/React.createElement(Card, {
-    delay: 0.2
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-500/30 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#92400e",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:bar-chart",
-    style: {
-      fontSize: "28px"
-    }
-  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "Business"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-2xl font-bold text-[#4a4a4a]"
-  }, "\u5546\u4E1A\u4E0E\u7BA1\u7406\u7D20\u517B"))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 flex-grow"
-  }, [{
-    title: '跨部门协同驱动',
-    desc: '善于协调多部门资源，推动复杂项目落地',
-    icon: 'handshake'
-  }, {
-    title: '全盘业财联动视角',
-    desc: '打通业务、财务与人力数据孤岛，构建全链路分析',
-    icon: 'hub'
-  }, {
-    title: '复杂系统治理',
-    desc: '主导人力指标库标准化，规范 150+ 指标口径',
-    icon: 'tune'
-  }, {
-    title: '高压敏捷执行',
-    desc: '3次一周内完成300人薪酬方案，提成无争议率100%',
-    icon: 'bolt'
-  }].map((item, index) => /*#__PURE__*/React.createElement(motion.div, {
-    key: index,
-    initial: {
-      opacity: 0,
-      x: -20
-    },
-    whileInView: {
-      opacity: 1,
-      x: 0
-    },
-    transition: {
-      duration: 0.4,
-      delay: 0.2 + index * 0.1
-    },
-    viewport: {
-      once: true
-    },
-    className: "flex items-start gap-4 p-3 rounded-lg bg-[#f5f0e8] hover:bg-[#e8e2d4] transition-colors border-l-2 border-amber-500"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#92400e",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: `material-symbols:${item.icon}`,
-    style: {
-      fontSize: "24px"
-    }
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
-    className: "text-base font-semibold text-[#252523] mb-1"
-  }, item.title), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-[#4a4a4a]"
-  }, item.desc))))))))), /*#__PURE__*/React.createElement("div", {
-    className: "col-span-full flex flex-col items-center mt-20"
-  }, /*#__PURE__*/React.createElement(motion.div, {
-    id: "portfolio",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "text-center mb-8"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u4F5C\u54C1\u5C55\u793A"))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 w-full"
-  }, /*#__PURE__*/React.createElement(Card, {
-    delay: 0.1
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-400 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#155e75",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:link",
-    style: {
-      fontSize: "28px"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "Portfolio"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-2xl font-bold text-[#4a4a4a]"
-  }, "\u6570\u636E\u5206\u6790\u4F5C\u54C1\u96C6"))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3 flex-grow"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "https://docs.qq.com/sheet/DTG1WZmpQUGRRY1J3?tab=000001",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-cyan-50 border border-cyan-400 hover:bg-cyan-100 hover:border-cyan-500/50 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#155e75",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:sports-esports",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-cyan-800 truncate"
-  }, "\u7B80\u5386\u9644\u4EF6-MEWC2024\u539F\u9898-\u9B54\u517D\u4E16\u754C"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "\u6570\u636E\u5206\u6790\u7ADE\u8D5B\u4F5C\u54C1")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#155e75",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
+    images: ['images/50.webp', 'images/51.webp', 'images/52.webp', 'images/53.webp', 'images/54.webp'],
+    alts: ['咖啡店出品：手冲咖啡与分享壶', '咖啡店出品：冰拿铁', '咖啡店出品：浓缩咖啡配橘子与薄荷', '咖啡店出品：蓝杯奶咖配苹果片', '咖啡店出品：特调咖啡饮品']
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3 pt-4 border-t border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--site-text)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:bar-chart",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u5496\u5561\u5E97\u5408\u4F19\u4EBA \xB7 \u5168\u76D8\u6570\u636E\u8FD0\u8425")))), /*#__PURE__*/React.createElement("div", {
+    className: "col-span-full mt-20"
+  }, /*#__PURE__*/React.createElement(motion.div, {
+    id: "skills",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "text-center mb-8"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u6280\u672F\u6808"))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 w-full"
+  }, /*#__PURE__*/React.createElement(Card, {
+    delay: 0.1
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#6b21a8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:auto-awesome",
+    style: {
+      fontSize: "28px"
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "Tech Stack"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u786C\u6838\u6280\u672F\u6808"))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 flex-grow"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-[var(--site-muted)] mb-2"
+  }, "SQL & Python"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)] text-sm mb-3"
+  }, "\u6D77\u91CF\u5E95\u5C42\u6570\u636E\u6E05\u6D17\u3001\u63D0\u6570\u4E0E\u81EA\u52A8\u5316\u5EFA\u6A21"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2 mb-4"
+  }, ['SQL (Hive/MySQL)', 'Python (Pandas/NumPy)', 'MySQL', 'Excel'].map((skill, index) => /*#__PURE__*/React.createElement(motion.span, {
+    key: index,
+    initial: {
+      opacity: 0,
+      scale: 0.8
+    },
+    whileInView: {
+      opacity: 1,
+      scale: 1
+    },
+    transition: {
+      duration: 0.3,
+      delay: 0.2 + index * 0.05
+    },
+    viewport: {
+      once: true
+    },
+    className: "px-3 py-1.5 rounded-full bg-purple-50 border border-purple-500 text-sm text-purple-800 hover:bg-purple-200 transition-all duration-300 cursor-default"
+  }, skill)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-[var(--site-muted)] mb-2"
+  }, "BI \u53EF\u89C6\u5316"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)] text-sm mb-3"
+  }, "\u4F01\u4E1A\u7EA7\u590D\u6742\u770B\u677F\u4E0E\u81EA\u52A8\u5316\u7ECF\u8425\u62A5\u8868"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2 mb-4"
+  }, ['Power BI (DAX)', 'Tableau', 'Fine BI'].map((skill, index) => /*#__PURE__*/React.createElement(motion.span, {
+    key: index,
+    initial: {
+      opacity: 0,
+      scale: 0.8
+    },
+    whileInView: {
+      opacity: 1,
+      scale: 1
+    },
+    transition: {
+      duration: 0.3,
+      delay: 0.4 + index * 0.05
+    },
+    viewport: {
+      once: true
+    },
+    className: "px-3 py-1.5 rounded-full bg-blue-50 border border-blue-500 text-sm text-blue-800 hover:bg-blue-200 transition-all duration-300 cursor-default"
+  }, skill)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-[var(--site-muted)] mb-2"
+  }, "\u5206\u6790\u7B97\u6CD5"), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-2"
+  }, ['生存分析预警', '销售漏斗诊断', 'A/B 测试'].map((skill, index) => /*#__PURE__*/React.createElement(motion.span, {
+    key: index,
+    initial: {
+      opacity: 0,
+      scale: 0.8
+    },
+    whileInView: {
+      opacity: 1,
+      scale: 1
+    },
+    transition: {
+      duration: 0.3,
+      delay: 0.6 + index * 0.05
+    },
+    viewport: {
+      once: true
+    },
+    className: "px-3 py-1.5 rounded-full bg-green-50 border border-green-500 text-sm text-green-800 hover:bg-green-200 transition-all duration-300 cursor-default"
+  }, skill))))), /*#__PURE__*/React.createElement("div", {
+    className: "relative mt-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "absolute inset-0 bg-gradient-to-r from-cyan-50 to-blue-50"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "relative flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-400"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#155e75",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:auto-awesome",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "text-sm font-semibold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent"
+  }, "AI \u63D0\u6548\uFF1A\u6A21\u578B\u9009\u578B\u4E0E\u5E94\u7528 / Vibe Coding / AI \u8F85\u52A9\u957F\u6587\u672C\u89E3\u6790\u4E0E\u4EE3\u7801\u63D0\u6548"))))), /*#__PURE__*/React.createElement(Card, {
+    delay: 0.2
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-500/30 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#92400e",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:bar-chart",
+    style: {
+      fontSize: "28px"
+    }
+  })), "                                                "), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "Business"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u5546\u4E1A\u4E0E\u7BA1\u7406\u7D20\u517B"))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 flex-grow"
+  }, [{
+    title: '跨部门协同驱动',
+    desc: '善于协调多部门资源，推动复杂项目落地',
+    icon: 'handshake'
+  }, {
+    title: '全盘业财联动视角',
+    desc: '打通业务、财务与人力数据孤岛，构建全链路分析',
+    icon: 'hub'
+  }, {
+    title: '复杂系统治理',
+    desc: '主导人力指标库标准化，规范 150+ 指标口径',
+    icon: 'tune'
+  }, {
+    title: '高压敏捷执行',
+    desc: '3次一周内完成300人薪酬方案，提成无争议率100%',
+    icon: 'bolt'
+  }].map((item, index) => /*#__PURE__*/React.createElement(motion.div, {
+    key: index,
+    initial: {
+      opacity: 0,
+      x: -20
+    },
+    whileInView: {
+      opacity: 1,
+      x: 0
+    },
+    transition: {
+      duration: 0.4,
+      delay: 0.2 + index * 0.1
+    },
+    viewport: {
+      once: true
+    },
+    className: "flex items-start gap-4 p-3 rounded-lg bg-[var(--site-raised)] hover:bg-[var(--site-raised)] transition-colors border-l-2 border-amber-500"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#92400e",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: `material-symbols:${item.icon}`,
+    style: {
+      fontSize: "24px"
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-base font-semibold text-[var(--site-text)] mb-1"
+  }, item.title), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, item.desc))))))))), /*#__PURE__*/React.createElement("div", {
+    className: "col-span-full flex flex-col items-center mt-20"
+  }, /*#__PURE__*/React.createElement(motion.div, {
+    id: "portfolio",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "text-center mb-8"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u4F5C\u54C1\u5C55\u793A"))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 w-full"
+  }, /*#__PURE__*/React.createElement(Card, {
+    delay: 0.1
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-50 to-blue-50 border border-cyan-400 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#155e75",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:link",
+    style: {
+      fontSize: "28px"
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "Portfolio"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u6570\u636E\u5206\u6790\u4F5C\u54C1\u96C6"))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 flex-grow"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "https://docs.qq.com/sheet/DTG1WZmpQUGRRY1J3?tab=000001",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-cyan-50 border border-cyan-400 hover:bg-cyan-100 hover:border-cyan-500/50 transition-all duration-300 group"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#155e75",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:sports-esports",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-grow min-w-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm font-semibold text-cyan-800 truncate"
+  }, "\u7B80\u5386\u9644\u4EF6-MEWC2024\u539F\u9898-\u9B54\u517D\u4E16\u754C"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)] truncate"
+  }, "\u6570\u636E\u5206\u6790\u7ADE\u8D5B\u4F5C\u54C1")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#155e75",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:open-in-new",
+    style: {
+      fontSize: "16px"
+    }
+  }))), /*#__PURE__*/React.createElement("a", {
+    href: "https://docs.qq.com/sheet/DTG9YYXpQcXN6S0VF?tab=000001",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500 transition-all duration-300 group"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#92400e",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:send",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-grow min-w-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm font-semibold text-amber-800 truncate"
+  }, "\u7B80\u5386\u9644\u4EF6-MEWC2025\u539F\u9898-\u6298\u7EB8"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)] truncate"
+  }, "\u6570\u5B66\u5EFA\u6A21\u7ADE\u8D5B\u4F5C\u54C1")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#92400e",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:open-in-new",
+    style: {
+      fontSize: "16px"
+    }
+  }))), /*#__PURE__*/React.createElement("a", {
+    href: "https://docs.qq.com/slide/DTHJ0RUtseFRUS1RC",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "research-entry flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#991b1b",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:group",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-grow min-w-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm font-semibold text-red-800 truncate"
+  }, "\u7B80\u5386\u9644\u4EF6-\u964D\u4F4E\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\u9879\u76EE"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)] truncate"
+  }, "\u8D1D\u58F3\u627E\u623F\u4EBA\u529B\u7B56\u7565\u5206\u6790")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#991b1b",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:open-in-new",
+    style: {
+      fontSize: "16px"
+    }
+  }))), /*#__PURE__*/React.createElement("a", {
+    href: "https://docs.qq.com/slide/DTEFuZEN1eXZiQWt6",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "research-entry flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#1e40af",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:bar-chart",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-grow min-w-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm font-semibold text-blue-800 truncate"
+  }, "\u7B80\u5386\u9644\u4EF6-PowerBI\u770B\u677F\u793A\u4F8B"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)] truncate"
+  }, "\u6570\u636E\u53EF\u89C6\u5316\u770B\u677F\u5C55\u793A")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#1e40af",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:open-in-new",
+    style: {
+      fontSize: "16px"
+    }
+  })))))), /*#__PURE__*/React.createElement(Card, {
+    delay: 0.15
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#6b21a8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:explore",
+    style: {
+      fontSize: "28px"
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "Insight"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u884C\u4E1A\u6D1E\u5BDF"))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 flex-grow"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "./pages/memory_chip_price_analysis.html",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "research-entry flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#6b21a8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:memory",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-grow min-w-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm font-semibold text-purple-800 truncate"
+  }, "从手机到AI服务器：存储芯片为什么涨价？"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)] truncate"
+  }, "2026.10 · 从内存与闪存入门，理解AI与消费电子涨价")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#6b21a8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:open-in-new",
+    style: {
+      fontSize: "16px"
+    }
+  }))), /*#__PURE__*/React.createElement("a", {
+    href: "./pages/china_phone_market_analysis.html",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "research-entry flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#991b1b",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:smartphone",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-grow min-w-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm font-semibold text-red-800 truncate"
+  }, "2026中国手机市场观察"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)] truncate"
+  }, "十年演变 · RD周度观察 · 新机涨价分析")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#991b1b",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:open-in-new",
+    style: {
+      fontSize: "16px"
+    }
   }))), /*#__PURE__*/React.createElement("a", {
-    href: "https://docs.qq.com/sheet/DTG9YYXpQcXN6S0VF?tab=000001",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 hover:border-amber-500 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#92400e",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:send",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-amber-800 truncate"
-  }, "\u7B80\u5386\u9644\u4EF6-MEWC2025\u539F\u9898-\u6298\u7EB8"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "\u6570\u5B66\u5EFA\u6A21\u7ADE\u8D5B\u4F5C\u54C1")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#92400e",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
-  }))), /*#__PURE__*/React.createElement("a", {
-    href: "https://docs.qq.com/slide/DTHJ0RUtseFRUS1RC",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-red-50 border border-red-500 hover:bg-red-200 hover:border-red-500/50 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#991b1b",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:group",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-red-800 truncate"
-  }, "\u7B80\u5386\u9644\u4EF6-\u964D\u4F4E\u7ECF\u7EAA\u4EBA\u6D41\u5931\u7387\u9879\u76EE"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "\u8D1D\u58F3\u627E\u623F\u4EBA\u529B\u7B56\u7565\u5206\u6790")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#991b1b",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
-  }))), /*#__PURE__*/React.createElement("a", {
-    href: "https://docs.qq.com/slide/DTEFuZEN1eXZiQWt6",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-blue-50 border border-blue-500 hover:bg-blue-200 hover:border-blue-500/50 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1e40af",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:bar-chart",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-blue-800 truncate"
-  }, "\u7B80\u5386\u9644\u4EF6-PowerBI\u770B\u677F\u793A\u4F8B"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "\u6570\u636E\u53EF\u89C6\u5316\u770B\u677F\u5C55\u793A")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1e40af",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
-  })))))), /*#__PURE__*/React.createElement(Card, {
-    delay: 0.15
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#6b21a8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:explore",
-    style: {
-      fontSize: "28px"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "Insight"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-2xl font-bold text-[#4a4a4a]"
-  }, "\u884C\u4E1A\u6D1E\u5BDF"))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3 flex-grow"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "./pages/memory_chip_price_analysis.html",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-purple-50 border border-purple-500 hover:bg-purple-200 hover:border-purple-500/50 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#6b21a8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:memory",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-purple-800 truncate"
-  }, "\u5B58\u50A8\u82AF\u7247\u6DA8\u4EF7\u5168\u666F\u89E3\u8BFB"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "AI\u8F85\u52A9 \xB7 \u534A\u5BFC\u4F53\u884C\u4E1A\u5206\u6790\u62A5\u544A")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#6b21a8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
-  }))), /*#__PURE__*/React.createElement("a", {
-    href: "./pages/china_phone_market_analysis.html",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-red-50 border border-red-500 hover:bg-red-200 hover:border-red-500/50 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#991b1b",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:smartphone",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-red-800 truncate"
-  }, "\u4E2D\u56FD\u624B\u673A\u5E02\u573A\u6570\u636E\u5206\u6790\u62A5\u544A"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "IDC\u6570\u636E \xB7 2016-2025\u5E74\u54C1\u724C\u6F14\u53D8")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#991b1b",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
-  }))), /*#__PURE__*/React.createElement("a", {
-    href: "./pages/china_housing_market_analysis.html",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-green-50 border border-green-500 hover:bg-green-200 hover:border-green-500/50 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#166534",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:apartment",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-green-800 truncate"
-  }, "\u4E2D\u56FD\u4E00\u4E8C\u7EBF\u57CE\u5E02\u623F\u4EF7\u6DF1\u5EA6\u7814\u7A76"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "70\u57CE\u6307\u6570 \xB7 2020-2026\u5E74\u5468\u671F\u5206\u6790")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#166534",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
-  }))), /*#__PURE__*/React.createElement("a", {
-    href: "https://github.com/LinSS93/market-dashboard",
-    target: "_blank",
-    rel: "noopener noreferrer",
-    className: "flex items-center gap-4 px-4 py-3 rounded-xl bg-blue-50 border border-blue-500 hover:bg-blue-200 hover:border-blue-500/50 transition-all duration-300 group"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1d4ed8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:monitoring",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-grow min-w-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm font-semibold text-blue-800 truncate"
-  }, "\u4E2A\u4EBA\u6295\u8D44\u76D1\u63A7\u770B\u677F"), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs text-[#4a4a4a] truncate"
-  }, "GitHub\u5F00\u6E90 \xB7 \u81EA\u9009\u80A1\u8DDF\u8E2A\u4E0E\u673A\u4F1A\u96F7\u8FBE")), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1d4ed8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:open-in-new",
-    style: {
-      fontSize: "16px"
-    }
-  })))))))), /*#__PURE__*/React.createElement("div", {
-    className: "col-span-full flex flex-col items-center mt-20"
-  }, /*#__PURE__*/React.createElement(motion.div, {
-    id: "hobbies",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "text-center mb-8"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u4E2A\u4EBA\u7231\u597D"))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 w-full"
-  }, /*#__PURE__*/React.createElement(Card, {
-    delay: 0.1
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-green-50 to-teal-100 border border-green-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#166534",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:pedal-bike",
-    style: {
-      fontSize: "28px"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "Cycling"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-2xl font-bold text-[#4a4a4a]"
-  }, "\u9A91\u884C"))), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm md:text-base leading-relaxed flex-grow text-[#4a4a4a]"
-  }, "\u9A91\u884C\u662F\u4E00\u9879\u8003\u9A8C\u8010\u529B\u4E0E\u610F\u5FD7\u7684\u8FD0\u52A8\u3002\u5F00\u59CB\u8FD9\u9879\u8FD0\u52A8\u540E\uFF0C\u6211\u7684\u4F53\u80FD\u4E0E\u5FC3\u80BA\u529F\u80FD\u660E\u663E\u63D0\u5347\uFF0C\u7CBE\u795E\u72B6\u6001\u4E5F\u7115\u7136\u4E00\u65B0\uFF1B\u540C\u65F6\u9010\u6E10\u638C\u63E1\u4E86\u81EA\u884C\u8F66\u7684\u4FEE\u7406\u7EF4\u62A4\u6280\u672F\uFF0C\u5BF9\u81EA\u884C\u8F66\u884C\u4E1A\u6709\u4E86\u4E00\u5B9A\u7684\u4E86\u89E3\u3002"), /*#__PURE__*/React.createElement("div", {
-    className: "mt-4 mb-4"
-  }, /*#__PURE__*/React.createElement(ImageCarousel, {
-    images: ['images/0.png', 'images/1.jpg', 'images/2.jpg', 'images/3.jpg', 'images/4.jpg']
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 pt-4 border-t border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "rgba(22,101,52,0.85)",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:location-on",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-[#4a4a4a]"
-  }, "\u8010\u529B\u8FD0\u52A8 \xB7 \u63A2\u7D22\u7CBE\u795E")))), /*#__PURE__*/React.createElement(Card, {
-    delay: 0.15
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 mb-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#6b21a8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:auto-awesome",
-    style: {
-      fontSize: "28px"
-    }
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-sm uppercase tracking-wider text-[#4a4a4a] block mb-1"
-  }, "Explorer"), /*#__PURE__*/React.createElement("h3", {
-    className: "text-2xl font-bold text-[#4a4a4a]"
-  }, "\u6280\u672F\u63A2\u7D22"))), /*#__PURE__*/React.createElement("div", {
-    className: "text-sm md:text-base leading-relaxed flex-grow text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-3"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a] text-sm mb-1 font-semibold"
-  }, "\u6A21\u578B\u9009\u578B\u4E0E\u5E94\u7528"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 \u975E\u8BA1\u7B97\u673A\u80CC\u666F\uFF0C\u4F46\u5BF9\u524D\u6CBF\u5DE5\u5177\u6709\u7740\u672C\u80FD\u7684\u63A2\u7D22\u6B32\u3002\u957F\u671F\u4FDD\u6301\u5BF9\u5E02\u9762\u4E0A\u4E3B\u6D41\u5927\u6A21\u578B\u7684\u8DDF\u8FDB\uFF0C\u6E05\u695A\u6BCF\u4E2A\u6A21\u578B\u7684\u64C5\u957F\u9886\u57DF\u4E0E\u4F7F\u7528\u8FB9\u754C\uFF0C\u80FD\u5728\u65E5\u5E38\u5206\u6790\u573A\u666F\u4E2D\u5FEB\u901F\u5339\u914D\u6700\u5408\u9002\u7684\u5DE5\u5177\u3002\u8FD1\u671F\u9AD8\u9891\u4F7F\u7528 WorkBuddy \u8F85\u52A9\u9605\u8BFB\u957F\u7BC7\u4F01\u4E1A\u8D22\u62A5\u4E0E\u7814\u62A5\uFF0C\u5927\u5E45\u63D0\u5347\u57FA\u672C\u9762\u7814\u7A76\u6548\u7387\u3002\u672C\u7F51\u7AD9\u4E5F\u662F\u8FD0\u7528 Claude\u3001Trae \u7B49\u5DE5\u5177 Vibe Coding \u5B8C\u6210\u2014\u2014\u7B97\u662F\u5BF9\u81EA\u5DF1\"\u4F1A\u7528\u624D\u662F\u771F\u61C2\"\u7684\u4E00\u6B21\u5B9E\u8DF5\u3002")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a] text-sm mb-1 font-semibold"
-  }, "\u7B97\u6CD5\u4E0E\u6570\u636E\u5206\u6790"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\u2022 \u95F2\u65F6\u5237 LeetCode \u4FDD\u6301\u4EE3\u7801\u601D\u7EF4\uFF0C\u4EAB\u53D7\u7528\u7CBE\u5DE7\u89E3\u6CD5\u653B\u514B\u96BE\u9898\u7684\u5FEB\u611F\u3002\u66FE\u4E24\u5EA6\u53C2\u52A0 MEWC \u6570\u636E\u5206\u6790\u7ADE\u8D5B\uFF082024 \u9B54\u517D\u4E16\u754C\u73A9\u5BB6\u884C\u4E3A\u5206\u6790\u30012025 \u6298\u7EB8\u51E0\u4F55\u5EFA\u6A21\uFF09\uFF0C\u4EAB\u53D7\u5C06\u6570\u636E\u8F6C\u5316\u4E3A\u6D1E\u5BDF\u7684\u5B8C\u6574\u8FC7\u7A0B\u3002"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 pt-4 border-t border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#6b21a8",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:memory",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-[#4a4a4a]"
-  }, "\u6A21\u578B\u9009\u578B \xB7 Vibe Coding \xB7 WorkBuddy")))))), /*#__PURE__*/React.createElement("div", {
-    className: "col-span-full flex flex-col items-center mt-20"
-  }, /*#__PURE__*/React.createElement(motion.div, {
-    id: "contact",
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "text-center mb-8"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "gradient-text"
-  }, "\u8054\u7CFB\u65B9\u5F0F"))), /*#__PURE__*/React.createElement("div", {
-    className: "w-full"
-  }, /*#__PURE__*/React.createElement(Card, {
-    delay: 0.6
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "h-full flex flex-col justify-center items-start text-left"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 w-full"
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "mailto:linchengzhe1993@msn.cn",
-    className: "flex items-center gap-4 px-6 py-4 rounded-xl bg-[#ede8db] border border-[#d8d0c0] hover:bg-[#e8e2d4] hover:border-[#2c5282] transition-all duration-300 text-[#252523] hover:text-[#1a1a1a]"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1a1a1a",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:mail",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm mb-1 text-[#4a4a4a]"
-  }, "\u90AE\u7BB1"), /*#__PURE__*/React.createElement("span", {
-    className: "text-base text-[#4a4a4a]"
-  }, "linchengzhe1993@msn.cn"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 px-6 py-4 rounded-xl bg-[#ede8db] border border-[#d8d0c0] text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1a1a1a",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:call",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm mb-1 text-[#4a4a4a]"
-  }, "\u7535\u8BDD/\u5FAE\u4FE1"), /*#__PURE__*/React.createElement("span", {
-    className: "text-base text-[#4a4a4a]"
-  }, "193 0283 7251"))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-4 px-6 py-4 rounded-xl bg-[#ede8db] border border-[#d8d0c0] text-[#4a4a4a]"
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1a1a1a",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:location-on",
-    style: {
-      fontSize: "20px"
-    }
-  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "text-sm mb-1 text-[#4a4a4a]"
-  }, "\u4F4D\u7F6E"), /*#__PURE__*/React.createElement("span", {
-    className: "text-base text-[#4a4a4a]"
-  }, "\u6210\u90FD \xB7 \u4E2D\u56FD"))))))))), /*#__PURE__*/React.createElement(motion.div, {
-    initial: {
-      opacity: 0,
-      y: 20
-    },
-    whileInView: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      duration: 0.6
-    },
-    viewport: {
-      once: true
-    },
-    className: "text-center mt-24 space-y-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-[#4a4a4a] text-xs space-y-1"
-  }, /*#__PURE__*/React.createElement("p", null, "\u81F4\u8C22\uFF1A\u672C\u7F51\u7AD9\u4EE5 Vibe Coding \u65B9\u5F0F\u6784\u5EFA\uFF0C\u7531 Claude\u3001Trae \u8F85\u52A9\u7F16\u7A0B\u5B8C\u6210\u3002"), /*#__PURE__*/React.createElement("p", {
-    className: "text-[#4a4a4a]"
-  }, "\xA9 2026 LinSS. All rights reserved.")))));
-};
-
-// Navigation Component
-const Navigation = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  const navItems = [{
-    label: '核心优势',
-    href: '#core'
-  }, {
-    label: '工作轨迹',
-    href: '#work'
-  }, {
-    label: '主要成绩',
-    href: '#achievements'
-  }, {
-    label: '技术栈',
-    href: '#skills'
-  }, {
-    label: '作品展示',
-    href: '#portfolio'
-  }, {
-    label: '个人爱好',
-    href: '#hobbies'
-  }, {
-    label: '联系方式',
-    href: '#contact'
-  }];
-  return /*#__PURE__*/React.createElement(motion.nav, {
-    initial: {
-      y: -100,
-      opacity: 0
-    },
-    animate: {
-      y: 0,
-      opacity: 1
-    },
-    transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1]
-    },
-    className: "fixed top-0 left-0 right-0 z-50 transition-all duration-500 nav-blur"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "max-w-7xl mx-auto px-6 md:px-12 lg:px-20"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between h-16 md:h-20"
-  }, /*#__PURE__*/React.createElement(motion.a, {
-    href: "#",
-    className: "text-lg md:text-xl font-bold gradient-text",
-    whileHover: {
-      scale: 1.05
-    },
-    whileTap: {
-      scale: 0.95
-    }
-  }, "\u6797\u6210\u54F2\u7684\u7B80\u5386"), /*#__PURE__*/React.createElement("div", {
-    className: "hidden md:flex items-center gap-8"
-  }, navItems.map((item, index) => /*#__PURE__*/React.createElement(motion.a, {
-    key: index,
-    href: item.href,
-    className: "nav-link text-sm text-[#4a4a4a]",
-    initial: {
-      opacity: 0,
-      y: -20
-    },
-    animate: {
-      opacity: 1,
-      y: 0
-    },
-    transition: {
-      delay: 0.1 * index
-    },
-    whileHover: {
-      y: 2
-    }
+    href: "https://github.com/LinSS93/market-dashboard",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "research-entry flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#1d4ed8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:monitoring",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-grow min-w-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm font-semibold text-blue-800 truncate"
+  }, "\u4E2A\u4EBA\u6295\u8D44\u76D1\u63A7\u770B\u677F"), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[var(--site-muted)] truncate"
+  }, "GitHub\u5F00\u6E90 \xB7 \u81EA\u9009\u80A1\u8DDF\u8E2A\u4E0E\u673A\u4F1A\u96F7\u8FBE")), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#1d4ed8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:open-in-new",
+    style: {
+      fontSize: "16px"
+    }
+  })))))))), /*#__PURE__*/React.createElement("div", {
+    className: "col-span-full flex flex-col items-center mt-20"
+  }, /*#__PURE__*/React.createElement(motion.div, {
+    id: "hobbies",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "text-center mb-8"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u4E2A\u4EBA\u7231\u597D"))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 w-full"
+  }, /*#__PURE__*/React.createElement(Card, {
+    delay: 0.1
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-green-50 to-teal-100 border border-green-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#166534",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:pedal-bike",
+    style: {
+      fontSize: "28px"
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "Cycling"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u9A91\u884C"))), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm md:text-base leading-relaxed flex-grow text-[var(--site-muted)]"
+  }, "\u9A91\u884C\u662F\u4E00\u9879\u8003\u9A8C\u8010\u529B\u4E0E\u610F\u5FD7\u7684\u8FD0\u52A8\u3002\u5F00\u59CB\u8FD9\u9879\u8FD0\u52A8\u540E\uFF0C\u6211\u7684\u4F53\u80FD\u4E0E\u5FC3\u80BA\u529F\u80FD\u660E\u663E\u63D0\u5347\uFF0C\u7CBE\u795E\u72B6\u6001\u4E5F\u7115\u7136\u4E00\u65B0\uFF1B\u540C\u65F6\u9010\u6E10\u638C\u63E1\u4E86\u81EA\u884C\u8F66\u7684\u4FEE\u7406\u7EF4\u62A4\u6280\u672F\uFF0C\u5BF9\u81EA\u884C\u8F66\u884C\u4E1A\u6709\u4E86\u4E00\u5B9A\u7684\u4E86\u89E3\u3002"), /*#__PURE__*/React.createElement("div", {
+    className: "mt-4 mb-4"
+  }, /*#__PURE__*/React.createElement(ImageCarousel, {
+    images: ['images/0.webp', 'images/1.webp', 'images/2.webp', 'images/3.webp', 'images/4.webp'],
+    alts: ['夜间骑行记录：96.58 公里、3 小时 58 分、爬升 519 米', '白色公路车停放在绿篱旁', '公路车在室内维修架上保养', '灰色通勤自行车停放在车架旁', '骑行总数据截图：累计 7222.73 公里']
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3 pt-4 border-t border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "rgba(22,101,52,0.85)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:location-on",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u8010\u529B\u8FD0\u52A8 \xB7 \u63A2\u7D22\u7CBE\u795E")))), /*#__PURE__*/React.createElement(Card, {
+    delay: 0.15
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 mb-6"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-14 h-14 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-500 flex items-center justify-center flex-shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#6b21a8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:auto-awesome",
+    style: {
+      fontSize: "28px"
+    }
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm uppercase tracking-wider text-[var(--site-muted)] block mb-1"
+  }, "Explorer"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-2xl font-bold text-[var(--site-muted)]"
+  }, "\u6280\u672F\u63A2\u7D22"))), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm md:text-base leading-relaxed flex-grow text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "mb-3"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)] text-sm mb-1 font-semibold"
+  }, "\u6A21\u578B\u9009\u578B\u4E0E\u5E94\u7528"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 \u975E\u8BA1\u7B97\u673A\u80CC\u666F\uFF0C\u4F46\u5BF9\u524D\u6CBF\u5DE5\u5177\u6709\u7740\u672C\u80FD\u7684\u63A2\u7D22\u6B32\u3002\u957F\u671F\u4FDD\u6301\u5BF9\u5E02\u9762\u4E0A\u4E3B\u6D41\u5927\u6A21\u578B\u7684\u8DDF\u8FDB\uFF0C\u6E05\u695A\u6BCF\u4E2A\u6A21\u578B\u7684\u64C5\u957F\u9886\u57DF\u4E0E\u4F7F\u7528\u8FB9\u754C\uFF0C\u80FD\u5728\u65E5\u5E38\u5206\u6790\u573A\u666F\u4E2D\u5FEB\u901F\u5339\u914D\u6700\u5408\u9002\u7684\u5DE5\u5177\u3002\u8FD1\u671F\u9AD8\u9891\u4F7F\u7528 WorkBuddy \u8F85\u52A9\u9605\u8BFB\u957F\u7BC7\u4F01\u4E1A\u8D22\u62A5\u4E0E\u7814\u62A5\uFF0C\u5927\u5E45\u63D0\u5347\u57FA\u672C\u9762\u7814\u7A76\u6548\u7387\u3002\u672C\u7F51\u7AD9\u4E5F\u662F\u8FD0\u7528 Claude\u3001Trae \u7B49\u5DE5\u5177 Vibe Coding \u5B8C\u6210\u2014\u2014\u7B97\u662F\u5BF9\u81EA\u5DF1\"\u4F1A\u7528\u624D\u662F\u771F\u61C2\"\u7684\u4E00\u6B21\u5B9E\u8DF5\u3002")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)] text-sm mb-1 font-semibold"
+  }, "\u7B97\u6CD5\u4E0E\u6570\u636E\u5206\u6790"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\u2022 \u95F2\u65F6\u5237 LeetCode \u4FDD\u6301\u4EE3\u7801\u601D\u7EF4\uFF0C\u4EAB\u53D7\u7528\u7CBE\u5DE7\u89E3\u6CD5\u653B\u514B\u96BE\u9898\u7684\u5FEB\u611F\u3002\u66FE\u4E24\u5EA6\u53C2\u52A0 MEWC \u6570\u636E\u5206\u6790\u7ADE\u8D5B\uFF082024 \u9B54\u517D\u4E16\u754C\u73A9\u5BB6\u884C\u4E3A\u5206\u6790\u30012025 \u6298\u7EB8\u51E0\u4F55\u5EFA\u6A21\uFF09\uFF0C\u4EAB\u53D7\u5C06\u6570\u636E\u8F6C\u5316\u4E3A\u6D1E\u5BDF\u7684\u5B8C\u6574\u8FC7\u7A0B\u3002"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-3 pt-4 border-t border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "#6b21a8",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:memory",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "text-sm text-[var(--site-muted)]"
+  }, "\u6A21\u578B\u9009\u578B \xB7 Vibe Coding \xB7 WorkBuddy")))))), /*#__PURE__*/React.createElement("div", {
+    className: "col-span-full flex flex-col items-center mt-20"
+  }, /*#__PURE__*/React.createElement(motion.div, {
+    id: "contact",
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "text-center mb-8"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-4xl md:text-5xl lg:text-6xl font-bold"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "gradient-text"
+  }, "\u8054\u7CFB\u65B9\u5F0F"))), /*#__PURE__*/React.createElement("div", {
+    className: "w-full"
+  }, /*#__PURE__*/React.createElement(Card, {
+    delay: 0.6
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "h-full flex flex-col justify-center items-start text-left"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4 w-full"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "mailto:linchengzhe1993@msn.cn",
+    className: "flex items-center gap-4 px-6 py-4 rounded-xl bg-[var(--site-panel)] border border-[var(--site-line)] hover:bg-[var(--site-raised)] hover:border-[var(--site-accent)] transition-all duration-300 text-[var(--site-text)] hover:text-[var(--site-text)]"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--site-text)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:mail",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm mb-1 text-[var(--site-muted)]"
+  }, "\u90AE\u7BB1"), /*#__PURE__*/React.createElement("span", {
+    className: "text-base text-[var(--site-muted)]"
+  }, "linchengzhe1993@msn.cn"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 px-6 py-4 rounded-xl bg-[var(--site-panel)] border border-[var(--site-line)] text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--site-text)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:call",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm mb-1 text-[var(--site-muted)]"
+  }, "\u7535\u8BDD/\u5FAE\u4FE1"), /*#__PURE__*/React.createElement("span", {
+    className: "text-base text-[var(--site-muted)]"
+  }, "193 0283 7251"))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4 px-6 py-4 rounded-xl bg-[var(--site-panel)] border border-[var(--site-line)] text-[var(--site-muted)]"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--site-text)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:location-on",
+    style: {
+      fontSize: "20px"
+    }
+  })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm mb-1 text-[var(--site-muted)]"
+  }, "\u4F4D\u7F6E"), /*#__PURE__*/React.createElement("span", {
+    className: "text-base text-[var(--site-muted)]"
+  }, "\u6210\u90FD \xB7 \u4E2D\u56FD"))))))))), /*#__PURE__*/React.createElement(motion.div, {
+    initial: {
+      opacity: 0,
+      y: 20
+    },
+    whileInView: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      duration: 0.6
+    },
+    viewport: {
+      once: true
+    },
+    className: "text-center mt-24 space-y-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-[var(--site-muted)] text-sm space-y-1"
+  }, /*#__PURE__*/React.createElement("p", null, "\u81F4\u8C22\uFF1A\u672C\u7F51\u7AD9\u4EE5 Vibe Coding \u65B9\u5F0F\u6784\u5EFA\uFF0C\u7531 Claude\u3001Trae \u8F85\u52A9\u7F16\u7A0B\u5B8C\u6210\u3002"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[var(--site-muted)]"
+  }, "\xA9 2026 LinSS. All rights reserved.")))));
+};
+
+// Navigation Component
+const Navigation = () => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+  const navItems = [{
+    label: '核心优势',
+    href: '#core'
+  }, {
+    label: '工作轨迹',
+    href: '#work'
+  }, {
+    label: '主要成绩',
+    href: '#achievements'
+  }, {
+    label: '技术栈',
+    href: '#skills'
+  }, {
+    label: '作品展示',
+    href: '#portfolio'
+  }, {
+    label: '个人爱好',
+    href: '#hobbies'
+  }, {
+    label: '联系方式',
+    href: '#contact'
+  }];
+  return /*#__PURE__*/React.createElement(motion.nav, {
+    initial: {
+      y: -100,
+      opacity: 0
+    },
+    animate: {
+      y: 0,
+      opacity: 1
+    },
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    },
+    className: "fixed top-0 left-0 right-0 z-50 transition-all duration-500 nav-blur"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "max-w-7xl mx-auto px-6 md:px-12 lg:px-20"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between h-16 md:h-20"
+  }, /*#__PURE__*/React.createElement(motion.a, {
+    href: "#",
+    className: "text-lg md:text-xl font-bold gradient-text",
+    whileHover: {
+      scale: 1.05
+    },
+    whileTap: {
+      scale: 0.95
+    }
+  }, "\u6797\u6210\u54F2\u7684\u7B80\u5386"), /*#__PURE__*/React.createElement("div", {
+    className: "hidden md:flex items-center gap-8"
+  }, navItems.map((item, index) => /*#__PURE__*/React.createElement(motion.a, {
+    key: index,
+    href: item.href,
+    className: "nav-link text-sm text-[var(--site-muted)]",
+    initial: {
+      opacity: 0,
+      y: -20
+    },
+    animate: {
+      opacity: 1,
+      y: 0
+    },
+    transition: {
+      delay: 0.1 * index
+    },
+    whileHover: {
+      y: 2
+    }
   }, item.label))), /*#__PURE__*/React.createElement(motion.button, {
-    className: "md:hidden p-2 rounded-lg hover:bg-[#e8e2d4] transition-colors",
-    whileTap: {
-      scale: 0.95
-    },
-    onClick: () => setMobileMenuOpen(!mobileMenuOpen)
-  }, mobileMenuOpen ? /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1a1a1a",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:close",
-    style: {
-      fontSize: "24px"
-    }
-  })) : /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "#1a1a1a",
-      display: "inline-flex",
-      alignItems: "center"
-    }
-  }, /*#__PURE__*/React.createElement("iconify-icon", {
-    icon: "material-symbols:menu",
-    style: {
-      fontSize: "24px"
-    }
+    type: "button",
+    "aria-label": mobileMenuOpen ? "\u5173\u95ED\u5BFC\u822A\u83DC\u5355" : "\u6253\u5F00\u5BFC\u822A\u83DC\u5355",
+    "aria-expanded": mobileMenuOpen,
+    "aria-controls": "mobileMenu",
+    className: "md:hidden p-2 rounded-lg hover:bg-[var(--site-raised)] transition-colors",
+    whileTap: {
+      scale: 0.95
+    },
+    onClick: () => setMobileMenuOpen(!mobileMenuOpen)
+  }, mobileMenuOpen ? /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--site-text)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:close",
+    style: {
+      fontSize: "24px"
+    }
+  })) : /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--site-text)",
+      display: "inline-flex",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("iconify-icon", {
+    icon: "material-symbols:menu",
+    style: {
+      fontSize: "24px"
+    }
   })))), mobileMenuOpen && /*#__PURE__*/React.createElement(motion.div, {
-    initial: {
-      opacity: 0,
-      y: -20
-    },
-    animate: {
-      opacity: 1,
-      y: 0
-    },
-    className: "md:hidden bg-[#f5f1e8]/95 backdrop-blur-xl border-t border-[#d8d0c0]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "py-4 space-y-2"
-  }, navItems.map((item, index) => /*#__PURE__*/React.createElement(motion.a, {
-    key: index,
-    href: item.href,
-    className: "block px-4 py-3 text-[#4a4a4a] hover:text-[#1a1a1a] hover:bg-[#e8e2d4] transition-colors",
-    initial: {
-      opacity: 0,
-      x: -20
-    },
-    animate: {
-      opacity: 1,
-      x: 0
-    },
-    transition: {
-      delay: 0.05 * index
-    },
-    onClick: () => setMobileMenuOpen(false)
-  }, item.label))))));
-};
-
-// Main App
-const App = () => {
-  return /*#__PURE__*/React.createElement("div", {
-    className: "min-h-screen bg-[#f5f1e8] text-[#1a1a1a] overflow-x-hidden relative"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "relative z-10"
-  }, /*#__PURE__*/React.createElement(Navigation, null), /*#__PURE__*/React.createElement(HeroSection, null), /*#__PURE__*/React.createElement(BentoGrid, null)));
-};
-
-// Render the app
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(/*#__PURE__*/React.createElement(App, null));
-    </script>
-</body>
-</html>
+    id: "mobileMenu",
+    initial: {
+      opacity: 0,
+      y: -20
+    },
+    animate: {
+      opacity: 1,
+      y: 0
+    },
+    className: "md:hidden bg-[var(--site-bg)]/95 backdrop-blur-xl border-t border-[var(--site-line)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "py-4 space-y-2"
+  }, navItems.map((item, index) => /*#__PURE__*/React.createElement(motion.a, {
+    key: index,
+    href: item.href,
+    className: "block px-4 py-3 text-[var(--site-muted)] hover:text-[var(--site-text)] hover:bg-[var(--site-raised)] transition-colors",
+    initial: {
+      opacity: 0,
+      x: -20
+    },
+    animate: {
+      opacity: 1,
+      x: 0
+    },
+    transition: {
+      delay: 0.05 * index
+    },
+    onClick: () => setMobileMenuOpen(false)
+  }, item.label))))));
+};
+
+// Main App
+const App = () => {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "min-h-screen bg-[var(--site-bg)] text-[var(--site-text)] overflow-x-hidden relative"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative z-10"
+  }, /*#__PURE__*/React.createElement(Navigation, null), /*#__PURE__*/React.createElement(HeroSection, null), /*#__PURE__*/React.createElement(BentoGrid, null)));
+};
+
+// Render the app
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(/*#__PURE__*/React.createElement(App, null));
+    </script>
+</body>
+</html>

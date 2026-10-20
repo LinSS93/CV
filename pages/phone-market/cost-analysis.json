@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "verified": "2026-10-02",
+    "scope": "2026秋季中国大陆官方首发价格与上一代同档容量的人工匹配样本；不含国补、以旧换新、渠道优惠。",
+    "limits": "同容量不等于同硬件。样本非随机，不按销量加权，不用于计算全市场涨幅，也不能单独识别存储成本对售价的贡献。"
+  },
+  "sources": {
+    "apple17": {
+      "label": "Apple · 2025 Pro系列发布",
+      "date": "2025-09-10",
+      "url": "https://www.apple.com.cn/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-cn/",
+      "evidence": "Pro与Pro Max起步容量均为256GB，起售价分别为8999元、9999元。"
+    },
+    "apple18": {
+      "label": "Apple · 2026 Pro系列发布",
+      "date": "2026-09-09",
+      "url": "https://www.apple.com.cn/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
+      "evidence": "Pro与Pro Max提供256GB起步容量，起售价分别为9999元、10999元。"
+    },
+    "honor8": {
+      "label": "荣耀 · Magic8发布",
+      "date": "2025-10-15",
+      "url": "https://www.honor.com/cn/news/honor-magic8-launch/",
+      "evidence": "Magic8标准版官方发布起售价4499元。"
+    },
+    "honor8sku": {
+      "label": "荣耀商城 · Magic8配置",
+      "checked": "2026-10-02",
+      "url": "https://www.honor.com/cn/shop/product/10086164863190.html?cid=899176",
+      "evidence": "起步配置为12GB+256GB。动态商城价格不用于替换2025发布价格。"
+    },
+    "honor9": {
+      "label": "荣耀 · Magic9发布",
+      "date": "2026-09-28",
+      "url": "https://www.honor.com/cn/news/honor-magic9-launch/",
+      "evidence": "Magic9标准版起售价4999元；超能版4499元属于另一个型号。"
+    },
+    "honor9rd": {
+      "label": "RD · Magic9完整配置价",
+      "date": "2026-09-28",
+      "url": "https://weibo.com/7928198622/RkcN12cZZ",
+      "evidence": "荣耀Magic9标准版12GB+256GB为4999元，与官方发布起售价交叉核对。"
+    },
+    "vivo300": {
+      "label": "vivo · X300系列发布",
+      "date": "2025-10-13",
+      "url": "https://www.vivo.com.cn/brand/news/detail?id=1336",
+      "evidence": "X300的12GB+256GB为4399元，12GB+512GB为4999元；X300 Pro的12GB+256GB为5299元。"
+    },
+    "vivo500": {
+      "label": "vivo · X500系列发布",
+      "date": "2026-09-21",
+      "url": "https://www.vivo.com.cn/brand/news/detail?id=1393&type=0",
+      "evidence": "X500的12GB+256GB为5499元，12GB+512GB为5999元；X500 Pro的12GB+256GB为6499元。"
+    },
+    "idc": {
+      "label": "IDC · 2026全球预测",
+      "date": "2026-08-26",
+      "url": "https://www.idc.com/resource-center/blog/smartphone-shipments-set-for-record-16-7-drop-in-2026-as-the-memory-crisis-hits-full-force/",
+      "evidence": "预计2026全球手机ASP为581美元、同比+27.6%；全球出货量同比−16.7%。均为预测，不能当作中国或同型号涨幅。"
+    },
+    "rdjuly": {
+      "label": "RD · 成本与库存观察",
+      "date": "2026-07-14",
+      "url": "https://weibo.com/7928198622/R8FcY6yqf",
+      "mid": "5320650321562291"
+    },
+    "rdsept": {
+      "label": "RD · 在售机涨价观察",
+      "date": "2026-09-01",
+      "url": "https://weibo.com/7928198622/Rg4IGkWqE",
+      "mid": "5338313944991164"
+    }
+  },
+  "pairs": [
+    {
+      "brand": "苹果",
+      "previous": "iPhone 17 Pro",
+      "current": "iPhone 18 Pro",
+      "sku": "256GB",
+      "oldPrice": 8999,
+      "newPrice": 9999,
+      "oldDate": "2025-09-10",
+      "newDate": "2026-09-09",
+      "oldSources": [
+        "apple17"
+      ],
+      "newSources": [
+        "apple18"
+      ],
+      "type": "官方首发价",
+      "featured": true
+    },
+    {
+      "brand": "苹果",
+      "previous": "iPhone 17 Pro Max",
+      "current": "iPhone 18 Pro Max",
+      "sku": "256GB",
+      "oldPrice": 9999,
+      "newPrice": 10999,
+      "oldDate": "2025-09-10",
+      "newDate": "2026-09-09",
+      "oldSources": [
+        "apple17"
+      ],
+      "newSources": [
+        "apple18"
+      ],
+      "type": "官方首发价",
+      "featured": true
+    },
+    {
+      "brand": "荣耀",
+      "previous": "荣耀 Magic8标准版",
+      "current": "荣耀 Magic9标准版",
+      "sku": "12GB+256GB",
+      "oldPrice": 4499,
+      "newPrice": 4999,
+      "oldDate": "2025-10-15",
+      "newDate": "2026-09-28",
+      "oldSources": [
+        "honor8",
+        "honor8sku"
+      ],
+      "newSources": [
+        "honor9",
+        "honor9rd"
+      ],
+      "type": "官方首发价；SKU由商城/RD核对",
+      "featured": true
+    },
+    {
+      "brand": "vivo",
+      "previous": "vivo X300",
+      "current": "vivo X500",
+      "sku": "12GB+256GB",
+      "oldPrice": 4399,
+      "newPrice": 5499,
+      "oldDate": "2025-10-13",
+      "newDate": "2026-09-21",
+      "oldSources": [
+        "vivo300"
+      ],
+      "newSources": [
+        "vivo500"
+      ],
+      "type": "官方首发价",
+      "featured": true
+    },
+    {
+      "brand": "vivo",
+      "previous": "vivo X300",
+      "current": "vivo X500",
+      "sku": "12GB+512GB",
+      "oldPrice": 4999,
+      "newPrice": 5999,
+      "oldDate": "2025-10-13",
+      "newDate": "2026-09-21",
+      "oldSources": [
+        "vivo300"
+      ],
+      "newSources": [
+        "vivo500"
+      ],
+      "type": "官方首发价",
+      "featured": false
+    },
+    {
+      "brand": "vivo",
+      "previous": "vivo X300 Pro",
+      "current": "vivo X500 Pro",
+      "sku": "12GB+256GB",
+      "oldPrice": 5299,
+      "newPrice": 6499,
+      "oldDate": "2025-10-13",
+      "newDate": "2026-09-21",
+      "oldSources": [
+        "vivo300"
+      ],
+      "newSources": [
+        "vivo500"
+      ],
+      "type": "官方首发价",
+      "featured": false
+    }
+  ],
+  "scenario": {
+    "memoryCost": 400,
+    "increase": 100,
+    "passThrough": 50,
+    "baselinePrice": 4500,
+    "status": "仅用于说明传导机制的假设，不代表任何厂家成本或售价预测。"
+  },
+  "contractData": "../../assets/data/memory-contracts.json"
+}

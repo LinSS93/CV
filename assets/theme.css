@@ -1,0 +1,62 @@
+/* Shared editorial theme. Page layouts consume semantic tokens. */
+:root {
+  color-scheme: light;
+  --site-bg: #f4f3ef;
+  --site-panel: #ffffff;
+  --site-raised: #eceef2;
+  --site-line: #d6d9dc;
+  --site-line-strong: #9ca9b8;
+  --site-text: #17252d;
+  --site-muted: #4a5b66;
+  --site-faint: #596a76;
+  --site-accent: #245ce2;
+  --site-accent-hover: #1948b9;
+  --site-on-accent: #fff;
+  --site-positive: #137668;
+  --site-warning: #b24c36;
+  --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --site-font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif;
+  --site-font-heading: var(--site-font-serif);
+  --site-chart-dram: #245ce2;
+  --site-chart-nand: #137668;
+  --site-chart-hbm: #8051b0;
+  --site-accent-soft: #eaf0ff;
+  --site-font-min: 14px;
+  --site-font-body: 16px;
+  --site-font-line-height: 1.8;
+  --site-radius-card: 10px;
+  --site-radius-feature: 16px;
+  --site-content-width: 1264px;
+  --site-header-height: 80px;
+  --site-space-card: 28px;
+  --site-motion-duration: .35s;
+  --site-motion-ease: cubic-bezier(.2,.8,.2,1);
+  --site-display-font: "Arial", "Helvetica Neue", sans-serif;
+  --site-chip-shadow: #17252d24;
+  --site-diagram-grid: #b5c2d833;
+  --site-brand-apple: #617293;
+  --site-brand-huawei: #bd343b;
+  --site-brand-xiaomi: #b5631e;
+  --site-brand-vivo: #3b66aa;
+  --site-brand-oppo: #278467;
+  --site-brand-honor: #8851a8;
+  --site-brand-unknown: #60718a;
+  --site-heat-low-rgb: 236, 241, 251;
+  --site-heat-high-rgb: 36, 92, 226;
+  --site-heat-on-high: #fff;
+  --site-heat-on-low: #243a50;
+  --site-mix-first: #245ce2;
+  --site-mix-second: #668bec;
+  --site-mix-third: #b6c9fb;
+  --site-shadow: #223d6710;
+  --site-backdrop: #18263d80;
+}
+/* Tailwind's smallest text classes observe the same readability floor. */
+html .text-xs,
+html [class~="text-[10px]"], html [class~="text-[11px]"],
+html [class~="text-[12px]"], html [class~="text-[13px]"] {
+  font-size: var(--site-font-min) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --site-motion-duration: 0s; }
+}
