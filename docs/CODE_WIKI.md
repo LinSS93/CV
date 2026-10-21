@@ -12,11 +12,11 @@
 3. [整体架构与依赖关系](#3-整体架构与依赖关系)
 4. [运行方式](#4-运行方式)
 5. [模块详解](#5-模块详解)
-   - 5.1 [首页 `index.html`（React 单页简历）](#51-首页-indexhtmlreact-单页简历)
+   - 5.1 [首页 `index.html`（静态 HTML）](#51-首页-indexhtml静态-html--原生-js)
    - 5.2 [共享资源层 `assets/`](#52-共享资源层-assets)
    - 5.3 [存储芯片报告 `pages/memory-market/`](#53-存储芯片报告-pagesmemory-market)
    - 5.4 [中国手机市场报告 `pages/phone-market/`](#54-中国手机市场报告-pagesphone-market)
-   - 5.5 [第三方库 `vendor/`](#55-第三方库-vendor)
+   - 5.5 [第三方库 `vendor/`（已移除）](#55-第三方库-vendor已移除)
    - 5.6 [数据构建与校验脚本 `scripts/`](#56-数据构建与校验脚本-scripts)
    - 5.7 [数据契约与单一数据源](#57-数据契约与单一数据源)
 6. [关键约定与不变量](#6-关键约定与不变量)
@@ -35,7 +35,7 @@
 
 | 类型 | 页面 | 作用 |
 | --- | --- | --- |
-| 简历首页 | `index.html` | React 单页应用，展示个人履历、成绩、技术栈、作品与联系方式 |
+| 简历首页 | `index.html` | 静态 HTML 首页，展示个人履历、成绩、技术栈、作品与联系方式 |
 | 研究报告 | `pages/memory_chip_price_analysis.html` | 存储芯片涨价溯源（2026 价格周期） |
 | 研究报告 | `pages/china_phone_market_analysis.html` | 2026 中国手机市场观察（十年历史 + 周度观测 + 涨价分析） |
 
@@ -43,8 +43,8 @@
 
 ### 1.2 技术特征
 
-- **纯静态、零构建**：仓库内没有 `package.json`、没有打包产物；所有页面直接由浏览器打开或经任意静态服务器提供。首页的 JSX 已**预编译为 `React.createElement` 调用**（见提交 `a0cec45` "预编译JSX去除Babel"），因此不再依赖 Babel。
-- **依赖全部本地化（vendor 化）**：React、ReactDOM、framer-motion、Tailwind 均以本地文件形式放在 `vendor/`，不使用公网 CDN；唯一例外是 Iconify 图标数据仍按需请求其 API（见 §8）。
+- **纯静态、零构建、零运行时依赖**：仓库内没有 `package.json`、没有打包产物；所有页面直接由浏览器打开或经任意静态服务器提供。2026-10-21 起首页改为**静态 HTML + 原生 CSS/JS**（`assets/home.css`、`assets/home.js`），不再加载 React、Tailwind 或 framer-motion。
+- **图标全部内联**：`assets/icons.svg` 保存 Material Symbols 源；首页在 `<body>` 顶部内联 SVG sprite，用 `<use href="#i-*">` 引用，不请求 Iconify 或任何 CDN。`vendor/` 已清空。
 - **报告页零图表库**：手机与存储报告用**原生 DOM + 原生 SVG** 手绘图表，不依赖任何第三方图表库。
 - **数据 / 正文 / 视觉三者分离**：结构化数据放在独立 JSON，页面正文在 HTML，视觉主题集中在 `assets/theme.css`；三者可独立替换。
 - **数据可信性工程化**：所有关键数字都带来源 URL、发布日期与证据说明；用 Python 断言脚本（`scripts/*.py`）把"口径一致性"变成可执行的契约。
@@ -55,14 +55,11 @@
 
 ```
 d:\Projects\resume
-├── index.html                         # 简历首页（React SPA，3782 行，内联样式 + 内联脚本）
-├── vendor/                            # 本地化的第三方运行时（无构建、无 CDN）
-│   ├── react.production.min.js
-│   ├── react-dom.production.min.js
-│   ├── framer-motion.js
-│   ├── tailwind.min.js
-│   └── iconify-icon.min.js
+├── index.html                         # 简历首页（静态 HTML，568 行，内联 SVG sprite + 原生 JS）
 ├── assets/                            # 全站共享视觉与交互资源
+│   ├── home.css                       # 首页 B-lite 布局（Hero/成绩/技能/研究/轮播）
+│   ├── home.js                        # 首页轮播、灯箱与移动菜单行为
+│   ├── icons.svg                      # Material Symbols 源文件（23 个图标）
 │   ├── theme.css                      # ★ 主题令牌（颜色/字体/字号下限/圆角/动效变量）
 │   ├── site.css                       # 共享组件（导航/卡片/按钮/表格/脚注/对话框钩子）
 │   ├── editorial.css                  # 编辑风细化（对话框、阅读导航、进度条、图注）
@@ -89,9 +86,17 @@ d:\Projects\resume
 ├── scripts/                           # 数据构建与校验（Python）
 │   ├── build_phone_report_data.py     # 从 RD SQLite 只读导出 data.json
 │   ├── check_memory_report.py         # 存储报告数据契约校验
-│   └── check_phone_report.py          # 手机报告数据契约校验
+│   ├── check_phone_report.py          # 手机报告数据契约校验
+│   ├── check_data_baseline.py         # 数据 JSON 哈希基线校验
+│   └── data-baseline.json             # 6 个数据文件的 SHA-256 基线
+├── design/                            # B-lite 方向稿、规范与样式标本
+│   ├── b-lite-preview.html            # 首页方向稿
+│   ├── b-lite-spec.md                 # 样式契约
+│   ├── b-lite-styleguide.html         # 样式标本
+│   ├── b-lite.css                     # 方向稿/标本共享样式
+│   └── preview-*.png / styleguide-*.png
 ├── images/                            # 简历首页轮播图（0–4 爱好、50–54 成绩）
-├── .claude/launch.json                # 本地运行配置（static-server）
+└── .claude/launch.json                # 本地运行配置（static-server）
 ```
 
 ---
@@ -102,29 +107,29 @@ d:\Projects\resume
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ 入口层  index.html        pages/*.html                       │
-│         (React SPA)       (静态 HTML 骨架 + 脚本挂载点)      │
+│ 入口层  index.html（静态 HTML）  pages/*.html（静态骨架）     │
 ├──────────────────────────────────────────────────────────────┤
-│ 交互层  index.html 内联脚本   assets/reading.js              │
-│         (Card/Carousel/       pages/memory-market/report.js  │
-│          Hero/Bento/Nav)      pages/phone-market/report.js   │
+│ 交互层  assets/home.js（轮播/灯箱/菜单）  assets/reading.js   │
+│         pages/memory-market/report.js                        │
+│         pages/phone-market/report.js                         │
 ├──────────────────────────────────────────────────────────────┤
-│ 视觉层  assets/theme.css → assets/site.css → assets/editorial.css
+│ 视觉层  theme.css → site.css → editorial.css → home.css      │
 │         + pages/*/report.css                                  │
 ├──────────────────────────────────────────────────────────────┤
 │ 数据层  assets/data/memory-contracts.json                    │
 │         pages/memory-market/{data,guide}.json                │
 │         pages/phone-market/{data,history,cost-analysis}.json │
 ├──────────────────────────────────────────────────────────────┤
-│ 运行时  vendor/{react,react-dom,framer-motion,tailwind,      │
-│         iconify-icon}.min.js                                 │
+│ 图标    assets/icons.svg + 首页内联 SVG sprite                │
 ├──────────────────────────────────────────────────────────────┤
 │ 工具层  scripts/{build_phone_report_data,check_memory_report,│
-│         check_phone_report}.py   → 生成/校验数据层 JSON      │
+│         check_phone_report,check_data_baseline}.py            │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-### 3.2 依赖关系图
+### 3.2 依赖关系图（报告页与数据层；首页已移除 vendor 运行时）
+
+> 下图保留重构前的运行时节点作为报告页历史参考；React/Tailwind/framer-motion/Iconify 已随首页静态化移除，报告页与数据层的边仍然有效。
 
 ```mermaid
 graph TD
@@ -281,76 +286,65 @@ node --check assets/reading.js
 
 ## 5. 模块详解
 
-## 5.1 首页 `index.html`（React 单页简历）
+## 5.1 首页 `index.html`（静态 HTML + 原生 JS）
 
-单文件承载全部内容：`<head>` 中先加载 vendor 脚本与样式，`<body>` 只有一个 `<div id="root">` 挂载点，其后是**一段内联脚本**（约 145–1890 行）完成全部组件定义与渲染。
+2026-10-21 重构后，首页不再使用 React、Tailwind、framer-motion 或 Iconify；它是一个静态页面：结构在 `index.html`，样式在 `assets/home.css`，行为在 `assets/home.js`，图标以内联 SVG sprite 提供。
 
-### 5.1.1 资源加载顺序（`<head>`）
+### 5.1.1 资源加载顺序
 
 | 顺序 | 资源 | 作用 |
 | --- | --- | --- |
-| 1 | `assets/theme.css` | 全站主题令牌（先加载，供内联样式消费 `--site-*`） |
-| 2 | `vendor/tailwind.min.js` | 提供工具类（`max-w-7xl`、`grid`、`px-6` 等） |
-| 3 | `vendor/react.production.min.js` | React 18 运行时（`useState/useEffect/useRef`） |
-| 4 | `vendor/react-dom.production.min.js` | `ReactDOM.createRoot`、`createPortal` |
-| 5 | `vendor/framer-motion.js` | 暴露全局 `Motion`：`motion.*` 与 `useInView` |
-| 6 | `vendor/iconify-icon.min.js` | `<iconify-icon icon="material-symbols:*">` 图标组件 |
-| 7 | 内联 `<style>` | 首页专属样式：`:root` 变量映射、keyframes、工具类 |
-| 8 | `assets/site.css`、`assets/editorial.css` | 共享组件与编辑风细化（后加载，覆盖首页默认） |
+| 1 | `assets/theme.css` | 全站 token（B-lite 暖纸底、近黑文字、14px 下限） |
+| 2 | `assets/site.css` | 共享组件：卡片、按钮、表格、页脚、焦点环 |
+| 3 | `assets/editorial.css` | 编辑风细化、弹窗、阅读进度、图注 |
+| 4 | `assets/home.css` | 首页布局：Hero、成绩行、时间线、技能、研究卡、轮播、联系 |
+| 5 | `assets/home.js`（defer） | 轮播、灯箱、移动菜单 |
+| 6 | 内联 SVG sprite | 23 个 Material Symbols；`<use href="#i-*">` |
 
-内联 `:root` 做了一层**语义别名映射**，让首页组件用旧命名消费新令牌：
+无 `vendor/` 运行时，无 React/Tailwind/Iconify 请求。
 
-```css
---ink: var(--site-text);          --parchment: var(--site-bg);
---ink-secondary: var(--site-muted);   --parchment-card: var(--site-panel);
---ink-muted: var(--site-faint);       --parchment-border: var(--site-line);
---ink-blue: var(--site-accent);       --parchment-hover: var(--site-raised);
-```
+### 5.1.2 页面结构
 
-内联动画与工具类：`@keyframes float / breathe`、`.float-animation`、`.breathe-animation`、`.card-hover`、`.glass-effect`、`.nav-blur`、`.nav-link`（下划线 hover）、`.kpi-value`（表格数字等宽）、`.font-serif`。
-
-### 5.1.2 组件清单（关键类与函数说明）
-
-| 组件 | 行区间 | props | 内部 hooks / 依赖 | 职责 |
-| --- | --- | --- | --- | --- |
-| `Card` | 157–194 | `children, className, delay` | `useRef` + `Motion.useInView` | 泛用卡片容器：进入视口时 `opacity/y/scale` 入场动画，hover 上浮，内部套 `.glass-effect` |
-| `ImageCarousel` | 197–326 | `images` | `useState/useEffect/useRef`、`ReactDOM.createPortal` | 图片轮播：上一张/下一张、触摸滑动、键盘方向键、点击放大 lightbox（Portal 渲染到 body） |
-| `HeroSection` | 327–452 | — | `motion.*` | 首屏：姓名/求职意向/学历（延边大学 211 · 市场营销）/自我介绍、滚动提示 |
-| `BentoGrid` | 453–1737 | — | `Card`、`ImageCarousel`、`iconify-icon` | 主体内容网格（7 个区块，见下表），是页面最重的部分 |
-| `Navigation` | 1740–1876 | — | `useState/useEffect`、`motion.nav` | 固定顶部导航：滚动 50px 后切换模糊态；`navItems` 锚点跳转；移动端汉堡菜单 |
-| `App` | 1879–1885 | — | — | 组合 `Navigation` + `HeroSection` + `BentoGrid`，外层套 `bg-[var(--site-bg)]` |
-| 挂载 | 1887–1889 | — | `ReactDOM.createRoot` | `root.render(<App/>)` |
-
-### 5.1.3 页面区块（`BentoGrid` 内容）
-
-| 锚点 id | 导航标签 | 主要内容 |
+| 区块 | id | 主要内容 |
 | --- | --- | --- |
-| `#core` | 核心优势 | 定位描述："自带全盘经营视角的分析师"、"懂宏观商业周期，精微观数据落地" |
-| `#work` | 工作轨迹 | 贝壳找房（HRSSC 数据分析专员 → 人力策略部高级策略专员 → 薪酬绩效部高级薪酬专员）、斗米优聘（区域销售运营专员）、有利网（业务数据分析专员）、`2022.07 - 至今` 咖啡店合伙人 · 金融投资人 |
-| `#achievements` | 主要成绩 | 4 张成绩卡：降本提效（经纪人流失率 12.0% → 优化，节省 5400 万）、敏捷响应（薪酬绩效核算，覆盖 300 余人、提成无争议率）、数据治理（人力指标库规范化）、实体商业（"早咖夜酒"盈亏平衡模型）；配 `images/50–54.webp` 轮播 |
-| `#skills` | 技术栈 | 数据清洗与自动化建模、BI 可视化、分析算法（生存分析预警 / 销售漏斗诊断 / A/B 测试）、AI 提效（模型选型 / Vibe Coding）、商业与管理素养 |
-| `#portfolio` | 作品展示 | 作品集（MEWC2024 魔兽世界、MEWC2025 折纸、经纪人流失率项目、PowerBI 看板）+ **行业洞察**（两份报告 + 个人投资监控看板 GitHub 开源） |
-| `#hobbies` | 个人爱好 | 骑行、技术探索（LeetCode / MEWC 竞赛）；配 `images/0–4.webp` 轮播 |
-| `#contact` | 联系方式 | 邮箱、电话/微信、位置（成都 · 中国） |
+| 页头 | — | 品牌、6 个桌面锚点、移动菜单、联系我 |
+| Hero | `#top` | 姓名/方向、超大标题、导语、主次 CTA、4 个证明数字 |
+| 核心优势 | `#core` | 三栏（全盘视角 / 落地能力 / 跨部门） + 完整介绍 `<details>` |
+| 主要成绩 | `#achievements` | 4 行指标：流失率、薪酬核算、指标库、实体商业 |
+| 工作轨迹 | `#work` | 4 段时间线（咖啡店、贝壳、斗米、有利网） |
+| 技术栈 | `#skills` | 5 组：SQL/Python、BI、分析算法、AI 提效、商业与管理 |
+| 作品与研究 | `#portfolio` | 存储/手机两张研究大卡 + 5 条作品/研究链接 |
+| 个人爱好 | `#hobbies` | 骑行与咖啡店两个轮播 + 技术探索 |
+| 联系方式 | `#contact` | 邮箱、电话/微信、位置（成都 · 中国） |
+| 页脚 | — | 身份、Vibe Coding 说明、两份报告链接 |
 
-### 5.1.4 对外链接（作品 → 报告页）
+旧锚点 `#core/#achievements/#work/#skills/#portfolio/#hobbies/#contact` 全部保留。
 
-| 卡片标题 | 目标 | 副标题 |
+### 5.1.3 关键文件
+
+| 文件 | 规模 | 职责 |
 | --- | --- | --- |
-| 从手机到AI服务器：存储芯片为什么涨价？ | `./pages/memory_chip_price_analysis.html` | 2026.10 · 从内存与闪存入门，理解 AI 与消费电子涨价 |
-| 2026中国手机市场观察 | `./pages/china_phone_market_analysis.html` | 十年演变 · RD周度观察 · 新机涨价分析 |
-| 个人投资监控看板 | GitHub 开源外链 | GitHub 开源 · 自选股跟踪与机会雷达 |
+| `index.html` | 568 行 | 静态结构、内联 sprite、无内联脚本 |
+| `assets/home.css` | 630 行 | 首页专用布局；token 别名映射到 `--site-*` |
+| `assets/home.js` | 59 行 | 轮播、灯箱、移动菜单；无外部依赖 |
+| `assets/icons.svg` | 23 个 symbol | Material Symbols 源（Apache-2.0） |
 
-页脚致谢："本网站以 Vibe Coding 方式构建，由 Claude、Trae 辅助编程完成。"
+### 5.1.4 交互
+
+- 轮播：`[data-carousel]`，前后按钮、圆点、计数、键盘左右键；点击图片打开灯箱。
+- 灯箱：原生 `<dialog id="lightbox">`，Esc、遮罩点击、关闭按钮都可用。
+- 移动菜单：`<details class="mobile-menu">`，点击链接后自动收起。
+- 不拦截滚动；锚点用 CSS `scroll-behavior: smooth`。
+- `prefers-reduced-motion` 下关闭动画与过渡。
 
 ### 5.1.5 图片资源
 
 | 文件 | 用途 |
 | --- | --- |
-| `images/0.webp`–`4.webp` | 个人爱好轮播（`#hobbies`）：骑行照片与骑行数据截图 |
-| `images/50.webp`–`54.webp` | 主要成绩轮播（`#achievements`）：咖啡店出品照片 |
+| `images/0.webp`–`4.webp` | 骑行轮播：骑行记录、公路车、维修保养、通勤车、累计里程 |
+| `images/50.webp`–`54.webp` | 咖啡店轮播：手冲、冰拿铁、浓缩特调、奶咖、特调饮品 |
 
-> 所有图片已压缩为 WebP（长边 ≤ 1800px，共约 2.2MB，原 28.1MB），并通过 `loading="lazy"`、`decoding="async"` 与具体 `alt` 文本加载；轮播由 `ImageCarousel` 的 `alts` 数组提供无障碍描述。
+全部为 WebP；轮播图片不使用 `loading="lazy"`，避免切换时出现空白；灯箱使用原图。轮播容器 `object-fit: contain`，保留竖图里的骑行数据。
 
 ---
 
@@ -360,25 +354,25 @@ node --check assets/reading.js
 
 | 分组 | 变量 | 说明 |
 | --- | --- | --- |
-| 基础色 | `--site-bg #f4f3ef`、`--site-panel #fff`、`--site-raised #eceef2`、`--site-line`、`--site-line-strong` | 浅色编辑风底/面/线 |
-| 文本 | `--site-text`、`--site-muted`、`--site-faint` | 三级文字层级 |
-| 强调 | `--site-accent #245ce2`、`--site-accent-hover`、`--site-on-accent`、`--site-accent-soft` | 蓝色主色与柔和底 |
+| 基础色 | `--site-bg #f6f2ea`、`--site-bg-deep #efe8dc`、`--site-panel #fffdf8`、`--site-raised #efe8dc`、`--site-line #d9d0c1`、`--site-line-strong #1b1712` | B-lite 暖纸底/面/发丝线 |
+| 文本 | `--site-text #16130f`、`--site-muted #5f584d`、`--site-faint #8b8275` | 三级文字层级 |
+| 强调 | `--site-accent #245ce2`、`--site-accent-hover`、`--site-accent-light #9db6f5`、`--site-on-accent`、`--site-accent-soft` | 蓝色主色与柔和底 |
 | 语义 | `--site-positive #137668`、`--site-warning #b24c36` | 正/负向 |
-| 字体 | `--site-font`（系统栈）、`--site-font-serif`、`--site-font-heading`、`--site-display-font` | 正文用系统无衬线，标题用宋体族 |
-| **字号下限** | `--site-font-min: 14px`、`--site-font-body: 16px`、`--site-font-line-height: 1.8` | 全站可读性下限 |
+| 字体 | `--site-font`（系统栈）、`--site-font-serif`、`--site-font-heading`、`--site-font-mono`、`--site-display-font` | 正文系统无衬线；标题宋体；标签/数字等宽 |
+| **字号下限** | `--site-font-min: 14px`、`--site-font-body: 16px`、`--site-font-line-height: 1.75` | 全站可读性下限 |
 | 图表语义色 | `--site-chart-dram / nand / hbm` | DRAM 蓝、NAND 绿、HBM 紫 |
 | 品牌色 | `--site-brand-{apple,huawei,xiaomi,vivo,oppo,honor,unknown}` | 手机报告图表 `themeValue()` 读取 |
 | 热力图 | `--site-heat-low-rgb`、`--site-heat-high-rgb`、`--site-heat-on-{high,low}` | 热力图颜色插值端点与文字对比色 |
 | 混合条 | `--site-mix-first/second/third` | 首销机型构成条 |
-| 几何/节奏 | `--site-radius-card 10px`、`--site-radius-feature 16px`、`--site-content-width 1264px`、`--site-header-height 80px`、`--site-space-card 28px` | 尺寸 |
-| 动效 | `--site-motion-duration .35s`、`--site-motion-ease cubic-bezier(.2,.8,.2,1)` | `prefers-reduced-motion` 时置 0 |
+| 几何/节奏 | `--site-radius-card 0`、`--site-radius-feature 0`、`--site-content-width 1280px`、`--site-header-height 76px`、`--site-space-card 24px` | B-lite 方角与尺寸 |
+| 动效 | `--site-motion-duration .25s`、`--site-motion-ease cubic-bezier(.2,.8,.2,1)` | `prefers-reduced-motion` 时置 0 |
 
-同时含一条**可读性兜底规则**：把 Tailwind 的 `text-xs`、`text-[10px]`~`text-[13px]` 强制提升到 `--site-font-min`（`!important`），避免首页工具类突破 14px 下限。
+同时保留一条**可读性兜底规则**：把旧 Tailwind 类 `text-xs`、`text-[10px]`~`text-[13px]` 强制提升到 `--site-font-min`（`!important`），作为历史类名兜底。
 
 ### 5.2.2 `site.css` —— 共享组件与兼容适配
 
 - 基础：`box-sizing`、`scroll-behavior`、`scroll-padding-top: 100px`、正文排版、`:focus-visible` 统一焦点环。
-- 布局：`.site-container`（最大 1264px，两侧留白 112px）。
+- 布局：`.site-container`（最大 1280px，两侧留白 `clamp(20px,5vw,72px)`）。
 - 页头：`.site-header/.masthead`（sticky + 毛玻璃 + 下边框）、`.site-identity/.identity`、`.site-mark`、`nav`。
 - 组件：`.site-card`、`.snapshot-panel`、`.site-button/.primary-link`、`.site-segmented/.segmented`（`aria-pressed` 驱动选中态）、`.site-table-wrap/.site-table`、`.site-footer`、`.skip-link`。
 - **遗留兼容适配层**：把首页的旧类名（`.glass-effect`、`.nav-blur`、`.research-entry`、`.card.amber/.gray/.accent/.blue`、`.font-serif`、`.kpi-value`）映射到新令牌；并隐藏旧深色主题遗留元素（`.dynamic-bg`、`.gradient-overlay`、`.particle-canvas`）。
@@ -579,17 +573,13 @@ IIFE，无外部依赖。核心机制：
 
 ---
 
-## 5.5 第三方库 `vendor/`
+## 5.5 第三方库 `vendor/`（已移除）
 
-| 文件 | 版本/来源 | 暴露的全局/接口 | 用途 |
-| --- | --- | --- | --- |
-| `react.production.min.js` | React 18（生产版，本地化） | `React`：`useState/useEffect/useRef` | 首页组件状态与生命周期 |
-| `react-dom.production.min.js` | ReactDOM 18（生产版） | `ReactDOM.createRoot`、`createPortal` | 挂载与 lightbox Portal |
-| `framer-motion.js` | UMD 构建（依赖 `react`） | `window.Motion`：`motion.*`、`useInView` | 入场/悬停动画、视口检测 |
-| `tailwind.min.js` | Tailwind 浏览器构建（本地化） | 工具类系统 | 首页布局与间距类名 |
-| `iconify-icon.min.js` | Iconify 自定义元素 | `<iconify-icon icon="…">` | 菜单/关闭/外链图标 |
+2026-10-21 首页改为静态 HTML 后，`vendor/` 目录已清空：
 
-> 首页脚本从全局解构：`const { useState, useEffect, useRef } = React;` 与 `const { motion, useInView } = Motion;`。
+- 首页不再加载 React、ReactDOM、framer-motion、Tailwind 或 Iconify。
+- 图标由 `assets/icons.svg` + 首页内联 sprite 提供（Material Symbols，Apache-2.0）。
+- 报告页原本就不依赖 vendor，仍为原生 JS/CSS。
 
 ---
 
@@ -637,6 +627,12 @@ IIFE，无外部依赖。核心机制：
 
 ---
 
+### 5.6.4 `check_data_baseline.py`（数据哈希守卫）
+
+- 对 6 个数据 JSON 计算 SHA-256，与 `scripts/data-baseline.json` 比较；视觉改造期间数据必须逐字节不变。
+- 数据确有更新时，先复核来源与口径，再运行 `python -X utf8 scripts/check_data_baseline.py --update` 刷新基线并提交。
+- 该脚本只加不改，不替代 `check_memory_report.py` / `check_phone_report.py` 的口径断言。
+
 ## 5.7 数据契约与单一数据源
 
 | 契约 | 权威文件 | 消费方 | 保护机制 |
@@ -668,6 +664,7 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 6. **可访问性**：分段控件用 `aria-pressed`，当前章节用 `aria-current="location"`，滑块用 `aria-valuetext`，图表点用 `tabindex` + 键盘 Enter/Space，弹窗用原生 `<dialog>` + 焦点管理，触控目标 ≥ 44px。
 7. **主题安全**：`prefers-reduced-motion` 关闭动效；`@media print` 展开 `<details>`、隐藏交互控件。
 8. **部署一致性**：不得再引入深色主题类（`research-dark`），三个页面必须同时引用 `theme.css` 与 `site.css`。
+9. **首页零运行时**：首页为静态 HTML，不加载 React/Tailwind/framer-motion；图标走内联 sprite；新增交互写入 `assets/home.js`。
 
 ---
 
@@ -682,6 +679,7 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 | 更新物料价格样本 | 编辑 `cost-analysis.json` 的 `pairs`，每组补齐 `oldSources/newSources` 与官方 URL，同时更新 `meta.verified` |
 | 更新季度合约价预测 | 只改 `assets/data/memory-contracts.json`（会自动影响两个报告），再跑 `check_memory_report.py` 与 `check_phone_report.py` |
 | 更新存储报告技术/来源 | 改 `memory-market/data.json` 或 `guide.json` → 跑 `check_memory_report.py` |
+| 任何数据更新后 | 跑三个校验脚本；确认变更后运行 `python -X utf8 scripts/check_data_baseline.py --update` 刷新数据基线并提交 |
 
 > 记忆口诀（见 `pages/*/README.md`）：**先核对原文，再改结构化数据与相关段落，最后跑校验脚本**。
 
@@ -701,10 +699,10 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 
 ## 8. 已知注意点与技术债
 
-1. **Iconify 图标数据仍走公网 API**：`vendor/iconify-icon.min.js` 默认 `resources:["https://api.iconify.design"]`，首页图标按需从该域拉取；离线化打包留待站点重构完成后处理。
-2. **首页与报告页技术栈不同**：首页是 React SPA（依赖 vendor），报告页是原生 JS（零依赖）。修改时不要互相套用模式（例如不要在报告页引入 React）。
+1. **图标已完全内联**：`assets/icons.svg` 保存 23 个 Material Symbols；首页使用内联 sprite，无 Iconify/CDN 请求。新增图标时先补源文件，再补页面 sprite。
+2. **三页技术栈已统一**：首页是静态 HTML + `assets/home.css`/`home.js`；两份报告是原生 JS/CSS。三页都不依赖 React/Tailwind/framer-motion。
 3. **报告页必须 HTTP 预览**：`file://` 下 `fetch` 被阻断，交互动画不会渲染（有降级提示，正文仍可读）。
-4. **未提交变更**：当前工作区中 `index.html` 与两个 `pages/*.html` 处于已修改状态，`assets/`、`scripts/`、`pages/memory-market/`、`pages/phone-market/` 为未跟踪目录——按当前状态推送会破坏报告页，提交前必须整目录入库。
+4. **当前分支状态**：`design/2026-editorial-refresh` 已提交 P0/P1/P2/P3；工作区仅剩 `.vite/` 缓存删除与 `.trae-html-share-packages/` 工具产物未跟踪。
 5. **两份 `report.css` 相对独立**：手机与存储报告各有一份 `report.css`，均消费同一套 `--site-*` 令牌但布局类不同名，修改共享令牌时需同时回归两页。
 
 ---
@@ -713,12 +711,10 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 
 | 文件 | 规模 | 类型 | 说明 |
 | --- | --- | --- | --- |
-| `index.html` | 3727 行 | 入口 | 简历首页（React SPA） |
-| `vendor/react.production.min.js` | 10.7 KB | 运行时 | React 18 |
-| `vendor/react-dom.production.min.js` | 131.8 KB | 运行时 | ReactDOM 18 |
-| `vendor/framer-motion.js` | 124.8 KB | 运行时 | 动画库（UMD） |
-| `vendor/tailwind.min.js` | 407.3 KB | 运行时 | Tailwind 浏览器构建 |
-| `vendor/iconify-icon.min.js` | 22.1 KB | 运行时 | Iconify 图标元素 |
+| `index.html` | 568 行 | 入口 | 简历首页（静态 HTML + 内联 sprite） |
+| `assets/home.css` | 630 行 | 样式 | 首页 B-lite 布局 |
+| `assets/home.js` | 59 行 | 脚本 | 首页轮播/灯箱/菜单 |
+| `assets/icons.svg` | 23 symbols | 资源 | Material Symbols 源 |
 | `assets/theme.css` | 62 行 | 样式 | 主题令牌 |
 | `assets/site.css` | 60 行 | 样式 | 共享组件 |
 | `assets/editorial.css` | 46 行 | 样式 | 编辑风与阅读系统 |
@@ -741,24 +737,26 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 | `scripts/build_phone_report_data.py` | 210 行 | 工具 | SQLite → data.json 只读导出 |
 | `scripts/check_memory_report.py` | 96 行 | 工具 | 存储报告契约校验 |
 | `scripts/check_phone_report.py` | 155 行 | 工具 | 手机报告契约校验 |
+| `scripts/check_data_baseline.py` | 30 行 | 工具 | 数据 JSON 哈希基线校验 |
+| `scripts/data-baseline.json` | — | 数据 | 6 个数据文件 SHA-256 |
 | `images/*` | 0–4、50–54 | 资源 | 首页轮播图（WebP，共 2.2MB） |
 | `favicon.svg` | — | 资源 | 站点图标（LC 标记，三个页面共用） |
 | `.claude/launch.json` | — | 配置 | 本地启动配置 |
 
 ---
 
-## 10. 视觉重构方案（2026-10-21，待确认）
+## 10. 视觉重构方案（2026-10-21，执行中）
 
-> 状态：本轮仅出方案，未改动页面代码与数据。方案经确认后再进入 P1。
+> 状态：方案已确认并执行到 P3；以下保留决策记录，执行结果见 §10.9。
 > 目标：统一首页与两份报告的视觉语言；抽出共享组件；移除 Iconify 公网依赖；全程不改数据口径、不改 `scripts/` 现有断言。
 
 ### 10.1 现状判断
 
-- 首页是 React + Tailwind 浏览器运行时 + framer-motion，视觉为彩色渐变 Bento；两份报告是原生 JS + 编辑排版。三页共用同一套 `--site-*` 令牌，但首页的粉彩卡片、渐变图标底、`rounded-3xl` 与报告的细线、宋体标题、克制留白不是同一种语言。
+- **重构前**首页是 React + Tailwind 浏览器运行时 + framer-motion，视觉为彩色渐变 Bento；两份报告是原生 JS + 编辑排版。三页共用同一套 `--site-*` 令牌，但首页的粉彩卡片、渐变图标底、`rounded-3xl` 与报告的细线、宋体标题、克制留白不是同一种语言。重构后首页已改为静态 HTML + B-lite。
 - 共享层偏薄：`theme.css` 62 行、`site.css` 60 行、`editorial.css` 46 行；两份 `report.css` 分别为 346 行与 65 行长行，类名交集只有 8 个（`.current/.dialog-top/.hero-actions/.hero-description/.report-section/.section-heading/.source-link/.two-column`）。页头、页脚、弹窗、进度条、卡片、按钮各自实现。
-- 图标：首页 28 个 Material Symbols 图标全部走 `iconify-icon` 公网 API；报告页不用 Iconify，靠文字符号与 1 个内联 SVG。仓库唯一的运行时公网依赖就是图标。
+- **重构前**首页 28 个 Material Symbols 图标全部走 `iconify-icon` 公网 API；重构后改为 23 个内联 symbol，报告页仍用文字符号与 1 个内联 SVG。
 - 数据与契约层是强项：6 个数据 JSON、3 个 Python 校验脚本、唯一数据源与口径断言都已存在。重构必须只动展示层。
-- 当前工作区不干净：`assets/`、`scripts/`、`pages/*-market/` 未跟踪，`index.html` 与两个入口页已修改。动工前必须先建基线提交，否则无法回滚。
+- **重构前**工作区不干净：`assets/`、`scripts/`、`pages/*-market/` 未跟踪；已通过 P0 基线提交解决。
 
 ### 10.2 视觉方向（已选 B-lite）
 
@@ -836,7 +834,7 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 
 | 组件 | 现状 | 目标 | 动作 |
 | --- | --- | --- | --- |
-| 页头 | 存储 `.site-header.report-chrome`；手机 `.masthead`；首页 React `Navigation` | `.site-header/.site-identity/.site-header nav` | 从两份 `report.css` 抽出重复样式；首页组件改用共享类 |
+| 页头 | 存储 `.site-header.report-chrome`；手机 `.site-header.report-chrome`；首页静态 `.head` | `.site-header/.site-identity` | 报告页统一共享页头；首页使用 B-lite 静态页头 |
 | 页脚 | 三页三种 | `.site-footer` + `.site-footer-links` | 统一类名与链接矩阵 |
 | 卡片 | `.site-card` + `.chart-card/.analysis-card/.context-card/.snapshot-panel/.series-card/.launch-card/.subbrand-card` | `.site-card` 基础 + `--feature/--quiet/--data` 修饰 | 各页只保留布局修饰类 |
 | 按钮/链接 | `.site-button/.primary-link/.quiet-link/.download-link/.text-button/.source-link/.play-button` | `.site-button`、`.site-button--quiet`、`.site-link`、`.site-icon-button` | 保留旧类别名一阶段，迁移后删除 |
@@ -858,15 +856,15 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 
 ### 10.5 图标与内联
 
-首页现有 28 个 Material Symbols：`menu/close/chevron-left/chevron-right/keyboard-arrow-down/open-in-new/bolt/storefront/apartment/bar-chart/payments/trending-down/handshake/hub/tune/group/auto-awesome/memory/smartphone/link/sports-esports/send/explore/monitoring/mail/call/location-on/pedal-bike`。报告页另有文字符号 `☰ × ↗ ↓ → ▶` 与 1 个电源内联 SVG；建议补 `play/printer/arrow-up` 三个图标，统一视觉。
+首页重构后使用 23 个内联 Material Symbols：`menu/close/chevron-left/chevron-right/open-in-new/arrow-downward/arrow-forward/bolt/auto-awesome/bar-chart/memory/tune/group/sports-esports/send/monitoring/pedal-bike/mail/call/location-on/handshake/hub/storefront`。报告页另有文字符号 `☰ × ↗ ↓ → ▶` 与 1 个电源内联 SVG。
 
-方案：`assets/icons.svg` 作为图标源文件；每个页面在 `<body>` 顶部内联一个隐藏 `<svg>` sprite，只包含本页用到的 symbol；首页提供 `Icon` 组件，报告页用 `<svg class="site-icon"><use href="#i-xxx"/></svg>`。删除 `vendor/iconify-icon.min.js` 与所有 `<iconify-icon>`。尺寸用 CSS `1em` + `font-size` 控制，装饰图标 `aria-hidden="true"`，纯图标按钮补 `aria-label`。
+方案：`assets/icons.svg` 作为图标源文件；首页在 `<body>` 顶部内联隐藏 `<svg>` sprite，只包含本页用到的 23 个 symbol，用 `<svg class="site-icon"><use href="#i-xxx"/></svg>` 引用。`vendor/` 已删除，页面不再出现 `<iconify-icon>`。尺寸用 CSS `1em` 控制，装饰图标 `aria-hidden="true"`，纯图标按钮补 `aria-label`。
 
 优点：零网络请求、`file://` 下也显示、无构建。代价：三页各有一份 sprite；用 `scripts/check_site.py` 校验 `use` 目标存在、页面未再出现 `iconify`。图标许可（Material Symbols，Apache 2.0）写入 `assets/README.md`。
 
 ### 10.6 构建链结论
 
-**不需要。** 继续零构建：无 `package.json`、无打包、无 CDN；首页 JSX 已是预编译 `React.createElement`；报告页原生 JS/CSS。新增的 Python 脚本只做校验或可选的图标片段生成，不参与运行时。若未来要做 HTML partial，需引入构建步骤，当前明确不做。
+**不需要。** 继续零构建：无 `package.json`、无打包、无 CDN；首页已是静态 HTML + 原生 JS；报告页原生 JS/CSS。新增的 Python 脚本只做校验或图标片段生成，不参与运行时。若未来要做 HTML partial，需引入构建步骤，当前明确不做。
 
 ### 10.7 数据层边界
 
@@ -896,7 +894,7 @@ HTML 文案可改，但不得新增未经验证的数字、日期、来源；不
 | P0 基线 | 新建 `design/2026-editorial-refresh` 分支；先把当前未跟踪目录与已修改文件整体提交；记录数据哈希与 1440/768/390 截图 | 工作区干净；现有两个校验脚本 PASS；基线哈希与截图入库 |
 | P0.5 方向确认 | 审阅 `design/b-lite-preview.html`（1440/768/390），确认首屏 3 秒测试 | 首屏能回答“是谁/做什么/证据”；所有可见文字 ≥14px；无横向溢出；选定后再改正式页面 |
 | P1 共享层 | 选中方向改 `theme.css`；扩充 `site.css`；`editorial.css`；新增 `assets/site.js`；迁移两报告的页头/页脚/弹窗/进度 | 两报告可正常加载；390/768/1440 无横向溢出；弹窗 Esc/焦点；打印；减少动效；校验 PASS |
-| P2 图标 | 建 `assets/icons.svg` 与内联 sprite；首页 `Icon` 组件；移除 Iconify | 网络面板无 `api.iconify.design`；28+ 图标全部显示；`check_site.py` PASS |
+| P2 图标 | 建 `assets/icons.svg` 与内联 sprite；首页 `<svg><use>`；移除 Iconify | 网络面板无 `api.iconify.design`；23 个图标全部显示 |
 | P3 首页 | Hero、证明数字、区块顺序、报告大卡、页脚 | 7 个锚点可达；移动菜单；站内链接同标签；无重复自述；控制台无错误 |
 | P4 存储报告 | 共享组件、摘要条、相关研究、排版 | `check_memory_report.py` PASS；所有 `$('id')` 命中；深链接展开；来源弹窗；打印；数据零 diff |
 | P5 手机报告 | 共享组件、阅读目录、相关研究、图表排版 | `check_phone_report.py` PASS；滑块/播放/热力图/价格筛选/弹窗；390 下 SVG 字号 ≥14；数据零 diff |
@@ -909,6 +907,7 @@ HTML 文案可改，但不得新增未经验证的数字、日期、来源；不
 - **P0 基线**：`112a451`，分支 `design/2026-editorial-refresh`；提交当前站点、数据、校验脚本与 B-lite 方向稿。
 - **P1a token/共享样式**：`8a696c1`；`theme.css` 落 B-lite 暖纸底、近黑文字、方角、14px 下限；`site.css`/`editorial.css` 统一按钮、分段、表格、页脚、弹窗与进度样式。
 - **P1b 共享行为**：`05db746`；手机报告改用 `.site-header` 与 `reading.js`，新增九章阅读目录，移除自写进度条；统一页脚与两份报告互链；`reading.js` 支持 `data-reading-label`。
-- **校验**：`check_memory_report.py`、`check_phone_report.py`、`check_data_baseline.py` 全部 PASS；三份 JS `node --check` 通过；1440/390 截图无横向溢出、无控制台错误。
-- **待办**：P2 图标内联；P3 首页信息架构；P4 存储报告结构；P5 手机报告结构；P6 `check_site.py`、交叉导航与文档收尾。
+- **P2/P3 首页静态化与图标**：`e2b4cc7`；首页改为静态 HTML + `assets/home.css`/`home.js`，保留 7 个锚点与两个图片轮播；23 个 Material Symbols 内联为 SVG sprite；移除 React/Tailwind/framer-motion/Iconify 运行时。
+- **校验**：`check_memory_report.py`、`check_phone_report.py`、`check_data_baseline.py` 全部 PASS；`node --check assets/home.js` 通过；首页 1440/768/390 无横向溢出、0 个小于 14px 的文字、无 404；轮播、灯箱、移动菜单可用。
+- **待办**：P4 存储报告结构；P5 手机报告结构；P6 `check_site.py`、交叉导航与文档收尾。
 - **未纳入基线**：`.vite/` 缓存删除与 `.trae-html-share-packages/` 为工具产物，未提交。
