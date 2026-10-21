@@ -43,7 +43,7 @@ button,a,input,select,summary { touch-action: manipulation; }
 .glass-effect:hover { background: var(--site-panel); }
 .research-entry { background: var(--site-panel); border: 1px solid var(--site-line); color: var(--site-text); }
 .research-entry:hover { background: var(--site-raised); border-color: var(--site-line-strong); }
-.research-entry :is(span,div),.research-entry iconify-icon { color: var(--site-muted) !important; }
+.research-entry :is(span,div) { color: var(--site-muted) !important; }
 .font-serif,.kpi-value,.kpi .val { font-family: var(--site-font-heading); }
 .card.amber,.card.gray { background: var(--site-raised); border-color: var(--site-line); }
 .card.accent,.card.blue { border-left-color: var(--site-accent); }
