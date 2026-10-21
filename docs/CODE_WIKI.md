@@ -408,7 +408,7 @@ IIFE，无外部依赖。核心机制：
 5. 打印：`beforeprint` 记录并展开全部 `<details>`，`afterprint` 还原（保证纸质版内容完整）。
 6. `IntersectionObserver` 给 `.section-heading` 加 `.is-seen`（入场显露），并在观察后 `unobserve`。
 
-> 该脚本**仅存储报告页引用**（手机报告未使用，另有自有进度条实现）。
+> 该脚本由**两份报告共同引用**；手机报告同时保留自有图表交互与 `ResizeObserver` 字号补偿。
 
 ---
 
@@ -487,7 +487,7 @@ IIFE，无外部依赖。核心机制：
 
 ### 5.3.5 `report.css`
 
-存储报告专用布局（消费 `--site-*` 令牌，不自定义配色）：`.memory-hero`（两列首屏）、`.report-section`、`.section-heading`、`.price-row/.range-track/.range-mark`（区间条形图）、`.quarter-numbers`、`.segment-grid`、`.signal-grid`、`.resource`（相册/AI 资源卡）、`.history-wrap/.price-change-wrap` 横向滚动容器等。
+存储报告专用布局（消费 `--site-*` 令牌，不自定义配色）：`.memory-hero`（两列首屏）、`.cover-points`（封面“先看三个结论”三条）、`.related-research`（文末手机报告入口）、`.report-section`、`.section-heading`、`.price-row/.range-track/.range-mark`（区间条形图）、`.quarter-numbers`、`.segment-grid`、`.signal-grid`、`.resource`（相册/AI 资源卡）、`.history-wrap/.price-change-wrap` 横向滚动容器等。圆角统一为 0。
 
 ---
 
@@ -495,9 +495,9 @@ IIFE，无外部依赖。核心机制：
 
 ### 5.4.1 入口页 `pages/china_phone_market_analysis.html`
 
-- `<head>`：`theme.css` → `phone-market/report.css` → `site.css` → `editorial.css`；`defer` 加载 `phone-market/report.js`（**不引入 reading.js**）。
-- 页头 `.masthead`：身份标记、章节导航（`#history`、`#competition`、`#models`、`#storage-cost`）、回链、`.reading-progress` 进度条。
-- **章节（id）**：`hero` → `insights` → `history`（十年历史）→ `competition`（品牌竞争）→ `flagships`（六大系列）→ `models`（机型排名）→ `launches`（首销）→ `context`（背景核验）→ `storage-cost`（新机涨价）→ `prices`（价格）→ `methodology`（方法）→ `footer`。
+- `<head>`：`theme.css` → `phone-market/report.css` → `site.css` → `editorial.css`；`defer` 加载 `phone-market/report.js` 与 `assets/reading.js`（九章阅读目录与共享进度条）。
+- 页头 `.site-header.report-chrome`：身份标记、章节导航（`#history`、`#competition`、`#models`、`#storage-cost`）、`#readingCurrent`、目录按钮、`.site-reading-meter` 进度条。
+- **章节（id）**：`hero` → `insights` → `history`（十年历史）→ `competition`（品牌竞争）→ `flagships`（旗舰系列）→ `models`（机型排名）→ `launches`（首销）→ `context`（背景核验）→ `storage-cost`（新机涨价）→ `prices`（价格）→ `methodology`（方法）→ 文末 `.related-research`（存储报告入口）→ 页脚。
 - 主要挂载点 id：`raceBars`/`heroPlay`/`heroPeriod`/`heroMetrics`、`insightGrid`/`loadError`、`historyChart`/`historyYear`/`historyTable`/`historySources`、`shareChart`/`shareLegend`/`sharePeriod`/`shareInsight`/`shareTable`、`seriesGrid`/`scopeEvents`、`heatmap`/`modelSearch`/`rankBrand`/`rankSort`/`modelCount`/`rankSelection`/`expandModels`、`launchGrid`/`mixCharts`/`comparisonCharts`、`costSummary`/`priceChangeChart`/`contractChart`/`costPairTable`/`costPairScope`、`priceTable`/`priceModel`、`sourceDialog`/`closeDialog`、`auditSummary`/`auditList`。
 
 ### 5.4.2 `report.js` —— 原生 SVG/DOM 图表与交互
@@ -569,7 +569,7 @@ IIFE，无外部依赖。核心机制：
 
 ### 5.4.6 `report.css`
 
-手机报告专用布局：`.history-wrap/.price-change-wrap/.contract-wrap`（横向滚动 + 最小宽度 1080px）、`.scenario-grid`（三滑块 + 结果）、`.mix-labels`、`.heatmap-*`、`.series-card`、`.launch-*`、`.comparison-*`、`.cost-summary`、`.reading-progress` 等。
+手机报告专用布局：`.history-wrap/.price-change-wrap/.contract-wrap`（横向滚动 + 最小宽度 1080px）、`.scenario-grid`（三滑块 + 结果）、`.mix-labels`、`.heatmap-*`、`.series-card`、`.launch-*`、`.comparison-*`、`.cost-summary`、`.related-research`（文末存储报告入口）等。自写 `.reading-progress` 已删除，进度统一由 `assets/reading.js` 的 `.site-reading-meter` 驱动；圆角统一为 0。
 
 ---
 
@@ -632,6 +632,16 @@ IIFE，无外部依赖。核心机制：
 - 对 6 个数据 JSON 计算 SHA-256，与 `scripts/data-baseline.json` 比较；视觉改造期间数据必须逐字节不变。
 - 数据确有更新时，先复核来源与口径，再运行 `python -X utf8 scripts/check_data_baseline.py --update` 刷新基线并提交。
 - 该脚本只加不改，不替代 `check_memory_report.py` / `check_phone_report.py` 的口径断言。
+
+### 5.6.5 `check_site.py`（三页结构守卫）
+
+- 覆盖 `index.html`、`pages/memory_chip_price_analysis.html`、`pages/china_phone_market_analysis.html`。
+- 断言三页都引入 `theme.css`、`site.css`、`editorial.css`；页面无 `<iconify-icon>`、`api.iconify.design`、远程 `script/link` 与 CDN 关键词。
+- 断言所有 `<use href="#i-*">` 命中本页 `<symbol>`；同页 `#锚点` 与跨页 `页面#锚点` 都命中目标 `id`；每页 `id` 唯一。
+- 扫描页面引用的 CSS 与内联 `<style>`，任何 `font-size` 的 px 值不得小于 14px。
+- 断言两份 `report.css` 的 `border-radius` 只允许 0 或 2px；手机报告不再包含 `.reading-progress`。
+- 断言每页页脚都链接到另外两页，形成首页 ↔ 存储报告 ↔ 手机报告的闭合矩阵。
+- 运行：`python -X utf8 scripts/check_site.py`。
 
 ## 5.7 数据契约与单一数据源
 
@@ -702,7 +712,7 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 1. **图标已完全内联**：`assets/icons.svg` 保存 23 个 Material Symbols；首页使用内联 sprite，无 Iconify/CDN 请求。新增图标时先补源文件，再补页面 sprite。
 2. **三页技术栈已统一**：首页是静态 HTML + `assets/home.css`/`home.js`；两份报告是原生 JS/CSS。三页都不依赖 React/Tailwind/framer-motion。
 3. **报告页必须 HTTP 预览**：`file://` 下 `fetch` 被阻断，交互动画不会渲染（有降级提示，正文仍可读）。
-4. **当前分支状态**：`design/2026-editorial-refresh` 已提交 P0/P1/P2/P3；工作区仅剩 `.vite/` 缓存删除与 `.trae-html-share-packages/` 工具产物未跟踪。
+4. **当前分支状态**：`design/2026-editorial-refresh` 已提交 P0–P6；P4/P5/P6 代码为 `9d99684`（文档同步见 §10.9）。工作区仅剩 `.vite/` 缓存删除与 `.trae-html-share-packages/` 工具产物未跟踪。
 5. **两份 `report.css` 相对独立**：手机与存储报告各有一份 `report.css`，均消费同一套 `--site-*` 令牌但布局类不同名，修改共享令牌时需同时回归两页。
 
 ---
@@ -726,19 +736,21 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 | `pages/memory-market/data.json` | 13.0 KB | 数据 | 行业营收/份额/技术参数/来源 |
 | `pages/memory-market/guide.json` | 9.5 KB | 数据 | 教学示意数据 |
 | `pages/memory-market/report.js` | 206 行 | 脚本 | 存储报告渲染与交互 |
-| `pages/memory-market/report.css` | 38.5 KB | 样式 | 存储报告布局 |
+| `pages/memory-market/report.css` | 374 行 | 样式 | 存储报告布局（方角、封面结论条、相关研究卡） |
 | `pages/memory-market/README.md` | — | 文档 | 口径与维护说明 |
 | `pages/phone-market/data.json` | 158.1 KB | 数据 | RD 观测快照 |
 | `pages/phone-market/history.json` | 15.2 KB | 数据 | 十年年度数据 |
 | `pages/phone-market/cost-analysis.json` | 6.3 KB | 数据 | 涨价样本与成本情景 |
 | `pages/phone-market/report.js` | 422 行 | 脚本 | 手机报告 SVG/DOM 图表与交互 |
-| `pages/phone-market/report.css` | 33.4 KB | 样式 | 手机报告布局 |
+| `pages/phone-market/report.css` | 75 行 | 样式 | 手机报告布局（方角、相关研究卡） |
 | `pages/phone-market/README.md` | — | 文档 | 口径、核验与验收清单 |
 | `scripts/build_phone_report_data.py` | 210 行 | 工具 | SQLite → data.json 只读导出 |
 | `scripts/check_memory_report.py` | 96 行 | 工具 | 存储报告契约校验 |
 | `scripts/check_phone_report.py` | 155 行 | 工具 | 手机报告契约校验 |
 | `scripts/check_data_baseline.py` | 30 行 | 工具 | 数据 JSON 哈希基线校验 |
+| `scripts/check_site.py` | 82 行 | 工具 | 三页共享样式、图标、锚点、14px 与页脚矩阵校验 |
 | `scripts/data-baseline.json` | — | 数据 | 6 个数据文件 SHA-256 |
+| `design/screens/*.webp` | 12 张 | 截图 | 三页 390/768/1440 视口 + 1440 全页截图 |
 | `images/*` | 0–4、50–54 | 资源 | 首页轮播图（WebP，共 2.2MB） |
 | `favicon.svg` | — | 资源 | 站点图标（LC 标记，三个页面共用） |
 | `.claude/launch.json` | — | 配置 | 本地启动配置 |
@@ -747,7 +759,7 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 
 ## 10. 视觉重构方案（2026-10-21，执行中）
 
-> 状态：方案已确认并执行到 P3；以下保留决策记录，执行结果见 §10.9。
+> 状态：方案已确认并执行到 P6（2026-10-21）；以下保留决策记录，执行结果见 §10.9。
 > 目标：统一首页与两份报告的视觉语言；抽出共享组件；移除 Iconify 公网依赖；全程不改数据口径、不改 `scripts/` 现有断言。
 
 ### 10.1 现状判断
@@ -881,7 +893,7 @@ HTML 文案可改，但不得新增未经验证的数字、日期、来源；不
 
 校验补充（只加不减，不改现有断言）：
 
-1. 新增 `scripts/check_site.py`：三页都引入 `theme/site/editorial`；无 `iconify`/`api.iconify.design`；所有 `<use href="#i-*">` 命中 sprite；所有 CSS（含内联 `<style>`）字号 ≥14px；所有 `href="#..."` 命中 id；页头/页脚包含首页与两份报告链接；手机报告不再有自写 `.reading-progress`。
+1. 新增 `scripts/check_site.py`：三页都引入 `theme/site/editorial`；无 `iconify`/`api.iconify.design`/远程资源；所有 `<use href="#i-*">` 命中 sprite；同页与跨页 `#锚点` 都命中 id；所有 CSS（含内联 `<style>`）字号 ≥14px；两份 `report.css` 只允许 0/2px 圆角；每页页脚链接另外两页（首页自身除外）；手机报告不再有自写 `.reading-progress`。
 2. 新增 `scripts/check_data_baseline.py` + `scripts/data-baseline.json`：对 6 个数据 JSON 做 SHA-256 基线；视觉改造期间数据必须逐字节不变；需要更新数据时显式跑 `--update` 并复核。
 3. 扩展 `check_memory_report.py`：新增 `editorial.css`、`site.js`、`#readingDialog`、`data-reading-title` 章节、文末相关研究链接、图标 `use` 目标存在等断言。
 4. 扩展 `check_phone_report.py`：新增 `data-reading-title`、`#readingDialog`、`site.js`、相关研究链接、无自写进度条、图标 `use` 目标存在等断言。
@@ -909,5 +921,8 @@ HTML 文案可改，但不得新增未经验证的数字、日期、来源；不
 - **P1b 共享行为**：`05db746`；手机报告改用 `.site-header` 与 `reading.js`，新增九章阅读目录，移除自写进度条；统一页脚与两份报告互链；`reading.js` 支持 `data-reading-label`。
 - **P2/P3 首页静态化与图标**：`e2b4cc7`；首页改为静态 HTML + `assets/home.css`/`home.js`，保留 7 个锚点与两个图片轮播；23 个 Material Symbols 内联为 SVG sprite；移除 React/Tailwind/framer-motion/Iconify 运行时。
 - **校验**：`check_memory_report.py`、`check_phone_report.py`、`check_data_baseline.py` 全部 PASS；`node --check assets/home.js` 通过；首页 1440/768/390 无横向溢出、0 个小于 14px 的文字、无 404；轮播、灯箱、移动菜单可用。
-- **待办**：P4 存储报告结构；P5 手机报告结构；P6 `check_site.py`、交叉导航与文档收尾。
+- **P4 存储报告**：`9d99684`；封面新增“先看三个结论”三条（只复用现有正文与标题，不新增数字）；文末新增“相关研究”卡，链接手机报告 `#storage-cost`；页脚保持返回简历；`report.css` 的 2–12px 圆角统一归零。
+- **P5 手机报告**：`9d99684`；文末新增“相关研究”卡，链接存储报告 `#prices`；删除死掉的 `.reading-progress` 定义与打印选择器；圆角统一归零；SVG 字号继续由 `readableSvg()` 按实际缩放补偿到 ≥14px。
+- **P6 收尾**：`9d99684` + 本文档提交；新增 `scripts/check_site.py`（共享样式、无远程图标/CDN、`use` 目标、跨页锚点、14px 下限、方角、页脚矩阵）；三页交叉导航闭合；键盘目录与来源弹窗、Esc 关闭与焦点归还、打印展开 `<details>`、`prefers-reduced-motion`、滑块方向键均通过；390/768/1440 共 9 张视口截图与 3 张 1440 全页截图存于 `design/screens/`。
+- **P4–P6 校验**：`check_site.py`、`check_memory_report.py`、`check_phone_report.py`、`check_data_baseline.py` 全部 PASS；三份 JS `node --check` 通过；9 个布局均 `scrollWidth == clientWidth`，无小于 14px 的可见文字、无缩放后不足 14px 的 SVG 文字、无控制台错误。
 - **未纳入基线**：`.vite/` 缓存删除与 `.trae-html-share-packages/` 为工具产物，未提交。
