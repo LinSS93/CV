@@ -35,6 +35,7 @@
       render();
     };
 
+    dots.replaceChildren();
     slides.forEach((img, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';

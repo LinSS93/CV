@@ -597,7 +597,7 @@ dialog.lightbox img{display:block;max-width:calc(100vw - 40px);max-height:calc(1
 
 /* Header contact link + footer */
 .head-link .site-icon{font-size:16px}
-.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:24px}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px}
 .foot>span:nth-child(2){max-width:52ch}
 .foot-links{justify-content:flex-end}
 @media(max-width:960px){
@@ -612,6 +612,7 @@ dialog.lightbox img{display:block;max-width:calc(100vw - 40px);max-height:calc(1
 .contact-item .site-icon{font-size:22px;color:var(--accent);margin-top:2px}
 .contact-item strong{display:block;margin-bottom:4px;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .contact-item a,.contact-item span{font-size:16px;line-height:1.6;color:var(--ink);word-break:break-word}
+.resume-download{margin-top:20px}
 
 @media(max-width:960px){
   .skill-grid{grid-template-columns:1fr}
