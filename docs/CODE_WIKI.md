@@ -95,6 +95,11 @@ d:\Projects\resume
 │   ├── b-lite-styleguide.html         # 样式标本
 │   ├── b-lite.css                     # 方向稿/标本共享样式
 │   └── preview-*.png / styleguide-*.png
+├── resume/                            # 三版 ATS 简历（docx + pdf）
+│   ├── 林成哲-数据分析-经营分析-主简历.docx/.pdf
+│   ├── 林成哲-品类运营-简历.docx/.pdf
+│   ├── 林成哲-人力资源数据分析-简历.docx/.pdf
+│   └── lin-chengzhe-data-analysis.pdf # 首页下载用
 ├── images/                            # 简历首页轮播图（0–4 爱好、50–54 成绩）
 └── .claude/launch.json                # 本地运行配置（static-server）
 ```
@@ -311,12 +316,12 @@ node --check assets/reading.js
 | Hero | `#top` | 姓名/方向、超大标题、导语、主次 CTA、4 个证明数字 |
 | 核心优势 | `#core` | 三栏（全盘视角 / 落地能力 / 跨部门） + 完整介绍 `<details>` |
 | 主要成绩 | `#achievements` | 4 行指标：流失率、薪酬核算、指标库、实体商业 |
-| 工作轨迹 | `#work` | 4 段时间线（咖啡店、贝壳、斗米、有利网） |
+| 工作轨迹 | `#work` | 5 段时间线（咖啡店、贝壳、斗米、有利网、车易拍） |
 | 技术栈 | `#skills` | 5 组：SQL/Python、BI、分析算法、AI 提效、商业与管理 |
 | 作品与研究 | `#portfolio` | 存储/手机两张研究大卡 + 5 条作品/研究链接 |
-| 个人爱好 | `#hobbies` | 骑行与咖啡店两个轮播 + 技术探索 |
-| 联系方式 | `#contact` | 邮箱、电话/微信、位置（成都 · 中国） |
-| 页脚 | — | 身份、Vibe Coding 说明、两份报告链接 |
+| 个人爱好 | `#hobbies` | 骑行与咖啡店两个轮播 |
+| 联系方式 | `#contact` | 邮箱、电话/微信、位置（成都 · 中国）、简历 PDF 下载 |
+| 页脚 | — | Vibe Coding 说明、两份报告链接 |
 
 旧锚点 `#core/#achievements/#work/#skills/#portfolio/#hobbies/#contact` 全部保留。
 
@@ -324,10 +329,11 @@ node --check assets/reading.js
 
 | 文件 | 规模 | 职责 |
 | --- | --- | --- |
-| `index.html` | 568 行 | 静态结构、内联 sprite、无内联脚本 |
+| `index.html` | 573 行 | 静态结构、内联 sprite、无内联脚本 |
 | `assets/home.css` | 630 行 | 首页专用布局；token 别名映射到 `--site-*` |
 | `assets/home.js` | 59 行 | 轮播、灯箱、移动菜单；无外部依赖 |
 | `assets/icons.svg` | 23 个 symbol | Material Symbols 源（Apache-2.0） |
+| `resume/` | 3 docx + 4 pdf | 数据分析主简历、品类运营与 HR 两版变体；`lin-chengzhe-data-analysis.pdf` 供首页下载 |
 
 ### 5.1.4 交互
 
@@ -345,6 +351,14 @@ node --check assets/reading.js
 | `images/50.webp`–`54.webp` | 咖啡店轮播：手冲、冰拿铁、浓缩特调、奶咖、特调饮品 |
 
 全部为 WebP；轮播图片不使用 `loading="lazy"`，避免切换时出现空白；灯箱使用原图。轮播容器 `object-fit: contain`，保留竖图里的骑行数据。
+
+### 5.1.6 简历与首页文案同源
+
+- **主简历**：`resume/林成哲-数据分析-经营分析-主简历.docx`，是个人事实的唯一来源；`resume/林成哲-品类运营-简历.docx` 与 `resume/林成哲-人力资源数据分析-简历.docx` 只做投递变体，不另造事实。
+- **首页下载**：`resume/lin-chengzhe-data-analysis.pdf` 从主简历导出，链接在 `#contact` 的“下载简历 PDF”。
+- **统一口径**：10 年+、5400 万、12.0%→4.5%、4500 人、150+ 指标、60%→95%、900+ 报表、80+ 专项（人力专题 40+）、300+ CA、CR 1.2~0.8、23 底表/12 线上报表。`3 倍效率`只在品类运营变体中使用。
+- **2022 至今**：统一写“投资与实体经营（咖啡店合伙人/金融投资人）”，不使用“家庭变故”作为简历叙事。
+- **隐藏文字**：三份新 docx 的白色文本/隐藏文本必须为 0；原数据分析版中的白色注入文字已不进入新文件。
 
 ---
 
@@ -675,6 +689,7 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 7. **主题安全**：`prefers-reduced-motion` 关闭动效；`@media print` 展开 `<details>`、隐藏交互控件。
 8. **部署一致性**：不得再引入深色主题类（`research-dark`），三个页面必须同时引用 `theme.css` 与 `site.css`。
 9. **首页零运行时**：首页为静态 HTML，不加载 React/Tailwind/framer-motion；图标走内联 sprite；新增交互写入 `assets/home.js`。
+10. **简历与首页同源**：个人事实以 `resume/林成哲-数据分析-经营分析-主简历.docx` 为准；首页 PDF 从主简历导出；简历 docx 的白色隐藏文字必须为 0；三版简历只改变叙事重心，不改事实与数字口径。
 
 ---
 
@@ -690,6 +705,7 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 | 更新季度合约价预测 | 只改 `assets/data/memory-contracts.json`（会自动影响两个报告），再跑 `check_memory_report.py` 与 `check_phone_report.py` |
 | 更新存储报告技术/来源 | 改 `memory-market/data.json` 或 `guide.json` → 跑 `check_memory_report.py` |
 | 任何数据更新后 | 跑三个校验脚本；确认变更后运行 `python -X utf8 scripts/check_data_baseline.py --update` 刷新数据基线并提交 |
+| 改简历或首页文案后 | 先改主简历 → 再改 `index.html` → 重新导出 `resume/lin-chengzhe-data-analysis.pdf` → 跑 `check_site.py` 与 390/768/1440 截图 |
 
 > 记忆口诀（见 `pages/*/README.md`）：**先核对原文，再改结构化数据与相关段落，最后跑校验脚本**。
 
@@ -750,6 +766,10 @@ sources   : { tf1..tf4: { label, date, url, evidence, kind:"forecast" } }
 | `scripts/check_data_baseline.py` | 30 行 | 工具 | 数据 JSON 哈希基线校验 |
 | `scripts/check_site.py` | 82 行 | 工具 | 三页共享样式、图标、锚点、14px 与页脚矩阵校验 |
 | `scripts/data-baseline.json` | — | 数据 | 6 个数据文件 SHA-256 |
+| `resume/林成哲-数据分析-经营分析-主简历.docx` | 2 页 | 交付 | 数据分析/经营分析主简历 |
+| `resume/林成哲-品类运营-简历.docx` | 2 页 | 交付 | 品类运营变体 |
+| `resume/林成哲-人力资源数据分析-简历.docx` | 2 页 | 交付 | HR 数据分析变体 |
+| `resume/lin-chengzhe-data-analysis.pdf` | 239 KB | 交付 | 首页下载用 PDF |
 | `design/screens/*.webp` | 12 张 | 截图 | 三页 390/768/1440 视口 + 1440 全页截图 |
 | `images/*` | 0–4、50–54 | 资源 | 首页轮播图（WebP，共 2.2MB） |
 | `favicon.svg` | — | 资源 | 站点图标（LC 标记，三个页面共用） |
@@ -925,4 +945,5 @@ HTML 文案可改，但不得新增未经验证的数字、日期、来源；不
 - **P5 手机报告**：`9d99684`；文末新增“相关研究”卡，链接存储报告 `#prices`；删除死掉的 `.reading-progress` 定义与打印选择器；圆角统一归零；SVG 字号继续由 `readableSvg()` 按实际缩放补偿到 ≥14px。
 - **P6 收尾**：`9d99684` + 本文档提交；新增 `scripts/check_site.py`（共享样式、无远程图标/CDN、`use` 目标、跨页锚点、14px 下限、方角、页脚矩阵）；三页交叉导航闭合；键盘目录与来源弹窗、Esc 关闭与焦点归还、打印展开 `<details>`、`prefers-reduced-motion`、滑块方向键均通过；390/768/1440 共 9 张视口截图与 3 张 1440 全页截图存于 `design/screens/`。
 - **P4–P6 校验**：`check_site.py`、`check_memory_report.py`、`check_phone_report.py`、`check_data_baseline.py` 全部 PASS；三份 JS `node --check` 通过；9 个布局均 `scrollWidth == clientWidth`，无小于 14px 的可见文字、无缩放后不足 14px 的 SVG 文字、无控制台错误。
+- **S1 简历与首页文案**：`6474057`；主简历 + 品类/HR 两版，统一 2022 空窗为“投资与实体经营”，补车易拍、绩效、CR、23 底表/12 线上报表、900+ 报表；删除数据分析版白色隐藏注入；首页定位改为“数据分析 / 经营分析”，第 4 个证明数字改为 900+ 报表，新增简历 PDF 下载；三份新 docx 白色/隐藏文本为 0。
 - **未纳入基线**：`.vite/` 缓存删除与 `.trae-html-share-packages/` 为工具产物，未提交。
