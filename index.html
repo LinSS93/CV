@@ -28,7 +28,6 @@
 <symbol id="i-chevron-left" viewBox="0 0 24 24"><path fill="currentColor" d="m14 18l-6-6l6-6l1.4 1.4l-4.6 4.6l4.6 4.6z"></path></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 12L8 7.4L9.4 6l6 6l-6 6L8 16.6z"></path></symbol>
 <symbol id="i-arrow-downward" viewBox="0 0 24 24"><path fill="currentColor" d="M11 4v12.175l-5.6-5.6L4 12l8 8l8-8l-1.4-1.425l-5.6 5.6V4z"></path></symbol>
-<symbol id="i-arrow-forward" viewBox="0 0 24 24"><path fill="currentColor" d="M16.175 13H4v-2h12.175l-5.6-5.6L12 4l8 8l-8 8l-1.425-1.4z"></path></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z"></path></symbol>
 <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M19.95 21q-3.125 0-6.175-1.362t-5.55-3.863t-3.862-5.55T3 4.05q0-.45.3-.75t.75-.3H8.1q.35 0 .625.238t.325.562l.65 3.5q.05.4-.025.675T9.4 8.45L6.975 10.9q.5.925 1.187 1.787t1.513 1.663q.775.775 1.625 1.438T13.1 17l2.35-2.35q.225-.225.588-.337t.712-.063l3.45.7q.35.1.575.363T21 15.9v4.05q0 .45-.3.75t-.75.3"></path></symbol>
 </defs>
@@ -51,15 +50,47 @@
 <main id="main">
   <!-- C1: Dates, roles and results follow the primary résumé. C2: Project outcomes sit with their role. -->
   <section class="resume-intro home-wrap" id="top" aria-labelledby="home-title">
-    <h1 id="home-title">林成哲</h1>
-    <p class="resume-role">数据分析 / 经营分析</p>
-    <p class="resume-meta">成都 · 延边大学（211） · 市场营销本科 <span>2011.08 — 2015.06</span></p>
-    <div class="resume-actions">
-      <a href="mailto:linchengzhe1993@msn.cn">linchengzhe1993@msn.cn</a>
-      <a href="tel:+8619302837251">193 0283 7251</a>
-      <a class="home-button" href="resume/lin-chengzhe-data-analysis.pdf" download="林成哲-数据分析-经营分析.pdf">下载简历 PDF <svg class="site-icon" aria-hidden="true"><use href="#i-arrow-downward"></use></svg></a>
+    <div class="resume-identity">
+      <h1 id="home-title">林成哲</h1>
+      <p class="resume-role">数据分析 / 经营分析</p>
+      <p class="resume-meta">成都 · 延边大学（211） · 市场营销本科 <span>2011.08 — 2015.06</span></p>
+      <div class="resume-actions">
+        <a href="mailto:linchengzhe1993@msn.cn">linchengzhe1993@msn.cn</a>
+        <a href="tel:+8619302837251">193 0283 7251</a>
+        <a class="home-button" href="resume/lin-chengzhe-data-analysis.pdf" download="林成哲-数据分析-经营分析.pdf">下载简历 PDF <svg class="site-icon" aria-hidden="true"><use href="#i-arrow-downward"></use></svg></a>
+      </div>
+      <p class="resume-summary">10 年数据分析与经营分析经验。做过经纪人流失预警和销售漏斗分析，后来亲自经营门店，用营收、客流和库存数据做日常决策。</p>
     </div>
-    <p class="resume-summary">拥有 10 年数据分析与经营分析经验，覆盖人力、招聘、销售与门店经营。擅长搭建报表与指标体系，推动招聘、薪酬和运营方案落地。</p>
+    <aside class="project-explorer" aria-labelledby="explorer-title">
+      <h2 id="explorer-title">按能力看项目</h2>
+      <div class="project-tabs" hidden></div>
+      <div class="project-previews">
+        <article class="project-preview" id="preview-retention" data-project="人员流失">
+          <p class="preview-context">贝壳找房 · 经纪人流失率</p>
+          <div class="preview-result"><strong>12.0%</strong><span aria-hidden="true">→</span><span class="visually-hidden">降至</span><strong>4.5%</strong></div>
+          <div class="preview-bars" aria-hidden="true"><span></span><span style="--bar-width:37.5%"></span></div>
+          <p>用流失预警和访谈定位新人流失，推动调整招聘渠道和激励。</p>
+          <a href="#project-retention">查看贝壳流失预警项目 <span aria-hidden="true">↓</span></a>
+        </article>
+        <article class="project-preview" id="preview-sales" data-project="销售转化">
+          <p class="preview-context">斗米优聘 · 川渝云贵四省销售</p>
+          <dl class="preview-counts">
+            <div><dt>定期报表</dt><dd>500<span>+</span></dd></div>
+            <div><dt>专项分析</dt><dd>80<span>+</span></dd></div>
+            <div><dt>销售培训</dt><dd>12<span> 期</span></dd></div>
+          </dl>
+          <p>协助拆解区域销售目标，结合转化漏斗诊断和报表跟踪培训效果。</p>
+          <a href="#project-sales">查看斗米优聘四省销售项目 <span aria-hidden="true">↓</span></a>
+        </article>
+        <article class="project-preview" id="preview-cafe" data-project="经营损耗">
+          <p class="preview-context">咖啡店 · 出品损耗率</p>
+          <div class="preview-result"><strong>6.6%</strong><span aria-hidden="true">→</span><span class="visually-hidden">降至</span><strong>2.7%</strong></div>
+          <div class="preview-bars" aria-hidden="true"><span></span><span style="--bar-width:40.91%"></span></div>
+          <p>根据营收、客流、成本和库存日报调整主推与备料。</p>
+          <a href="#project-cafe">查看门店经营项目 <span aria-hidden="true">↓</span></a>
+        </article>
+      </div>
+    </aside>
   </section>
 
   <section class="home-section home-wrap resume-section" id="core" aria-labelledby="core-title">
@@ -67,9 +98,9 @@
       <h2 id="core-title">核心优势</h2>
     </div>
     <dl class="strength-list">
-      <div><dt>经营诊断与跨团队协作</dt><dd>把人员流失和销售转化拆到可干预的环节。曾结合流失模型与访谈结果，与招聘、业务策略和薪酬绩效团队调整人员画像、招聘渠道和激励。</dd></div>
-      <div><dt>报表与指标治理</dt><dd>在贝壳找房搭建并维护 Power BI Report Server 和 MySQL，维护 23 张底表、12 张线上报表，建立指标新增、修改和作废流程。</dd></div>
-      <div><dt>目标管理与一线经营</dt><dd>在斗米优聘支持川渝云贵四省的销售目标拆解和漏斗诊断，在门店把营收、客流、成本与库存数据用于选品、备料和主推调整。</dd></div>
+      <div><dt>经营诊断与跨团队协作</dt><dd>把人员流失和销售转化拆到可干预的环节。曾结合流失模型与访谈结果，与招聘、业务策略和薪酬绩效团队调整人员画像、招聘渠道和激励。<a href="#project-retention">贝壳找房 · 流失预警 ↓</a></dd></div>
+      <div><dt>报表与指标治理</dt><dd>在贝壳找房搭建并维护 Power BI Report Server 和 MySQL，维护 23 张底表、12 张线上报表，建立指标新增、修改和作废流程。<a href="#project-metrics">贝壳找房 · 人力指标库 ↓</a></dd></div>
+      <div><dt>目标管理与一线经营</dt><dd>在斗米优聘支持川渝云贵四省的销售目标拆解和漏斗诊断，在门店把营收、客流、成本与库存数据用于选品、备料和主推调整，再用损耗率检验成效。<a href="#project-sales">斗米优聘 · 四省销售 ↓</a><a href="#project-cafe">咖啡店 · 损耗管理 ↓</a></dd></div>
     </dl>
     <p class="resume-tools" id="skills"><strong>分析工具与方法</strong> SQL（Hive / MySQL）、Python（Pandas / NumPy）、Excel、Power BI（DAX / Report Server）、Tableau、Fine BI；描述性统计、相关性分析、生存分析、漏斗诊断、A/B 测试；本地 LLM 与 AI Agent。</p>
   </section>
@@ -84,7 +115,7 @@
           <header class="experience-head"><h3>投资与实体经营</h3><p class="period">2022.07 — 至今</p></header>
           <p class="experience-role">咖啡店合伙人 · 金融投资人</p>
           <ul class="experience-projects">
-            <li><strong>门店经营。</strong> 投资成立并运营“早咖夜酒”门店 3 年以上，负责选品定价、主推、备料和库存周转。搭建营收、客流、成本和库存日报，月均营收 3.3 万元、日均出品 54.7 杯。通过调整主推产品和备料计划，损耗率由 <strong>6.6% 降至 2.7%</strong>。</li>
+            <li id="project-cafe" tabindex="-1"><strong>门店经营。</strong> 投资成立并运营“早咖夜酒”门店 3 年以上，负责选品定价、主推、备料和库存周转。搭建营收、客流、成本和库存日报，月均营收 3.3 万元、日均出品 54.7 杯。依据日报调整主推产品和备料计划，再用损耗率检验成效。损耗率由 <strong>6.6% 降至 2.7%</strong>。这段经历锻炼了我从建报表、做经营决策到衡量效果的能力。</li>
             <li><strong>行业研究。</strong> 跟踪科技互联网及半导体存储赛道 3 年以上，使用 LLM 和 AI Agent 解析财报和行业研报，提取财务指标、业务动态及宏观信息。</li>
           </ul>
         </article>
@@ -95,8 +126,17 @@
           <p class="experience-role">HRSSC 数据分析专员（绩效 A+） → 人力策略部高级策略专员（绩效 3.75） → 薪酬绩效部高级薪酬专员</p>
           <ul class="experience-projects">
             <li><strong>报表与数据建设。</strong> 围绕招聘计划、人员品质、流失和人工成本输出定期报表与专题分析。贝壳任期内累计交付 900 余份定期报表、80 余份专项分析，其中人力专题 40 余份。搭建并维护 Power BI Report Server 与 MySQL，管理 23 张底表、12 张线上报表。</li>
-            <li><strong>经纪人流失预警。</strong> 主导链家经纪人流失率项目，结合描述性分析、相关性分析和生存分析构建预警模型。通过在职和离职访谈定位新人流失，与招聘、业务策略及薪酬绩效团队调整招聘画像、渠道和激励。项目推动流失率由高峰期的 <strong>12.0% 降至 4.5%</strong>，累计减少流失约 4500 人，节省人力成本约 5400 万元。</li>
-            <li><strong>人力指标库。</strong> 主导建立指标管理标准流程，统一新增、修改和作废规范，规范 150 余项指标，使用正确率由 <strong>60% 提高至 95%</strong>。</li>
+            <li class="retention-project" id="project-retention" tabindex="-1">
+              <strong>经纪人流失预警</strong>
+              <ol class="project-steps">
+                <li><b>建模</b><span>主导链家经纪人流失率项目，结合描述性分析、相关性分析和生存分析构建预警模型。</span></li>
+                <li><b>验证</b><span>访谈在职和离职经纪人，定位新人流失。</span></li>
+                <li><b>落地</b><span>与招聘、业务策略及薪酬绩效团队调整招聘画像、渠道和激励。</span></li>
+              </ol>
+              <p class="project-outcome">项目推动流失率由高峰期的 <strong>12.0% 降至 4.5%</strong>，累计减少流失约 4500 人，节省人力成本约 5400 万元。</p>
+              <a class="project-proof" href="https://docs.qq.com/slide/DTHJ0RUtseFRUS1RC" target="_blank" rel="noopener noreferrer">打开原项目汇报 ↗</a>
+            </li>
+            <li id="project-metrics" tabindex="-1"><strong>人力指标库。</strong> 主导建立指标管理标准流程，统一新增、修改和作废规范，规范 150 余项指标，使用正确率由 <strong>60% 提高至 95%</strong>。</li>
             <li><strong>薪酬绩效核算。</strong> 负责贝联 CA 300 余人的薪酬绩效核算与销售激励方案，CR 控制在 0.8–1.2，三次在一周内完成测算与确认。搭建工资明细查询系统，提成无争议率 100%。</li>
           </ul>
         </article>
@@ -106,7 +146,7 @@
           <header class="experience-head"><h3>斗米优聘（成都）</h3><p class="period">2018.09 — 2020.04</p></header>
           <p class="experience-role">数据分析专员（区域销售运营）</p>
           <ul class="experience-projects">
-            <li><strong>四省销售目标管理。</strong> 负责川渝云贵的销售数据分析和目标管理，协助区域总经理拆解目标，交付 500 余份定期报表、80 余份专项分析。</li>
+            <li id="project-sales" tabindex="-1"><strong>四省销售目标管理。</strong> 负责川渝云贵的销售数据分析和目标管理，协助区域总经理拆解目标，交付 500 余份定期报表、80 余份专项分析。</li>
             <li><strong>漏斗诊断与销售培训。</strong> 诊断影响转化的关键环节，协助设计和实施 12 期培训，并用学员能力报表跟踪培训效果。</li>
           </ul>
         </article>
@@ -140,22 +180,28 @@
       <p>消费电子市场研究、业务分析案例与数据工具。</p>
     </div>
     <div class="study-grid">
-      <a class="study-card study-card--memory" href="pages/memory_chip_price_analysis.html" data-reveal>
+      <article class="study-card study-card--memory" data-reveal>
         <div class="study-copy">
           <h3>存储芯片为什么涨价？</h3>
           <p>拆解 AI 如何改变 DRAM 与 NAND 的供需，以及成本如何传导到终端。</p>
         </div>
         <div class="study-art memory-art" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="study-foot"><span>DRAM / NAND 合约价</span><strong>阅读报告 <svg class="site-icon" aria-hidden="true"><use href="#i-arrow-forward"></use></svg></strong></div>
-      </a>
-      <a class="study-card study-card--phone" href="pages/china_phone_market_analysis.html" data-reveal>
+        <div class="study-foot">
+          <a class="study-interact" href="pages/memory_chip_price_analysis.html#prices">查看合约价预测 <span aria-hidden="true">→</span></a>
+          <a href="pages/memory_chip_price_analysis.html">完整报告</a>
+        </div>
+      </article>
+      <article class="study-card study-card--phone" data-reveal>
         <div class="study-copy">
           <h3>中国手机市场，谁在领跑？</h3>
           <p>对照 2016—2025 年出货量与 2026 年终端份额，追溯 639 条原始微博。</p>
         </div>
         <div class="study-art phone-art" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="study-foot"><span>品牌份额与机型榜单</span><strong>阅读报告 <svg class="site-icon" aria-hidden="true"><use href="#i-arrow-forward"></use></svg></strong></div>
-      </a>
+        <div class="study-foot">
+          <a class="study-interact" href="pages/china_phone_market_analysis.html#competition">比较周度品牌份额 <span aria-hidden="true">→</span></a>
+          <a href="pages/china_phone_market_analysis.html">完整报告</a>
+        </div>
+      </article>
     </div>
     <ul class="project-links">
       <li><a href="https://docs.qq.com/slide/DTHJ0RUtseFRUS1RC" target="_blank" rel="noopener noreferrer"><strong>降低经纪人流失率项目</strong><span>项目汇报 ↗</span></a></li>
