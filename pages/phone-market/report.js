@@ -1,4 +1,3 @@
-/* Native SVG charts and a DOM heatmap, backed by separately sourced report snapshots. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -96,7 +95,7 @@
         const points = ps.map((p,i)=>`${x(i)},${y(rank(p,b.id))}`).join(' ');
         markup += `<polyline class="chart-path" data-series="${esc(b.id)}" fill="none" stroke="${b.color}" stroke-width="3" points="${points}"/>`;
         ps.forEach((p,i) => markup += `<circle class="chart-path" data-series="${esc(b.id)}" cx="${x(i)}" cy="${y(rank(p,b.id))}" r="${ps.length>10?2.3:4}" fill="${b.color}"/>`);
-        // Equal values share the same rank; labels are vertically offset only for readability.
+        // C1: Equal shares stay tied. C3: Offset their labels for legibility.
         const same = data.brands.filter(o=>rank(ps.at(-1),o.id)===rank(ps.at(-1),b.id));
         const offset = same.length>1 ? (same.indexOf(b)-(same.length-1)/2)*17 : 0;
         markup += `<text x="1008" y="${y(rank(ps.at(-1),b.id))+4+offset}">${esc(b.id)}</text>`;
@@ -119,7 +118,7 @@
       const rect=svg.getBoundingClientRect();
       setIndex(Math.round(((event.clientX-rect.left)/rect.width*1080-left)/(right-left)*(ps.length-1)));
       const p=periods()[state.index];
-      showSource(periodText(p), '六大母品牌SO份额；子品牌包含在母品牌内', p.records['苹果'].source, data.brands.map(b=>`${b.id} ${num(p.values[b.id])}%`).join('\n'));
+      showSource(periodText(p), '六大母品牌终端销量份额（含各自子品牌）', p.records['苹果'].source, data.brands.map(b=>`${b.id} ${num(p.values[b.id])}%`).join('\n'));
     };
     $('shareUnit').textContent = state.view==='share' ? '份额 · %' : '名次 · 越小越靠前';
     applyHighlight();
@@ -164,7 +163,7 @@
       const x=w=>35+(w-13)/24*290, y=v=>134-(v-min)/(max-min)*116;
       let line='', area='', active=[];
       const segments=[];
-      // Missing units and scope-change boundaries are not bridged by the curve.
+      // C1: Keep gaps for missing units and changes to series membership.
       s.points.forEach(p=>{
         if(p.value===null || s.changes.some(c=>c.week===p.week)) {if(active.length)segments.push(active);active=[];}
         if(p.value!==null)active.push(p);
@@ -360,6 +359,7 @@
     renderPriceChange();renderContracts();renderScenario();
   }
   function deferSections(renderers, chartSizes) {
+    // C3: Build each off-screen section once, then hydrate any remaining sections for print.
     const pending = new Map(Object.entries(renderers).map(([id, render]) => [$(id), render]));
     const observer = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
@@ -377,6 +377,7 @@
         readableSvg(svg);
       });
     }
+    // C5: Render the linked section before aligning it to the viewport.
     function renderAnchor() {
       const target = $(location.hash.slice(1));
       if(!target)return;
@@ -435,7 +436,7 @@
       document.querySelector('.heatmap-cell.selected')?.classList.remove('selected');cell.classList.add('selected');
       const m=data.ranking.models.find(m=>m.id===cell.dataset.model), w=Number(cell.dataset.rankWeek), p=m.points[w];
       $('rankSelection').textContent=`${m.label} · 2026 W${w} · 第${p.rank}名 · OCR${p.confidence==='high'?'高':'中'}置信度`;
-      showSource(`${m.label} · W${w}`, `图中第${p.rank}名；只有排名，没有销量数值。OCR${p.confidence==='high'?'高':'中'}置信度。`,data.ranking.sources[w],`原提取名称：${p.originalModel}\n本页显示名称：${m.label}\n图中排名：第${p.rank}名\n品牌归类：${m.brand}`);
+      showSource(`${m.label} · W${w}`, `图中第 ${p.rank} 名 · OCR ${p.confidence==='high'?'高':'中'}置信度`,data.ranking.sources[w],`原提取名称：${p.originalModel}\n本页显示名称：${m.label}\n图中排名：第${p.rank}名\n品牌归类：${m.brand}`);
     });
     $('priceModel').addEventListener('change',renderPrices);
     $('closeDialog').addEventListener('click',()=>$('sourceDialog').close());

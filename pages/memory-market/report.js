@@ -1,4 +1,3 @@
-/* All numeric panels consume a sourced snapshot; no remote chart runtime. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -186,7 +185,7 @@
     [data,guide] = await Promise.all([load('memory-market/data.json'),load('memory-market/guide.json')]);
     const base=new URL('memory-market/data.json',document.baseURI);
     [contracts,phone]=await Promise.all([load(new URL(data.meta.contractData,base)),load(new URL(data.meta.phoneData,base))]);
-    // Shared phone evidence remains in one canonical dataset; import only used references.
+    // C1: Both reports use the same price evidence and quarterly forecast snapshots.
     const phoneIds=new Set(phone.pairs.flatMap(p=>[...p.oldSources,...p.newSources]));
     const phoneSources=Object.fromEntries([...phoneIds].map(id=>[`phone_${id}`,{...phone.sources[id],kind:'price_evidence'}]));
     sources = {...data.sources,...contracts.sources,...phoneSources};
@@ -201,7 +200,7 @@
     renderBandwidth();
     $('sourceIndex').innerHTML = Object.values(sources).map(s=>`<div class="source-item"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a><span>${s.date?'发布':'核对'} ${esc(s.date||s.checked)} · ${kinds[s.kind]||'价格预测'}</span><p>${esc(s.evidence)}</p></div>`).join('');
     bindInteractions(); document.documentElement.dataset.reportReady='true';
-    // Dynamic panels above a deep link change its position during startup.
+    // C5: Align the deep link again after the graphs above it have rendered.
     if(location.hash)revealAnchor();
   }
   init().catch(error=>{$('loadStatus').textContent=`交互资料加载失败，请刷新页面。${error.message}`;console.error(error);});

@@ -21,7 +21,7 @@
   <script defer src="./assets/home.js"></script>
 </head>
 <body class="home">
-<!-- Material Symbols (Apache-2.0). -->
+<!-- C5: Material Symbols are available under Apache-2.0. -->
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <symbol id="i-close" viewBox="0 0 24 24"><path fill="currentColor" d="M6.4 19L5 17.6l5.6-5.6L5 6.4L6.4 5l5.6 5.6L17.6 5L19 6.4L13.4 12l5.6 5.6l-1.4 1.4l-5.6-5.6z"></path></symbol>
@@ -41,44 +41,97 @@
     <strong>林成哲</strong>
   </a>
   <nav class="home-nav" aria-label="页面导航">
+    <a href="#core">优势</a>
+    <a href="#work">经历</a>
     <a href="#portfolio">作品</a>
-    <a href="#work">履历</a>
     <a href="#contact">联系</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero" id="top" aria-labelledby="home-title">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="home-wrap hero-inner">
-      <div class="hero-main">
-        <h1 id="home-title">林成哲</h1>
-        <p class="hero-role">数据分析与经营分析</p>
-        <p class="hero-description">拆解销售漏斗、人员流失与门店损耗，和业务团队一起推动改进。</p>
-        <div class="home-actions">
-          <a class="home-button home-button--primary" href="#portfolio">查看作品 <svg class="site-icon" aria-hidden="true"><use href="#i-arrow-downward"></use></svg></a>
-          <a class="home-button" href="resume/lin-chengzhe-data-analysis.pdf" download="林成哲-数据分析-经营分析.pdf">下载简历 PDF</a>
-        </div>
-        <dl class="hero-stats">
-          <div><dt>分析经验</dt><dd>10 <small>年</small></dd></div>
-          <div><dt>报表交付</dt><dd>900<small>+</small></dd></div>
-        </dl>
-      </div>
-      <div class="hero-visual">
-        <div class="glass-sheet glass-sheet--back" aria-hidden="true"></div>
-        <div class="glass-sheet glass-sheet--mid" aria-hidden="true"></div>
-        <div class="glass-sheet hero-result">
-          <p class="hero-result-label">贝壳找房 · 经纪人流失率</p>
-          <div class="hero-result-values">
-            <span><strong>12.0%</strong><small>高峰期</small></span>
-            <svg class="site-icon" aria-hidden="true"><use href="#i-arrow-forward"></use></svg>
-            <span><strong>4.5%</strong><small>策略落地后</small></span>
-          </div>
-          <div class="hero-result-bars" aria-hidden="true"><span></span><span></span></div>
-          <p class="hero-result-impact">节省人力成本约 <strong>5400 万元</strong></p>
-        </div>
-      </div>
+  <!-- C1: Dates, roles and results follow the primary résumé. C2: Project outcomes sit with their role. -->
+  <section class="resume-intro home-wrap" id="top" aria-labelledby="home-title">
+    <h1 id="home-title">林成哲</h1>
+    <p class="resume-role">数据分析 / 经营分析</p>
+    <p class="resume-meta">成都 · 延边大学（211） · 市场营销本科 <span>2011.08 — 2015.06</span></p>
+    <div class="resume-actions">
+      <a href="mailto:linchengzhe1993@msn.cn">linchengzhe1993@msn.cn</a>
+      <a href="tel:+8619302837251">193 0283 7251</a>
+      <a class="home-button" href="resume/lin-chengzhe-data-analysis.pdf" download="林成哲-数据分析-经营分析.pdf">下载简历 PDF <svg class="site-icon" aria-hidden="true"><use href="#i-arrow-downward"></use></svg></a>
     </div>
+    <p class="resume-summary">拥有 10 年数据分析与经营分析经验，覆盖人力、招聘、销售与门店经营。擅长搭建报表与指标体系，推动招聘、薪酬和运营方案落地。</p>
+  </section>
+
+  <section class="home-section home-wrap resume-section" id="core" aria-labelledby="core-title">
+    <div class="home-section-head">
+      <h2 id="core-title">核心优势</h2>
+    </div>
+    <dl class="strength-list">
+      <div><dt>经营诊断与跨团队协作</dt><dd>把人员流失和销售转化拆到可干预的环节。曾结合流失模型与访谈结果，与招聘、业务策略和薪酬绩效团队调整人员画像、招聘渠道和激励。</dd></div>
+      <div><dt>报表与指标治理</dt><dd>在贝壳找房搭建并维护 Power BI Report Server 和 MySQL，维护 23 张底表、12 张线上报表，建立指标新增、修改和作废流程。</dd></div>
+      <div><dt>目标管理与一线经营</dt><dd>在斗米优聘支持川渝云贵四省的销售目标拆解和漏斗诊断，在门店把营收、客流、成本与库存数据用于选品、备料和主推调整。</dd></div>
+    </dl>
+    <p class="resume-tools" id="skills"><strong>分析工具与方法</strong> SQL（Hive / MySQL）、Python（Pandas / NumPy）、Excel、Power BI（DAX / Report Server）、Tableau、Fine BI；描述性统计、相关性分析、生存分析、漏斗诊断、A/B 测试；本地 LLM 与 AI Agent。</p>
+  </section>
+
+  <section class="home-section home-wrap resume-section" id="work" aria-labelledby="work-title">
+    <div class="home-section-head">
+      <h2 id="work-title">工作经历与项目</h2>
+    </div>
+    <ol class="experience-list">
+      <li>
+        <article>
+          <header class="experience-head"><h3>投资与实体经营</h3><p class="period">2022.07 — 至今</p></header>
+          <p class="experience-role">咖啡店合伙人 · 金融投资人</p>
+          <ul class="experience-projects">
+            <li><strong>门店经营。</strong> 投资成立并运营“早咖夜酒”门店 3 年以上，负责选品定价、主推、备料和库存周转。搭建营收、客流、成本和库存日报，月均营收 3.3 万元、日均出品 54.7 杯。通过调整主推产品和备料计划，损耗率由 <strong>6.6% 降至 2.7%</strong>。</li>
+            <li><strong>行业研究。</strong> 跟踪科技互联网及半导体存储赛道 3 年以上，使用 LLM 和 AI Agent 解析财报和行业研报，提取财务指标、业务动态及宏观信息。</li>
+          </ul>
+        </article>
+      </li>
+      <li id="achievements">
+        <article>
+          <header class="experience-head"><h3>贝壳找房（成都）</h3><p class="period">2020.05 — 2022.06</p></header>
+          <p class="experience-role">HRSSC 数据分析专员（绩效 A+） → 人力策略部高级策略专员（绩效 3.75） → 薪酬绩效部高级薪酬专员</p>
+          <ul class="experience-projects">
+            <li><strong>报表与数据建设。</strong> 围绕招聘计划、人员品质、流失和人工成本输出定期报表与专题分析。贝壳任期内累计交付 900 余份定期报表、80 余份专项分析，其中人力专题 40 余份。搭建并维护 Power BI Report Server 与 MySQL，管理 23 张底表、12 张线上报表。</li>
+            <li><strong>经纪人流失预警。</strong> 主导链家经纪人流失率项目，结合描述性分析、相关性分析和生存分析构建预警模型。通过在职和离职访谈定位新人流失，与招聘、业务策略及薪酬绩效团队调整招聘画像、渠道和激励。项目推动流失率由高峰期的 <strong>12.0% 降至 4.5%</strong>，累计减少流失约 4500 人，节省人力成本约 5400 万元。</li>
+            <li><strong>人力指标库。</strong> 主导建立指标管理标准流程，统一新增、修改和作废规范，规范 150 余项指标，使用正确率由 <strong>60% 提高至 95%</strong>。</li>
+            <li><strong>薪酬绩效核算。</strong> 负责贝联 CA 300 余人的薪酬绩效核算与销售激励方案，CR 控制在 0.8–1.2，三次在一周内完成测算与确认。搭建工资明细查询系统，提成无争议率 100%。</li>
+          </ul>
+        </article>
+      </li>
+      <li>
+        <article>
+          <header class="experience-head"><h3>斗米优聘（成都）</h3><p class="period">2018.09 — 2020.04</p></header>
+          <p class="experience-role">数据分析专员（区域销售运营）</p>
+          <ul class="experience-projects">
+            <li><strong>四省销售目标管理。</strong> 负责川渝云贵的销售数据分析和目标管理，协助区域总经理拆解目标，交付 500 余份定期报表、80 余份专项分析。</li>
+            <li><strong>漏斗诊断与销售培训。</strong> 诊断影响转化的关键环节，协助设计和实施 12 期培训，并用学员能力报表跟踪培训效果。</li>
+          </ul>
+        </article>
+      </li>
+      <li>
+        <article>
+          <header class="experience-head"><h3>有利网（北京）</h3><p class="period">2016.08 — 2018.08</p></header>
+          <p class="experience-role">数据分析专员</p>
+          <ul class="experience-projects">
+            <li><strong>放款与还款监控。</strong> 跟踪全国放款、还款和各省市目标完成进度，输出日报与月报。</li>
+            <li><strong>风险看板。</strong> 用 Power BI 呈现逾期率、坏账率等风险指标，为新产品设计和风险预警提供数据支持。</li>
+          </ul>
+        </article>
+      </li>
+      <li>
+        <article>
+          <header class="experience-head"><h3>车易拍（北京）</h3><p class="period">2015.07 — 2016.07</p></header>
+          <p class="experience-role">运营专员</p>
+          <ul class="experience-projects">
+            <li><strong>门店销售分析。</strong> 统计分析二手车销售数据，输出日报、周报与月报。</li>
+            <li><strong>呼叫中心运营。</strong> 分析呼入、呼出工作量及客户转化，支持运营流程优化。</li>
+          </ul>
+        </article>
+      </li>
+    </ol>
   </section>
 
   <section class="home-section home-wrap" id="portfolio" aria-labelledby="portfolio-title">
@@ -111,77 +164,6 @@
       <li><a href="https://docs.qq.com/sheet/DTG1WZmpQUGRRY1J3?tab=000001" target="_blank" rel="noopener noreferrer"><strong>魔兽世界玩家行为分析</strong><span>MEWC 2024 ↗</span></a></li>
       <li><a href="https://docs.qq.com/sheet/DTG9YYXpQcXN6S0VF?tab=000001" target="_blank" rel="noopener noreferrer"><strong>折纸几何建模</strong><span>MEWC 2025 ↗</span></a></li>
     </ul>
-  </section>
-
-  <section class="home-section home-wrap" id="work" aria-labelledby="work-title">
-    <div class="home-section-head">
-      <h2 id="work-title">工作经历</h2>
-      <p>延边大学 · 市场营销本科</p>
-    </div>
-    <div class="career-grid">
-      <ol class="career-list">
-        <li>
-          <p class="period">2022.07 — 至今</p>
-          <h3>咖啡店合伙人 · 金融投资人</h3>
-          <p>负责选品、定价与库存周转，根据营收、客流与成本日报调整主推产品和备料。持续跟踪科技互联网与半导体存储行业。</p>
-        </li>
-        <li>
-          <p class="period">2020.05 — 2022.06</p>
-          <h3>贝壳找房</h3>
-          <p>历任 HRSSC 数据分析专员、人力策略部高级策略专员、薪酬绩效部高级薪酬专员。主导流失预警与人力指标库建设。</p>
-        </li>
-        <li>
-          <p class="period">2018.09 — 2020.04</p>
-          <h3>斗米优聘 · 区域销售运营</h3>
-          <p>负责川渝云贵 4 省销售数据与目标管理，交付 500 余份定期报表、80 余份专项分析，参与销售漏斗诊断与 12 期培训。</p>
-        </li>
-        <li>
-          <p class="period">2016.08 — 2018.08</p>
-          <h3>有利网 · 数据分析专员</h3>
-          <p>跟踪各省市放款与还款目标，用 Power BI 监控逾期率、坏账率等风险指标。</p>
-        </li>
-        <li>
-          <p class="period">2015.07 — 2016.07</p>
-          <h3>车易拍 · 运营专员</h3>
-          <p>分析门店二手车销售、呼叫中心工作量及客户转化，优化运营流程。</p>
-        </li>
-      </ol>
-      <aside class="career-results" id="achievements" aria-labelledby="results-title">
-        <h3 id="results-title">经营成果</h3>
-        <article data-reveal>
-          <strong>约 4500 人</strong>
-          <h4>减少经纪人流失</h4>
-          <p>用生存分析和访谈定位新人流失原因，联合招聘与薪酬团队调整渠道和激励。</p>
-        </article>
-        <article data-reveal>
-          <strong>300+ 人</strong>
-          <h4>薪酬核算覆盖</h4>
-          <p>负责贝联 CA 的绩效核算，搭建工资明细查询系统，提成无争议率 100%。</p>
-        </article>
-        <article data-reveal>
-          <strong>60% → 95%</strong>
-          <h4>指标使用正确率</h4>
-          <p>统一 150+ 指标的管理流程，维护 23 张底表、12 张线上报表。</p>
-        </article>
-        <article data-reveal>
-          <strong>6.6% → 2.7%</strong>
-          <h4>门店损耗率</h4>
-          <p>调整主推与备料计划。门店月均营收 3.3 万元，日均出品 54.7 杯。</p>
-        </article>
-      </aside>
-    </div>
-  </section>
-
-  <section class="home-section home-wrap capability-section" id="core" aria-labelledby="core-title">
-    <div class="home-section-head">
-      <h2 id="core-title">分析方法与工具</h2>
-    </div>
-    <dl class="capability-list" id="skills">
-      <div><dt>经营分析</dt><dd>拆解销售目标、诊断转化漏斗，结合招聘、薪酬与业务数据做归因。</dd></div>
-      <div><dt>数据与 BI</dt><dd>SQL（Hive / MySQL）、Python（Pandas / NumPy）、Excel、Power BI（DAX / Report Server）、Tableau、Fine BI。</dd></div>
-      <div><dt>统计与建模</dt><dd>描述性统计、相关性分析、生存分析预警、A/B 测试。</dd></div>
-      <div><dt>自动化与研究</dt><dd>使用本地 LLM 与 AI Agent 辅助财报和研报解析、数据清洗与代码编写。</dd></div>
-    </dl>
   </section>
 
   <section class="home-section home-wrap" id="hobbies" aria-labelledby="hobbies-title">

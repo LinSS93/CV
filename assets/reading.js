@@ -1,4 +1,4 @@
-/* The directory measures section positions only when the report layout changes. */
+/* C3: Measure chapter positions on layout changes, then reuse them while scrolling. */
 (() => {
   'use strict';
   const main = document.querySelector('main');

@@ -1,9 +1,4 @@
-r"""Build the public report snapshot from RD's SQLite archive, without modifying it.
-
-Usage: python -X utf8 scripts/build_phone_report_data.py --db D:\Projects\Phone\SO\so_data.db
-The --db path defaults to the RD_DB_PATH environment variable when set.
-Only report observations and public source links are exported; no account metadata.
-"""
+# C1: Export public observations and source links from the read-only RD archive.
 import argparse
 import datetime as dt
 import hashlib
@@ -101,7 +96,7 @@ def main(db):
             w = week_number(r["period_label"])
             if w is None:
                 continue
-            # Do not infer the missing unit in Magic 8 W17 from surrounding records.
+            # C1: The source has no unit for Magic 8 W17.
             value = None if r["unit"] is None else r["value"] * {"万": 1, "K台": .1, "亿": 10000}[r["unit"]]
             p = dict(week=w, end=week_dates(w)[1], value=value, **point(r))
             if value is None:
@@ -125,12 +120,12 @@ def main(db):
         brand = r["brand"] or "未标注"
         model = unicodedata.normalize("NFKC", r["model"] or "").strip()
         original_model, original_brand = model, brand
-        # Checked against each of the nine local original chart images.
+        # C1: Canonical model spellings were checked against all nine original chart images.
         if brand == "vivo" and model == "560 元气版" and w in range(23, 31):
             model = "S60 元气版"
         if brand == "REDMI" and model == "K1000 Pro Max" and w == 35:
             model = "K100 Pro Max"
-        # Inconsistent extracted attribution: retain the combined label without guessing its brand.
+        # C1: The original attribution varies, so retain the combined model label.
         if model == "Hi 畅享 80/s":
             brand = "未标注"
         if model != original_model or brand != original_brand:

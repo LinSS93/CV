@@ -1,4 +1,4 @@
-/* Optional, once-only entrance for contents that are already visible by default. */
+/* C3: Content is visible before optional, once-only motion. */
 (() => {
   'use strict';
   if (!('IntersectionObserver' in window) || !window.matchMedia) return;

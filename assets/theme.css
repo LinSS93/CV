@@ -1,4 +1,3 @@
-/* Shared editorial theme. Page layouts consume semantic tokens. */
 :root {
   color-scheme: light;
   --site-bg: #edf3f9;
@@ -59,16 +58,11 @@
   --site-shadow: #24466f19;
   --site-backdrop: #10203988;
 }
-/* Tailwind's smallest text classes observe the same readability floor. */
-html .text-xs,
-html [class~="text-[10px]"], html [class~="text-[11px]"],
-html [class~="text-[12px]"], html [class~="text-[13px]"] {
-  font-size: var(--site-font-min) !important;
-}
 @media (prefers-reduced-motion: reduce) {
   :root { --site-motion-duration: 0s; }
 }
 
+/* C3: Solid surfaces on phones and with reduced effects. */
 @media (max-width: 800px), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
   :root {
     --site-panel-frost: var(--site-panel);

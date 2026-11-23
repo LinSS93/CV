@@ -96,7 +96,6 @@
 .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
 .dialog-top button { border: 1px solid var(--site-line); border-radius: 0; padding: 8px 14px; background: var(--site-bg); color: var(--site-text); font-size: var(--site-font-min); }
 .source-dialog p { margin-bottom: 20px; }
-/* Teaching layouts inherit every color and type floor from the shared theme. */
 .reading-path { grid-column: 1/-1; display: grid; grid-template-columns: repeat(5,1fr); padding-top: 24px; border-top: 1px solid var(--site-line); gap: 20px; }
 .reading-path a { display: flex; align-items: center; gap: 15px; font-size: var(--site-font-min); }
 .reading-path span { color: var(--site-accent); font-size: 24px; font-weight: 500; }
@@ -204,7 +203,6 @@
   .quarter-numbers { gap: 20px; }.quarter-numbers strong { font-size: 28px; }
 }
 
-/* Editorial composition and native hardware illustrations. */
 .memory-hero { padding-block: 62px 36px; gap: 36px 60px; grid-template-columns: 1fr 1.05fr; }
 .memory-hero h1 { font-size: clamp(54px,6.1vw,86px); line-height: 1.16; letter-spacing: -.055em; margin-block: 28px 24px; font-weight: 700; }
 .memory-hero h1 em { color: var(--site-text); }
@@ -343,7 +341,6 @@
   .site-dialog { display: none; }.memory-hero h1 { font-size: 48px; }.album-scene,.ai-resources { break-inside: avoid; }
 }
 
-/* Cover conclusions, related research and square geometry. */
 .cover-points-wrap { grid-column: 1/-1; margin-top: 6px; }
 .cover-points-wrap>.site-eyebrow { margin-bottom: 14px; }
 .cover-points { display: grid; grid-template-columns: repeat(3,1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--site-line-strong); }
