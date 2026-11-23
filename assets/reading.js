@@ -1,47 +1,149 @@
-/* Progressive long-form navigation; no scroll interception or hidden content. */
+/* The directory measures section positions only when the report layout changes. */
 (() => {
   'use strict';
-  const sections=[...document.querySelectorAll('[data-reading-title]')];
-  const dialog=document.getElementById('readingDialog');
-  if(!sections.length||!dialog)return;
-  const current=document.getElementById('readingCurrent');
-  const nav=document.getElementById('readingNav');
-  const label=document.querySelector('[data-reading-label]')?.dataset.readingLabel||'阅读路线';
-  sections.forEach((s,i)=>{
-    const a=document.createElement('a'), n=document.createElement('span');
-    a.href=`#${s.id}`;n.textContent=String(i+1).padStart(2,'0');
-    a.append(n,document.createTextNode(s.dataset.readingTitle));nav.append(a);
-  });
-  const links=[...nav.querySelectorAll('a')];
-  let scheduled=false;
-  function update(){
-    scheduled=false;
-    const height=document.documentElement.scrollHeight-innerHeight;
-    document.documentElement.style.setProperty('--reading-progress',height>0?String(Math.max(0,Math.min(1,scrollY/height))):'0');
-    let active=-1;
-    sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.36)active=i;});
-    current.textContent=active<0?label:`${String(active+1).padStart(2,'0')} / ${sections[active].dataset.readingTitle}`;
-    links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  const main = document.querySelector('main');
+  const dialog = document.getElementById('readingDialog');
+  const current = document.getElementById('readingCurrent');
+  const nav = document.getElementById('readingNav');
+  if (!main || !dialog || !current || !nav) return;
+
+  const root = document.documentElement;
+  const meter = document.querySelector('.site-reading-meter');
+  const label = document.querySelector('[data-reading-label]')?.dataset.readingLabel || current.textContent;
+  const chapterSelector = '[id][data-reading-title]';
+  const headerLinks = [...document.querySelectorAll('.report-chrome nav a[href^="#"]')];
+  let chapters = [];
+  let positions = [];
+  let maxScroll = 0;
+  let lastProgress;
+  let currentChapter;
+  let frame = 0;
+  let directoryDirty = true;
+  let layoutDirty = true;
+
+  function buildDirectory() {
+    chapters = [...main.querySelectorAll(chapterSelector)].map((section, index) => {
+      const link = document.createElement('a');
+      const number = document.createElement('span');
+      number.textContent = String(index + 1).padStart(2, '0');
+      const title = section.dataset.readingTitle;
+      link.href = `#${encodeURIComponent(section.id)}`;
+      link.append(number, document.createTextNode(title));
+      return { section, link, label: `${number.textContent} / ${title}` };
+    });
+    nav.replaceChildren(...chapters.map(chapter => chapter.link));
+    currentChapter = null;
   }
-  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
-  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
-  document.addEventListener('toggle',schedule,true);
-  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.querySelector('main'));
-  document.getElementById('readingOpen').addEventListener('click',()=>dialog.showModal());
-  document.getElementById('readingClose').addEventListener('click',()=>dialog.close());
-  nav.addEventListener('click',e=>{
-    const link=e.target.closest('a');if(!link)return;
+
+  function measure() {
+    positions = chapters
+      .filter(({ section }) => section.getClientRects().length > 0)
+      .map(chapter => ({ chapter, top: chapter.section.getBoundingClientRect().top + scrollY }))
+      .sort((a, b) => a.top - b.top);
+    maxScroll = Math.max(0, root.scrollHeight - innerHeight);
+  }
+
+  function chapterAt(y) {
+    let low = 0;
+    let high = positions.length;
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2);
+      if (positions[mid].top <= y) low = mid + 1;
+      else high = mid;
+    }
+    return positions[low - 1]?.chapter;
+  }
+
+  function update() {
+    frame = 0;
+    if (directoryDirty) buildDirectory();
+    if (layoutDirty) measure();
+    directoryDirty = false;
+    layoutDirty = false;
+
+    const progress = maxScroll ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    if (progress !== lastProgress) {
+      meter?.style.setProperty('--reading-progress', String(progress));
+      lastProgress = progress;
+    }
+    const active = chapterAt(scrollY + innerHeight * .36);
+    if (currentChapter === active) return;
+    currentChapter?.link.removeAttribute('aria-current');
+    active?.link.setAttribute('aria-current', 'location');
+    current.textContent = active?.label ?? label;
+    for (const link of headerLinks) {
+      if (link.hash === active?.link.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    currentChapter = active;
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function invalidateLayout() {
+    layoutDirty = true;
+    schedule();
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', invalidateLayout);
+  window.addEventListener('hashchange', invalidateLayout);
+  main.addEventListener('toggle', invalidateLayout, true);
+  main.addEventListener('load', invalidateLayout, true);
+  document.fonts?.ready.then(invalidateLayout);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(invalidateLayout);
+    observer.observe(main);
+    observer.observe(document.body);
+  }
+  if ('MutationObserver' in window) {
+    const containsChapter = node => node.matches?.(chapterSelector) || node.querySelector?.(chapterSelector);
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.attributeName === 'data-reading-title' ||
+            (record.attributeName === 'id' && record.target.hasAttribute('data-reading-title')) ||
+            [...record.addedNodes, ...record.removedNodes].some(containsChapter)) {
+          directoryDirty = true;
+        }
+      }
+      invalidateLayout();
+    }).observe(main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['id', 'data-reading-title', 'hidden', 'open', 'class', 'style'] });
+  }
+
+  document.getElementById('readingOpen')?.addEventListener('click', () => dialog.showModal());
+  document.getElementById('readingClose')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
     dialog.close();
-    const target=document.getElementById(link.hash.slice(1));
-    if(target){target.setAttribute('tabindex','-1');requestAnimationFrame(()=>target.focus({preventScroll:true}));}
+    if (target) {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      requestAnimationFrame(() => target.focus({ preventScroll: true }));
+    }
   });
-  document.getElementById('reportPrint').addEventListener('click',()=>{dialog.close();window.print();});
-  let printState=[];
-  window.addEventListener('beforeprint',()=>{printState=[...document.querySelectorAll('main details')].map(d=>[d,d.open]);printState.forEach(([d])=>d.open=true);});
-  window.addEventListener('afterprint',()=>{printState.forEach(([d,open])=>d.open=open);printState=[];schedule();});
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-seen');observer.unobserve(entry.target);}}),{threshold:.15});
-    document.querySelectorAll('.section-heading').forEach(el=>observer.observe(el));
-  }
+  document.getElementById('reportPrint')?.addEventListener('click', () => {
+    dialog.close();
+    window.print();
+  });
+  let printState;
+  window.addEventListener('beforeprint', () => {
+    if (printState) return;
+    printState = [...main.querySelectorAll('details')].map(details => [details, details.open]);
+    for (const [details] of printState) details.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const [details, open] of printState ?? []) details.open = open;
+    printState = undefined;
+    invalidateLayout();
+  });
   update();
 })();

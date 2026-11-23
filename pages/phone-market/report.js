@@ -7,7 +7,7 @@
   const signed = v => `${v >= 0 ? '+' : '−'}${num(Math.abs(v))}`;
   const date = s => s.slice(5).replace('-', '.');
   const state = {mode:'weekly', view:'share', index:25, brand:null, expanded:false, timer:null};
-  let data, historyData, costData, colors, raceMaximum;
+  let data, historyData, costData, colors, raceMaximum, shareReady = false;
   const historyState = {view:'volume', index:9};
   const themeCache = new Map();
   const themeValue = name => {
@@ -23,7 +23,6 @@
     const scaledMinimum=Math.ceil(minimum/scale*1000)/1000;
     svg.querySelectorAll('text').forEach(text=>text.style.fontSize=`${Math.max(Number(text.dataset.fontSize)||minimum,scaledMinimum)}px`);
   }
-  const readableCharts = () => document.querySelectorAll('svg[viewBox]').forEach(readableSvg);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const periodText = p => state.mode === 'weekly' ? `2026 W${p.period} · ${date(p.start)}—${date(p.end)}` : `2026年${p.period}月`;
   const periods = () => data.shares[state.mode];
@@ -56,15 +55,17 @@
   function renderRace(p) {
     const sorted = [...data.brands].sort((a,b) => p.values[b.id] - p.values[a.id]);
     const equalRank = b => sorted.filter(other => p.values[other.id] > p.values[b.id]).length + 1;
+    const fills = ['#1d4c9e','#286a9c','#26798d','#348086','#3d8a82','#3d8a82'];
     sorted.forEach((b,i) => {
       const row = $('raceBars').querySelector(`[data-brand="${b.id}"]`);
       row.style.transform = `translateY(${i * 41}px)`;
+      row.style.setProperty('--rank-fill',fills[equalRank(b)-1]);
       row.querySelector('.race-fill').style.width = `${p.values[b.id] / raceMaximum * 100}%`;
       row.querySelector('.race-value').textContent = num(p.values[b.id]);
       row.setAttribute('aria-label', `${b.id}，第${equalRank(b)}名，份额${num(p.values[b.id])}%`);
     });
     $('snapshotDate').textContent = state.mode === 'weekly' ? `2026 W${p.period}` : `2026年${p.period}月`;
-    document.querySelector('.snapshot-panel h2').textContent = state.mode === 'weekly' ? '本期，谁在前面？' : '本月，谁在前面？';
+    $('snapshotWindow').textContent = state.mode === 'weekly' ? `${date(p.start)}—${date(p.end)}` : `2026 年 ${p.period} 月`;
     $('snapshotSource').href = sourceURL(p.records['苹果'].source);
   }
   function renderShareChart() {
@@ -130,12 +131,13 @@
   }
   function renderShareSelection() {
     const ps=periods(), p=ps[state.index], first=ps[0], previous=ps[state.index-1];
+    renderRace(p);
+    if(!shareReady)return;
     $('periodLabel').textContent=periodText(p);
     $('shareSource').href=sourceURL(p.records['苹果'].source);
     document.querySelectorAll('.brand-chip').forEach(el=>el.querySelector('span').textContent=`${el.dataset.brand} ${num(p.values[el.dataset.brand])}%`);
     const cursor=$('shareCursor');
     if(cursor){const x=44+state.index*951/(ps.length-1);cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);}
-    renderRace(p);
     $('subbrands').innerHTML = data.brands.filter(b=>b.children.length).flatMap(b=>b.children.map(child=>{
       const within=p.values[child]/p.values[b.id]*100;
       return `<div class="subbrand-line"><div><span>${esc(b.id)} / ${esc(child)}</span><span>市场 ${num(p.values[child])}% · 母品牌内 ${num(within)}%</span></div><div class="subbrand-track"><div class="subbrand-fill" style="--brand:${b.color};width:${within}%"></div></div></div>`;
@@ -143,8 +145,8 @@
     const leaders=[...data.brands].sort((a,b)=>p.values[b.id]-p.values[a.id]);
     const comparison=previous||first;
     const changes=data.brands.map(b=>({brand:b.id,delta:p.values[b.id]-comparison.values[b.id]})).sort((a,b)=>b.delta-a.delta);
-    $('shareInsightTitle').textContent=state.mode==='weekly'?'本期的观察':'本月的观察';
-    $('shareInsight').innerHTML=`<p><strong>${esc(leaders[0].id)}</strong>份额 ${num(p.values[leaders[0].id])}%，为本期最高。六大母品牌合计 <strong>${num(100-p.others)}%</strong>。</p><p>${previous?`相较上一${state.mode==='weekly'?'周':'月'}，${esc(changes[0].brand)}变化 ${signed(changes[0].delta)} 个百分点，${esc(changes.at(-1).brand)}变化 ${signed(changes.at(-1).delta)} 个百分点。`:'这是本时间尺度的首个观察点，没有前一期可比数据。'}</p><p>苹果相较本时间尺度首期，份额变化 <strong>${signed(p.values['苹果']-first.values['苹果'])} 个百分点</strong>。</p>`;
+    $('shareInsightTitle').textContent=state.mode==='weekly'?'本周份额':'本月份额';
+    $('shareInsight').innerHTML=`<p><strong>${leaders.filter(b=>p.values[b.id]===p.values[leaders[0].id]).map(b=>esc(b.id)).join('与')}</strong>以 ${num(p.values[leaders[0].id])}% 居首。六大母品牌合计 <strong>${num(100-p.others)}%</strong>。</p>${previous?`<p>较上一${state.mode==='weekly'?'周':'月'}，${esc(changes[0].brand)}变动 ${signed(changes[0].delta)} 个百分点，${esc(changes.at(-1).brand)}变动 ${signed(changes.at(-1).delta)} 个百分点。</p><p>苹果较本图首期变动 <strong>${signed(p.values['苹果']-first.values['苹果'])} 个百分点</strong>。</p>`:''}`;
   }
   function renderShareTable() {
     $('shareTable').innerHTML = `<thead><tr><th scope="col">统计期</th>${data.brands.map(b=>`<th scope="col">${b.id}</th>`).join('')}<th scope="col">其他（差额）</th><th scope="col">来源</th></tr></thead><tbody>${periods().map(p=>`<tr><th scope="row">${state.mode==='weekly'?`W${p.period}`:`${p.period}月`}</th>${data.brands.map(b=>`<td>${num(p.values[b.id])}%</td>`).join('')}<td>${num(p.others)}%</td><td>${sourceAnchor(p.records['苹果'].source)}</td></tr>`).join('')}</tbody>`;
@@ -153,7 +155,7 @@
     const first=data.shares.weekly[0], last=data.shares.weekly.at(-1);
     const change=last.values['苹果']-first.values['苹果'];
     const pro=data.comparisons[0];
-    $('insightGrid').innerHTML=`<article class="insight"><span class="insight-label">01 / WEEKLY SHARE</span><strong style="color:${colors['苹果']}">${signed(change)}<span style="font-size:14px"> pp</span></strong><h3>苹果的份额变化</h3><p>W13 的 ${num(first.values['苹果'])}% → W38 的 ${num(last.values['苹果'])}%。两个单周端点对比，不等于半年平均增长。</p><a href="#competition">沿时间轴查看变化 ↗</a></article><article class="insight"><span class="insight-label">02 / MARKET CONCENTRATION</span><strong style="color:var(--accent)">${num(100-last.others)}%</strong><h3>六大母品牌的合计份额</h3><p>W38，按原帖母品牌口径加总。iQOO、一加、realme 已包含在内。</p>${sourceAnchor(last.records['苹果'].source,'查看 W38 原帖 ↗')}</article><article class="insight"><span class="insight-label">03 / A PRECISE COMPARISON</span><strong style="color:${colors['苹果']}">${pro.ratio}%</strong><h3>iPhone 18 Pro系列七天表现</h3><p>约为上代 Pro系列同期的 ${pro.ratio}%，即约 +${pro.ratio-100}% 增幅；对照全系列时结果不同。</p><a href="#launches">展开比较基准 ↗</a></article>`;
+    $('insightGrid').innerHTML=`<article class="insight"><strong>${signed(change)}<span> 个百分点</span></strong><h3>苹果的周度份额</h3><p>从 W13 的 ${num(first.values['苹果'])}% 升至 W38 的 ${num(last.values['苹果'])}%。</p><a href="#competition">查看完整时间轴 ↗</a></article><article class="insight"><strong>${num(100-last.others)}%</strong><h3>六大母品牌的合计份额</h3><p>W38 的终端销量份额，包含 iQOO、一加和 realme。</p>${sourceAnchor(last.records['苹果'].source,'查看 W38 原帖 ↗')}</article><article class="insight"><strong>约 +${pro.ratio-100}%</strong><h3>iPhone 18 Pro 系列首销七天销量</h3><p>与上一代 Pro 系列的首销七天相比。</p><a href="#launches">查看同代际对照 ↗</a></article>`;
   }
   function renderSeries() {
     $('seriesGrid').innerHTML=data.series.map((s,index)=>{
@@ -280,13 +282,13 @@
   }
   function initHistory() {
     const rows=historyData.annual, first=rows[0], last=rows.at(-1);
-    $('historyIntroduction').textContent=`市场从 ${first.year} 年的 ${num(first.total/100,3)} 亿台降至 ${last.year} 年的 ${num(last.total/100,3)} 亿台，累计减少约 ${num((1-last.total/first.total)*100)}%。2021、2024 年的回升没有恢复早期规模。市场总量长期收缩，品牌竞争进入存量需求与份额再分配阶段。`;
+    $('historyIntroduction').textContent=`中国智能手机出货量从 ${first.year} 年的 ${num(first.total/100,3)} 亿台降至 ${last.year} 年的 ${num(last.total/100,3)} 亿台，累计减少约 ${num((1-last.total/first.total)*100)}%。期间在 2021 年和 2024 年回升。`;
     $('contextAnnualYear').textContent=`${last.year} 全年`;
     $('contextAnnualVolume').innerHTML=`${num(last.total/100,3)}<span>亿台</span>`;
     $('contextAnnualYoY').textContent=`同比 ${signed(last.reportedYoY)}%`;
     const appleFirst=first.brands.find(b=>b.brand==='苹果'), appleLast=last.brands.find(b=>b.brand==='苹果');
     $('historyAppleReading').textContent=`苹果份额从 ${first.year} 年的 ${num(appleFirst.share)}% 提升至 ${last.year} 年的 ${num(appleLast.share)}%，同期出货量从 ${num(appleFirst.shipments*100,0)} 万台变为 ${num(appleLast.shipments*100,0)} 万台，增长约 ${num((appleLast.shipments/appleFirst.shipments-1)*100)}%。份额增幅高于出货量增幅，反映了市场总量收缩的影响。`;
-    $('historyCompetitionReading').textContent=`第一名与第五名的份额差从 ${num(first.brands[0].share-first.brands[4].share)} 个百分点缩至 ${num(last.brands[0].share-last.brands[4].share)} 个百分点，${last.year} 年头部品牌差距显著收窄。这衡量的是年度 TOP5 内部差距；榜外品牌计入其他，品牌归并范围遵循各年统计口径。`;
+    $('historyCompetitionReading').textContent=`年度榜单第一项与第五项的份额差从 ${num(first.brands[0].share-first.brands[4].share)} 个百分点缩至 ${num(last.brands[0].share-last.brands[4].share)} 个百分点。`;
     const volume=(row,item)=>`${row.shipmentsBasis==='share-estimate'?'≈ ':''}${num(item.shipments)}M`;
     $('historyTable').innerHTML=`<thead><tr><th scope="col">年份</th>${[1,2,3,4,5].map(n=>`<th scope="col">榜单第${n}项</th>`).join('')}<th scope="col">其他</th><th scope="col">市场总量</th><th scope="col">同比</th><th scope="col">品牌出货量口径</th><th scope="col">来源</th></tr></thead><tbody>${rows.map(row=>`<tr><th scope="row">${row.year}</th>${row.brands.map(b=>`<td>${esc(b.brand)}${row.brands.filter(other=>other.rank===b.rank).length>1?'（并列）':''}<br>${num(b.share)}% · ${volume(row,b)}</td>`).join('')}<td>${num(row.others.share)}% · ${volume(row,row.others)}</td><td>${num(row.total)}M</td><td>${signed(row.reportedYoY)}%</td><td>${row.shipmentsBasis==='share-estimate'?'按份额折算':'来源发布值'}</td><td>${row.sourceIds.map(id=>historyAnchor(id)).join('<br>')}</td></tr>`).join('')}</tbody>`;
     $('historyBrandTable').innerHTML=`<thead><tr><th scope="col">年份</th>${data.brands.map(b=>`<th scope="col">${esc(b.id)}</th>`).join('')}<th scope="col">其他</th></tr></thead><tbody>${rows.map(row=>`<tr><th scope="row">${row.year}</th>${data.brands.map(b=>{const point=row.brands.find(p=>p.brand===b.id);return `<td>${point?`${num(point.share)}%`:'—'}</td>`;}).join('')}<td>${num(row.others.share)}%</td></tr>`).join('')}</tbody>`;
@@ -305,7 +307,7 @@
   function showCostPair(index) {
     const pair=costData.pairs[index], delta=pair.newPrice-pair.oldPrice;
     $('dialogTitle').textContent=`${pair.current} · ${pair.sku}`;
-    $('dialogDescription').textContent='两代官方首发报价，不含补贴、换购或促销；同容量仍可能存在其他硬件差异。';
+    $('dialogDescription').textContent='中国大陆官方首发价 · 折扣前';
     $('dialogQuote').textContent=`${pair.previous}（${pair.sku}）\n${pair.oldDate} · ¥${num(pair.oldPrice,0)}\n\n${pair.current}（${pair.sku}）\n${pair.newDate} · ¥${num(pair.newPrice,0)}\n\n差额 +¥${num(delta,0)} · 增幅 +${num(delta/pair.oldPrice*100)}%\n来源：${[...pair.oldSources,...pair.newSources].map(id=>costData.sources[id].label).join('、')}`;
     $('dialogLink').href=costData.sources[pair.newSources[0]].url;
     $('dialogLink').textContent='查看新机官方发布 ↗';
@@ -346,7 +348,7 @@
   }
   function initCosts() {
     const deltas=costData.pairs.map(p=>p.newPrice-p.oldPrice), changes=costData.pairs.map((p,i)=>deltas[i]/p.oldPrice*100);
-    $('costSummary').innerHTML=`<article class="insight"><span class="insight-label">已核对的样本</span><strong>${costData.pairs.length}<span> 组</span></strong><h3>三品牌同容量对照</h3><p>官方报价样本均上涨；覆盖范围不等于市场涨价覆盖率。</p></article><article class="insight"><span class="insight-label">样本差额</span><strong>${Math.min(...deltas)}—${Math.max(...deltas)}<span> 元</span></strong><h3>代际首发报价差额</h3><p>排除补贴和渠道促销。没有把前代促销价当作前代首发价。</p></article><article class="insight"><span class="insight-label">样本增幅范围</span><strong>${num(Math.min(...changes))}—${num(Math.max(...changes))}<span>%</span></strong><h3>控制容量后的价格变化</h3><p>其余硬件仍有变化，无法单独识别存储成本的贡献。</p></article>`;
+    $('costSummary').innerHTML=`<article class="insight"><strong>${costData.pairs.length}<span> 组</span></strong><h3>同容量首发价样本</h3><p>苹果、荣耀和 vivo 样本均涨价。</p></article><article class="insight"><strong>${Math.min(...deltas)}—${Math.max(...deltas)}<span> 元</span></strong><h3>两代官方首发价差</h3><p>统一采用折扣前首发价。</p></article><article class="insight"><strong>${num(Math.min(...changes))}—${num(Math.max(...changes))}<span>%</span></strong><h3>样本涨幅范围</h3><p>每组价差以对应前代的首发价为基数。</p></article>`;
     $('costPairTable').innerHTML='<thead><tr><th scope="col">对照</th><th scope="col">容量</th><th scope="col">前代首发</th><th scope="col">新代首发</th><th scope="col">变化</th><th scope="col">前代发布日</th><th scope="col">新代发布日</th><th scope="col">报价来源</th></tr></thead><tbody>'+costData.pairs.map(p=>`<tr><th scope="row">${esc(p.previous)} → ${esc(p.current)}</th><td>${esc(p.sku)}</td><td>¥${num(p.oldPrice,0)}</td><td>¥${num(p.newPrice,0)}</td><td>+${p.newPrice-p.oldPrice}元<br>+${num((p.newPrice/p.oldPrice-1)*100)}%</td><td>${esc(p.oldDate)}</td><td>${esc(p.newDate)}</td><td>${p.oldSources.map(id=>researchAnchor(id)).join('<br>')}<br>${p.newSources.map(id=>researchAnchor(id)).join('<br>')}</td></tr>`).join('')+'</tbody>';
     $('costPairScope').addEventListener('change',renderPriceChange);
     const openPair=event=>{const point=event.target.closest('[data-cost-pair]');if(point){const index=Number(point.dataset.costPair);$('costSelection').textContent=`${costData.pairs[index].previous} → ${costData.pairs[index].current} · ${costData.pairs[index].sku}`;showCostPair(index);}};
@@ -356,6 +358,37 @@
     $('costSourceIndex').innerHTML=Object.keys(costData.sources).map(id=>researchAnchor(id,`${costData.sources[id].date||costData.sources[id].checked} · ${costData.sources[id].label}`)).join('');
     ['memoryCost','memoryIncrease','passThrough'].forEach(id=>$(id).addEventListener('input',renderScenario));
     renderPriceChange();renderContracts();renderScenario();
+  }
+  function deferSections(renderers, chartSizes) {
+    const pending = new Map(Object.entries(renderers).map(([id, render]) => [$(id), render]));
+    const observer = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => {
+          entries.filter(entry => entry.isIntersecting).forEach(entry => renderSection(entry.target));
+        }, {rootMargin: '300px 0px'})
+      : null;
+    function renderSection(section) {
+      const render = pending.get(section);
+      if(!render)return;
+      pending.delete(section);
+      observer?.unobserve(section);
+      render();
+      section.querySelectorAll('svg[viewBox]').forEach(svg => {
+        chartSizes?.observe(svg);
+        readableSvg(svg);
+      });
+    }
+    function renderAnchor() {
+      const target = $(location.hash.slice(1));
+      if(!target)return;
+      renderSection(target.closest('.report-section'));
+      requestAnimationFrame(() => target.scrollIntoView({behavior:'instant',block:'start'}));
+    }
+    const renderAll = () => pending.forEach((render, section) => renderSection(section));
+    if(observer)pending.forEach((render, section) => observer.observe(section));
+    else renderAll();
+    window.addEventListener('beforeprint',renderAll);
+    window.addEventListener('hashchange',renderAnchor);
+    renderAnchor();
   }
   async function init() {
     const load=async name=>{const response=await fetch(`phone-market/${name}.json`);if(!response.ok)throw new Error(`${name}数据暂时无法读取`);return response.json();};
@@ -370,15 +403,15 @@
     colors=Object.fromEntries(data.brands.map(b=>[b.id,b.color]));
     colors.iQOO=colors.vivo;colors['一加']=colors.OPPO;colors.realme=colors.OPPO;colors.REDMI=colors['小米'];
     raceMaximum=Math.ceil(Math.max(...Object.values(data.shares).flatMap(ps=>ps.flatMap(p=>data.brands.map(b=>p.values[b.id]))))/5)*5;
-    $('raceBars').innerHTML=data.brands.map(b=>`<div class="race-row" data-brand="${esc(b.id)}" style="--brand:${b.color}"><span class="race-brand">${esc(b.id)}</span><div class="race-track"><div class="race-fill"></div></div><span class="race-value">0</span></div>`).join('');
-    $('shareLegend').innerHTML=data.brands.map(b=>`<button class="brand-chip" type="button" data-brand="${esc(b.id)}" aria-pressed="false" style="--brand:${b.color}"><i></i><span>${esc(b.id)}</span></button>`).join('');
+    $('raceBars').innerHTML=data.brands.map(b=>`<div class="race-row" data-brand="${esc(b.id)}"><span class="race-brand">${esc(b.id)}</span><div class="race-track"><div class="race-fill"></div></div><span class="race-value"></span></div>`).join('');
     $('shareLegend').addEventListener('click',event=>{const b=event.target.closest('[data-brand]');if(b){state.brand=state.brand===b.dataset.brand?null:b.dataset.brand;applyHighlight();}});
     document.querySelectorAll('[data-share-mode]').forEach(button=>button.addEventListener('click',()=>{
       stopPlayback();state.mode=button.dataset.shareMode;state.index=periods().length-1;
       $('sharePeriod').max=state.index;$('sharePeriod').value=state.index;
       $('heroPeriod').max=state.index;$('heroPeriod').value=state.index;
       document.querySelectorAll('[data-share-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-      renderShareChart();renderShareSelection();renderShareTable();
+      renderShareChart();renderShareSelection();
+      if($('shareTable').closest('details').open)renderShareTable();
     }));
     document.querySelectorAll('[data-share-view]').forEach(button=>button.addEventListener('click',()=>{
       state.view=button.dataset.shareView;document.querySelectorAll('[data-share-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderShareChart();
@@ -395,7 +428,6 @@
     $('playTimeline').addEventListener('click',togglePlayback);
     $('heroPlay').addEventListener('click',togglePlayback);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayback();});
-    $('rankBrand').innerHTML+=[...new Set(data.ranking.models.map(m=>m.brand))].sort().map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
     ['modelSearch','rankBrand','rankSort'].forEach(id=>$(id).addEventListener(id==='modelSearch'?'input':'change',renderHeatmap));
     $('expandModels').addEventListener('click',()=>{state.expanded=!state.expanded;renderHeatmap();});
     $('heatmap').addEventListener('click',event=>{
@@ -405,16 +437,40 @@
       $('rankSelection').textContent=`${m.label} · 2026 W${w} · 第${p.rank}名 · OCR${p.confidence==='high'?'高':'中'}置信度`;
       showSource(`${m.label} · W${w}`, `图中第${p.rank}名；只有排名，没有销量数值。OCR${p.confidence==='high'?'高':'中'}置信度。`,data.ranking.sources[w],`原提取名称：${p.originalModel}\n本页显示名称：${m.label}\n图中排名：第${p.rank}名\n品牌归类：${m.brand}`);
     });
-    $('priceModel').innerHTML+=[...new Set(data.prices.map(p=>p.model))].map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
     $('priceModel').addEventListener('change',renderPrices);
     $('closeDialog').addEventListener('click',()=>$('sourceDialog').close());
     $('sourceDialog').addEventListener('click',event=>{if(event.target===$('sourceDialog')){const r=event.target.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)event.target.close();}});
-    initInsights();initHistory();initCosts();renderShareChart();renderShareSelection();renderShareTable();renderSeries();renderHeatmap();renderLaunches();renderPrices();renderAudit();
-    const chartSizes=new ResizeObserver(entries=>entries.forEach(entry=>readableSvg(entry.target)));
-    document.querySelectorAll('svg[viewBox]').forEach(svg=>chartSizes.observe(svg));
-    readableCharts();
-    if(location.hash)requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView({behavior:'instant',block:'start'}));
-    if(!reducedMotion){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('scroll-reveal');observer.unobserve(entry.target);}}),{threshold:.06});document.querySelectorAll('.section-heading').forEach(el=>observer.observe(el));}
+    initInsights();
+    renderRace(periods()[state.index]);
+    const chartSizes = 'ResizeObserver' in window
+      ? new ResizeObserver(entries=>entries.forEach(entry=>readableSvg(entry.target)))
+      : null;
+    deferSections({
+      history: initHistory,
+      competition() {
+        shareReady = true;
+        $('shareLegend').innerHTML=data.brands.map(b=>`<button class="brand-chip" type="button" data-brand="${esc(b.id)}" aria-pressed="false" style="--brand:${b.color}"><i></i><span>${esc(b.id)}</span></button>`).join('');
+        const details = $('shareTable').closest('details');
+        details.addEventListener('toggle',() => {if(details.open)renderShareTable();});
+        if(details.open)renderShareTable();
+        renderShareChart();
+        renderShareSelection();
+      },
+      flagships: renderSeries,
+      models() {
+        $('rankBrand').innerHTML+=[...new Set(data.ranking.models.map(m=>m.brand))].sort().map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
+        renderHeatmap();
+      },
+      launches: renderLaunches,
+      'storage-cost': initCosts,
+      prices() {
+        $('priceModel').innerHTML+=[...new Set(data.prices.map(p=>p.model))].map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+        renderPrices();
+      },
+      methodology: renderAudit
+    }, chartSizes);
+    window.addEventListener('beforeprint',renderShareTable);
+    document.documentElement.dataset.reportReady='true';
   }
   init().catch(error=>{console.error(error);$('insightGrid').innerHTML='';$('loadError').hidden=false;$('loadError').textContent='交互数据暂时无法加载，请刷新页面。若直接打开本地HTML，请通过本地预览地址查看；页面底部仍提供报告数据下载。';});
 })();

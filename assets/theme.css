@@ -1,41 +1,46 @@
 /* Shared editorial theme. Page layouts consume semantic tokens. */
 :root {
   color-scheme: light;
-  --site-bg: #f6f2ea;
-  --site-bg-deep: #efe8dc;
-  --site-panel: #fffdf8;
-  --site-raised: #efe8dc;
-  --site-line: #d9d0c1;
-  --site-line-strong: #1b1712;
-  --site-text: #16130f;
-  --site-muted: #5f584d;
-  --site-faint: #8b8275;
-  --site-accent: #245ce2;
-  --site-accent-hover: #1b4bd0;
-  --site-accent-light: #9db6f5;
+  --site-bg: #edf3f9;
+  --site-bg-deep: #e1ecf7;
+  --site-panel: #f9fcff;
+  --site-raised: #e9f1fa;
+  --site-line: #cbd9e9;
+  --site-line-strong: #91a6bf;
+  --site-text: #102039;
+  --site-muted: #425570;
+  --site-faint: #52657e;
+  --site-accent: #1847b5;
+  --site-accent-hover: #123990;
+  --site-accent-light: #aec8ff;
   --site-on-accent: #fff;
   --site-positive: #137668;
   --site-warning: #b24c36;
   --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --site-font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "STZhongsong", "Songti SC", "SimSun", Georgia, serif;
-  --site-font-heading: var(--site-font-serif);
+  --site-font-heading: var(--site-font);
   --site-font-mono: "SFMono-Regular", "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
   --site-chart-dram: #245ce2;
   --site-chart-nand: #137668;
   --site-chart-hbm: #8051b0;
-  --site-accent-soft: #e8edfa;
+  --site-accent-soft: #e2ecff;
   --site-font-min: 14px;
   --site-font-body: 16px;
   --site-font-line-height: 1.75;
-  --site-radius-card: 0px;
-  --site-radius-feature: 0px;
+  --site-radius-card: 18px;
+  --site-radius-feature: 26px;
+  --site-radius-control: 12px;
+  --site-radius-pill: 999px;
+  --site-elevation: 0 12px 32px var(--site-shadow);
+  --site-panel-frost: linear-gradient(160deg, #ffffff, var(--site-panel) 60%, var(--site-raised));
+  --site-hero-bg: radial-gradient(ellipse at 81% 6%, #d4e5ff 0, transparent 55%), linear-gradient(155deg, #f7fbff, var(--site-bg-deep));
   --site-content-width: 1280px;
   --site-header-height: 76px;
   --site-space-card: 24px;
   --site-motion-duration: .25s;
   --site-motion-ease: cubic-bezier(.2,.8,.2,1);
-  --site-display-font: var(--site-font-serif);
-  --site-chip-shadow: #16130f24;
+  --site-display-font: var(--site-font);
+  --site-chip-shadow: #10203924;
   --site-diagram-grid: #b5c2d833;
   --site-brand-apple: #617293;
   --site-brand-huawei: #bd343b;
@@ -51,8 +56,8 @@
   --site-mix-first: #245ce2;
   --site-mix-second: #668bec;
   --site-mix-third: #b6c9fb;
-  --site-shadow: #00000000;
-  --site-backdrop: #16130f66;
+  --site-shadow: #24466f19;
+  --site-backdrop: #10203988;
 }
 /* Tailwind's smallest text classes observe the same readability floor. */
 html .text-xs,
@@ -62,4 +67,23 @@ html [class~="text-[12px]"], html [class~="text-[13px]"] {
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --site-motion-duration: 0s; }
+}
+
+@media (max-width: 800px), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
+  :root {
+    --site-panel-frost: var(--site-panel);
+    --site-hero-bg: var(--site-raised);
+    --site-elevation: none;
+  }
+}
+@media print {
+  :root {
+    --site-bg: white;
+    --site-bg-deep: white;
+    --site-panel: white;
+    --site-raised: white;
+    --site-panel-frost: white;
+    --site-hero-bg: white;
+    --site-elevation: none;
+  }
 }

@@ -2,59 +2,44 @@
   'use strict';
 
   const lightbox = document.getElementById('lightbox');
-  const lightboxImage = document.getElementById('lightboxImage');
-  const lightboxClose = document.getElementById('lightboxClose');
+  const preview = document.getElementById('lightboxImage');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function openLightbox(src, alt) {
-    if (!lightbox || !lightboxImage) return;
-    lightboxImage.src = src;
-    lightboxImage.alt = alt || '';
-    lightbox.showModal();
-  }
+  document.querySelectorAll('[data-gallery]').forEach(track => {
+    const card = track.closest('.gallery-card');
+    const controls = card.querySelector('.gallery-buttons');
+    const slides = [...track.querySelectorAll('a')];
 
-  if (lightboxClose) lightboxClose.addEventListener('click', () => lightbox.close());
-  if (lightbox) lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
+    const move = direction => {
+      const current = slides.reduce((nearest, slide, index) => {
+        const distance = Math.abs(slide.offsetLeft - slides[0].offsetLeft - track.scrollLeft);
+        return distance < nearest.distance ? { index, distance } : nearest;
+      }, { index: 0, distance: Infinity });
+      const next = (current.index + direction + slides.length) % slides.length;
 
-  document.querySelectorAll('[data-carousel]').forEach(root => {
-    const track = root.querySelector('.carousel-track');
-    const slides = [...track.querySelectorAll('img')];
-    const dots = root.querySelector('[data-dots]');
-    const count = root.querySelector('[data-count]');
-    if (!slides.length || !dots || !count) return;
-
-    let index = 0;
-    const render = () => {
-      track.style.transform = `translateX(-${index * 100}%)`;
-      [...dots.children].forEach((dot, i) => {
-        dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+      track.scrollTo({
+        left: slides[next].offsetLeft - slides[0].offsetLeft,
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
       });
-      count.textContent = `${index + 1} / ${slides.length}`;
-    };
-    const go = step => {
-      index = (index + step + slides.length) % slides.length;
-      render();
     };
 
-    dots.replaceChildren();
-    slides.forEach((img, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `第 ${i + 1} 张`);
-      dot.addEventListener('click', () => { index = i; render(); });
-      dots.append(dot);
-      img.addEventListener('click', () => openLightbox(img.currentSrc || img.src, img.alt));
-    });
+    controls.hidden = false;
+    controls.querySelector('[data-prev]').addEventListener('click', () => move(-1));
+    controls.querySelector('[data-next]').addEventListener('click', () => move(1));
 
-    root.querySelector('[data-prev]').addEventListener('click', () => go(-1));
-    root.querySelector('[data-next]').addEventListener('click', () => go(1));
-    root.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') go(-1);
-      if (event.key === 'ArrowRight') go(1);
+    if (!lightbox?.showModal || !preview) return;
+    slides.forEach(slide => {
+      slide.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        preview.alt = slide.querySelector('img').alt;
+        preview.src = slide.href;
+        lightbox.showModal();
+      });
     });
-    render();
   });
 
-  document.querySelectorAll('.mobile-menu a').forEach(link => {
-    link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+  lightbox?.addEventListener('click', event => {
+    if (event.target === lightbox) lightbox.close();
   });
 })();

@@ -10,10 +10,10 @@
   let albumStep = 0, aiMode = 'inference', aiStep = 0, routeMode = 'dram', routeStep = 0, selectedCell = 2, powerOff = false;
   const pressed = (selector,value,key) => document.querySelectorAll(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(value))));
   const quarterNotes = [
-    ['需求与采购同时推高预期','AI与数据中心采购持续扩大，PC采购也超出供应端预期。DRAM与NAND全年首季的预测涨幅都处于高位。','Q1采用2月2日修订预测，传统DRAM与整体NAND分别统计。'],
-    ['消费需求转弱，采购成本仍高','供应商优先安排服务器等高价值产品。手机与电脑品牌可以买得更谨慎，但能获得的供货额度仍有限，价格压力并未同步消失。','Q2采用3月31日预测；价格变化基准为上一季度。'],
-    ['消费需求放缓，涨幅回落','手机和电脑端采购更谨慎，供应商调整价格策略。DRAM与NAND的预测涨幅较上半年显著降低，企业级应用仍支撑需求。','Q3采用7月3日预测；涨幅降低表示上升速度减缓。'],
-    ['服务器与消费端，走向不同节奏','服务器需求仍强，消费品牌靠库存缓冲。整体涨价趋势延续，企业级SSD是预计涨幅较Q3扩大的类别。','Q4采用9月30日预测；季度结算结果按后续同口径统计更新。']
+    ['数据中心和 PC 采购推高涨幅预期','数据中心继续扩大采购，PC 采购也超出供应端预期。传统 DRAM 的预测涨幅高于整体 NAND。','采用 2 月 2 日修订值。'],
+    ['服务器优先分配，消费端采购仍承压','供应商优先安排服务器等高价值产品。手机与电脑品牌采购更谨慎，可获得的供货额度仍有限。',''],
+    ['消费端采购放缓，预测涨幅回落','手机和电脑端采购更谨慎，供应商调整价格策略。企业级应用仍支撑需求。',''],
+    ['NAND 预测涨幅扩大，传统 DRAM 放缓','服务器需求仍强，消费品牌以库存缓冲成本。与第三季度发布时的预测相比，第四季度企业级 SSD 的预测涨幅扩大。','']
   ];
   const sourceAnchor = (id,label) => `<a class="source-link" href="${esc(sources[id].url)}" target="_blank" rel="noopener noreferrer">${esc(label||sources[id].label)} ↗</a>`;
   function showSource(id) {
@@ -37,7 +37,8 @@
     $('heroPower').setAttribute('aria-pressed',String(powerOff));
     $('heroPowerState').textContent=powerOff?'供电关闭':'供电恢复';
     $('heroDramState').textContent=powerOff?'工作数据已清空':'重新载入工作数据';
-    $('heroPowerReading').textContent=powerOff?'运行内存不保留原数据；闪存中的文件仍在。再次点击恢复供电。':'恢复供电后，应用可以从闪存重新载入工作数据，文件一直保留。';
+    $('heroPowerVerb').textContent=powerOff?'恢复供电':'模拟断电';
+    $('heroPowerReading').textContent=powerOff?'运行内存失去工作数据。闪存保留已保存的文件。':'供电恢复，应用可以重新加载文件。';
   }
   function renderPrices(rebuild = false) {
     if(rebuild || !$('pricePlot').children.length) $('pricePlot').innerHTML = '<div class="plot-axis" style="margin-top:26px"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>' + contracts.contracts.map((q,i)=>`<div class="price-row ${i===selectedQuarter?'is-selected':''}"><div class="quarter-label">${esc(q.quarter.slice(5))}<span>发布时预测</span></div><div class="range-tracks">${['dram','nand'].filter(k=>priceView==='both'||priceView===k).map(k=>`<div class="range-track" style="--series:var(--site-chart-${k})"><i class="range-stem" style="width:${q[k][0]}%"></i><span class="range-value" style="left:${Math.max(15,Math.min(84,(q[k][0]+q[k][1])/2))}%">+${range(q[k])}</span><button type="button" class="range-mark" data-range-source="${esc(q.source)}" data-quarter="${i}" aria-label="${q.quarter} ${k==='dram'?'传统DRAM':'整体NAND'} 预测上涨${range(q[k])}，查看来源"><i style="left:${q[k][0]}%;width:${q[k][1]-q[k][0]}%" aria-hidden="true"></i></button></div>`).join('')}</div></div>`).join('');
@@ -49,13 +50,14 @@
     $('quarterTitle').textContent = note[0];
     $('quarterNumbers').innerHTML = ['dram','nand'].map(k=>`<div style="--series:var(--site-chart-${k})"><strong>+${range(q[k])}</strong><span>${k==='dram'?'传统DRAM':'整体NAND'} · 环比预测</span></div>`).join('');
     $('quarterReading').textContent = note[1]; $('quarterScope').textContent = note[2]; $('quarterSource').href = s.url;
-    $('quarterExample').textContent = `读法示例：假设上一季度同口径采购价格为100元，按本季传统DRAM预测，将变为${100+q.dram[0]}–${100+q.dram[1]}元。100元仅是说明环比的假设基数。`;
+    $('quarterExample').textContent = `以 100 元为假设基数，按本季传统 DRAM 环比预测，采购价将升至 ${100+q.dram[0]}–${100+q.dram[1]} 元。`;
+    $('quarterScope').hidden = !note[2];
     document.querySelectorAll('[data-price-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.priceView===priceView)));
   }
   function renderMarket() {
     const s = data.statistics;
     $('marketRevenue').innerHTML = `${num(s.revenueBillionUSD*10)} <span>亿美元 / ${esc(s.period)}</span>`;
-    $('revenueReading').textContent=`${s.period}产业营收环比增长${num(s.revenueQoqPct)}%。`;
+    $('revenueReading').textContent=`TrendForce 统计，全球 DRAM 营收环比增长 ${num(s.revenueQoqPct)}%。`;
     $('supplierStack').innerHTML = s.shares.map(v=>`<span style="--series:var(--site-${v.color});width:${v.share}%" title="${esc(v.name)} ${v.share}%"></span>`).join('');
     $('supplierList').innerHTML = s.shares.map(v=>`<div><span style="--series:var(--site-${v.color})"><i aria-hidden="true"></i>${esc(v.name)}</span><strong>${v.share}%${v.basis?'（余项）':''}</strong></div>`).join('');
     const segmentLabels = ['服务器运行内存','手机运行内存','企业级固态硬盘','电脑SSD / 手机UFS'];
@@ -73,7 +75,7 @@
     $('dramChips').innerHTML = chips.map(v=>`<div class="chip ${a.memory.includes(v.id)?'is-active':''}"><strong>${v.id}</strong><span>${v.desc}${a.memory.includes(v.id)?' · 此场景采用':''}</span></div>`).join('');
     $('nandChips').innerHTML = [{id:'SSD',desc:'电脑 / 数据中心存储'},{id:'UFS',desc:'手机存储'}].map(v=>`<div class="chip ${a.storage.includes(v.id)?'is-active':''}"><strong>${v.id}</strong><span>${v.desc}${a.storage.includes(v.id)?' · 此场景采用':''}</span></div>`).join('');
     const reading = [
-      '电脑用DDR运行程序，用SSD保存系统和文件。增加SSD空间，不能替代不足的运行内存。',
+      '电脑用 DDR 运行程序，用 SSD 保存系统和文件。',
       '手机用LPDDR保存工作数据，用UFS保存应用和照片。12GB＋256GB，分别指这两个部分的容量。',
       '独立显卡常用GDDR服务GPU计算。图中展示显卡本身；整台电脑仍需要CPU内存和文件存储。',
       '在使用HBM的AI服务器中，CPU使用DDR，加速器使用HBM，SSD等存储保存数据与模型文件。其他加速器也可采用GDDR等内存方案。'
@@ -126,7 +128,7 @@
     const additional=memory*increase/100*pass/100;
     $('costMemoryLabel').textContent=`${num(memory)}元`; $('costIncreaseLabel').textContent=`${increase}%`; $('costPassLabel').textContent=`${pass}%`;
     $('costResult').innerHTML=`+${num(additional)} <span>元</span>`;
-    $('costPercent').textContent=`对应原售价的${num(additional/base*100)}%；假设售价为${num(base+additional)}元。`;
+    $('costPercent').textContent=`较原售价增加 ${num(additional/base*100)}%，情景售价为 ${num(base+additional)} 元。`;
     $('costComposition').innerHTML=`<div class="composition-track"><i style="width:${memory/base*100}%"></i></div><p class="site-note">原内存与闪存采购成本，占原售价${num(memory/base*100)}%。其余部分包含其他成本与利润等。</p>`;
     $('costFormula').textContent=`售价增加 = ${num(memory)}元 × ${increase}% × ${pass}% = ${num(additional)}元。`;
     $('costMemory').setAttribute('aria-valuetext',`${num(memory)}元`);$('costIncrease').setAttribute('aria-valuetext',`${increase}%`);$('costPass').setAttribute('aria-valuetext',`${pass}%`);
@@ -192,7 +194,7 @@
     const scenario=phone.scenario;
     $('costMemory').value=scenario.memoryCost; $('costIncrease').value=scenario.increase;
     $('costPass').value=scenario.passThrough; $('costBase').value=scenario.baselinePrice;
-    $('costScope').textContent=scenario.status+' 本工具假设其他成本、税费与定价条件不变；输入的是内存与闪存合计采购成本涨幅，并非直接套用某个合约价区间。';
+    $('costScope').textContent='输入涨幅适用于内存与闪存合计采购成本。情景假设其余成本、税费与定价条件固定。';
     renderCost();
     $('signalGrid').innerHTML=guide.signals.map((s,i)=>`<article class="site-card"><span class="signal-number">0${i+1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
     $('bandwidthFamily').innerHTML = data.bandwidth.map((b,i)=>`<option value="${i}">${esc(b.name)}</option>`).join('');

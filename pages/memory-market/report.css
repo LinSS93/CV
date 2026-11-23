@@ -92,7 +92,7 @@
 .status-message { padding: 15px; border: 1px solid var(--site-line); border-radius: 0; color: var(--site-warning); }
 .status-message:empty { display: none; }
 .source-dialog { max-width: 600px; width: calc(100% - 40px); background: var(--site-panel); color: var(--site-text); border: 1px solid var(--site-line-strong); border-radius: var(--site-radius-feature); padding: 30px; }
-.source-dialog::backdrop { background: var(--site-backdrop); backdrop-filter: blur(4px); }
+.source-dialog::backdrop { background: var(--site-backdrop); }
 .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
 .dialog-top button { border: 1px solid var(--site-line); border-radius: 0; padding: 8px 14px; background: var(--site-bg); color: var(--site-text); font-size: var(--site-font-min); }
 .source-dialog p { margin-bottom: 20px; }
@@ -314,7 +314,6 @@
   .resource { padding: 18px; }.album-scene,.ai-resources { gap: 24px; padding-inline: 12px; }.resource:not(:last-child)::after { right: -22px; }
 }
 @media(max-width:800px) {
-  .report-chrome nav { display: none; }.report-chrome { gap: 14px; }.report-chrome .site-icon-button { flex-shrink: 0; }
   .memory-hero { grid-template-columns: 1fr; padding-top: 38px; row-gap: 32px; }.memory-hero h1 { font-size: clamp(58px,10vw,76px); }.cover-deck br { display: none; }
   .cover-copy { max-width: 650px; }.hero-description { max-width: 44ch; }.hardware-stage { height: 430px; }.cover-lab-top { padding-top: 12px; }
   .hardware-label strong { font-size: 64px; }.hardware-board { height: 135px; }.cover-lab-bottom p { max-width: none; }
@@ -327,7 +326,6 @@
   .reader-card ol { grid-template-columns: 1fr; }.cover-deck { font-size: 22px; }
 }
 @media(max-width:520px) {
-  .site-reading-current { font-size: var(--site-font-min); }.report-chrome .site-identity small { display: none; }.report-chrome .site-identity { gap: 8px; }
   .memory-hero h1 { font-size: clamp(49px,13.7vw,68px); margin-block: 22px; }.cover-deck { font-size: 20px; }.cover-lab-top { flex-direction: column; gap: 4px; }
   .hardware-stage { height: 376px; }.hardware-module { width: 44%; }.dram-module { left: 15px; top: 32px; }.nand-module { right: 15px; bottom: 25px; }
   .hardware-label span { max-width: 15ch; min-height: 44px; line-height: 1.6; }.hardware-label strong { font-size: 45px; }.hardware-label small { font-size: var(--site-font-min); padding-left: 4px; }
@@ -374,3 +372,115 @@
 }
 @media(max-width:520px) { .related-card h3 { font-size: 24px; } .cover-points span { font-size: 26px; } }
 @media print { .cover-points { break-inside: avoid; } .related-research { padding-top: 30px; margin-top: 30px; } }
+
+.memory-report .memory-hero {
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  padding-block: clamp(38px, 6vw, 84px) 36px;
+  gap: 34px clamp(28px, 5vw, 72px);
+}
+.memory-report .memory-hero h1 {
+  margin-block: 22px;
+  font-size: clamp(44px, 6.3vw, 88px);
+  line-height: 1.12;
+  letter-spacing: -.065em;
+}
+.memory-report .memory-hero h1 em,
+.memory-report .cover-copy>.site-eyebrow,
+.memory-report .cover-lab-top .site-eyebrow { color: var(--site-accent); }
+.memory-report .hero-description { max-width: 37ch; font-size: 16px; }
+.memory-report .hero-actions { flex-wrap: wrap; gap: 12px 24px; margin-block: 24px 18px; }
+.memory-report .cover-lab {
+  border: 1px solid color-mix(in srgb, #fff 74%, var(--site-line));
+  border-radius: var(--site-radius-feature);
+  background: radial-gradient(ellipse at 100% 0%, #cbc9f780, transparent 65%), var(--site-panel-frost);
+  box-shadow: var(--site-elevation);
+  padding: clamp(18px, 3vw, 30px);
+}
+.memory-report .cover-lab-top { padding: 0; border: 0; }
+.memory-report #coverLabTitle { letter-spacing: 0; font-size: 20px; }
+.memory-report .hardware-stage { height: 340px; border-radius: var(--site-radius-card); background-color: #f6f8ff; }
+.memory-report .hardware-module { --series: #644db8; }
+.memory-report .nand-module { --series: #2456ba; }
+.memory-report .hardware-board { height: 96px; }
+.memory-report .hardware-label strong { font-size: clamp(38px, 4.2vw, 58px); }
+.memory-report .chip-face,
+.memory-report .chip-pins { border-radius: 8px; }
+.memory-report .chip-data i { border-radius: 3px; }
+.memory-report .cover-points { gap: 12px; border-top: 0; }
+.memory-report .cover-points li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px clamp(12px, 2vw, 24px);
+  background: var(--site-panel-frost);
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius-card);
+  color: var(--site-muted);
+  font-size: var(--site-font-min);
+}
+.memory-report .cover-points strong { color: var(--site-text); font-size: 16px; }
+.memory-report .reading-path { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.memory-report .reading-path a { justify-content: center; padding: 4px 8px; }
+.memory-report .section-heading h2 { margin-block: 0; font-size: clamp(26px, 3.15vw, 42px); }
+.memory-report .report-section { padding-top: clamp(36px, 5vw, 72px); }
+.memory-report .section-heading>p br { display: none; }
+.memory-report :is(.lesson-card,.route-card,.cost-lab,.resource,.hardware-stage,
+  .cost-output,.bandwidth-output,.density-output,.price-row.is-selected) { border-radius: var(--site-radius-card); }
+.memory-report .step-controls button,
+.memory-report .range-mark,
+.memory-report .cost-controls input[type="number"] { border-radius: var(--site-radius-control); }
+.memory-report .phone-samples { display: grid; border: 0; gap: 12px; }
+.memory-report .phone-sample.site-card,
+.memory-report .capacity-metaphor article,
+.memory-report .segment-card,
+.memory-report .signal-grid .site-card {
+  background: var(--site-panel-frost);
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-radius-card);
+  padding: clamp(16px, 2vw, 24px);
+}
+.memory-report .phone-sample .sample-sources { margin-top: 0; }
+.memory-report :is(.sample-bar,.sample-bar i,.range-mark i,.series-key i,.market-stack) { border-radius: var(--site-radius-pill); }
+.memory-report .resource { box-shadow: none; }
+.memory-report .resource.is-active {
+  border-color: color-mix(in srgb, var(--series) 66%, var(--site-line));
+  background: color-mix(in srgb, var(--series) 7%, var(--site-panel));
+  box-shadow: none;
+}
+.memory-report .resource-status { border-radius: var(--site-radius-pill); }
+.memory-report .price-row { padding-block: 12px; }
+.memory-report .plot-axis+.price-row { padding-top: 16px; }
+.memory-report .range-tracks { min-width: 0; }
+.memory-report .quarter-numbers { flex-wrap: wrap; gap: 10px 25px; }
+.memory-report .source-dialog { border-radius: var(--site-radius-feature); }
+@media(max-width:800px) {
+  .memory-report .memory-hero { grid-template-columns: minmax(0, 1fr); }
+  .memory-report .memory-hero h1 { font-size: clamp(42px, 9vw, 66px); }
+  .memory-report .reading-path { display: flex; flex-wrap: wrap; gap: 8px; }
+  .memory-report .reading-path a {
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius-control);
+    background: var(--site-panel);
+  }
+}
+@media(max-width:520px) {
+  .memory-report .hardware-stage { height: 290px; }
+  .memory-report .hardware-board { height: 70px; }
+  .memory-report .dram-module { left: 10px; top: 31px; }
+  .memory-report .nand-module { right: 10px; bottom: 16px; }
+  .memory-report .hardware-state { margin-top: 5px !important; }
+  .memory-report .chip-face,.memory-report .chip-pins { border-radius: 5px; }
+  .memory-report .chip-face { padding: 5px; }
+  .memory-report .cover-lab-bottom { flex-wrap: wrap; align-items: center; gap: 8px; }
+  .memory-report .price-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .memory-report .plot-axis { margin-left: 0; }
+  .memory-report .quarter-label { display: flex; gap: 12px; }
+  .memory-report .range-value { font-size: var(--site-font-min); }
+}
+@media print {
+  .memory-report .memory-hero h1 { font-size: 38px; }
+  .memory-report .cover-lab { box-shadow: none; }
+}

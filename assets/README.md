@@ -1,17 +1,25 @@
 # 全站视觉系统
 
-已确定的方向：B-lite（浅色编辑风的精修版）。暖纸底、近黑文字、宋体标题、系统无衬线正文、方角、发丝线与单一蓝强调。正文 16px，注释与图表最小 14px。
+以浅雾冰蓝为底，使用近黑系统无衬线中文和深钴蓝主操作。卡片通过浅色渐变、细边线和轻投影形成层次。正文基准 16px，注释、表头和图表标签至少 14px。
 
-视觉契约与标本见 `design/b-lite-spec.md`、`design/b-lite-styleguide.html`；方向稿见 `design/b-lite-preview.html`。`theme.css` 新增 `--site-bg-deep`、`--site-accent-light`、`--site-font-mono` 等 B-lite token。
+| 文件 | 职责 |
+| --- | --- |
+| `theme.css` | 颜色、字体、圆角、尺寸、表面与动效令牌 |
+| `site.css` | 全站页头、身份标记、导航、卡片、按钮、分段控件、表格、页脚与焦点 |
+| `editorial.css` | 阅读目录、进度、对话框、图注、入场规则与打印 |
+| `reveal.js` | 为 `[data-reveal]` 提供一次性轻入场，内容默认可见 |
+| `reading.js` | 两篇报告共用的目录、滚动进度、跳转聚焦与打印展开 |
+| `home.css` / `home.js` | 首页专用布局、轮播、灯箱与移动菜单 |
+| `icons.svg` | 内联 Material Symbols 图标源，采用 Apache 2.0 许可 |
+| `data/memory-contracts.json` | 两篇报告共同读取的季度存储合约价预测 |
 
-## 文件职责
+## 组件与回退
 
-- `theme.css` 管理颜色、字体、字号下限、圆角、宽度与运动变量。替换主题时优先修改这个文件。
-- `site.css` 管理统一导航、身份标记、卡片、按钮、分段选择器、表格、脚注与移动端规则。
-- `home.css` 管理静态首页的 B-lite 布局；`home.js` 管理轮播、灯箱与移动菜单；`icons.svg` 是内联图标源。
-- 各页面的样式文件管理自身布局和图表形态，消费共享变量。数据、正文和视觉主题分别维护。
-- `data/memory-contracts.json` 是存储合约价季度预测的唯一入口，手机与存储报告共同读取。
+- 页面依序加载 `theme.css`、`site.css`、`editorial.css` 与页面专用 CSS。优先复用 `.site-header`、`.site-identity`、`.site-mark`、`.site-button`、`.site-icon-button` 和 `.site-dialog`。
+- 普通卡、重点卡和控件的圆角分别使用 `--site-radius-card`、`--site-radius-feature`、`--site-radius-control`。使用 `--site-panel-frost`、`--site-elevation` 和 `--site-hero-bg` 以继承纯色回退。
+- 页头实底为默认值。支持 `backdrop-filter` 的细指针桌面设备可启用 8px 模糊。800px 及以下、减少动态或降低透明度的模式使用实色表面。
+- 入场适用于独立标题、小型卡片等局部内容。减少动态、节省流量、低规格设备或缺少观察器时直接显示。初始锚点、键盘焦点和打印也保持可见。
+- 数据图形沿用主题中品牌、类别及区间语义色。切换主题时核对图表标签对比度、缩放、图例和预测属性。
+- 桌面与 390px、768px 布局都要检查标题折行、页面横向溢出、锚点、键盘焦点、移动目录和来源弹窗。打印预览核对折叠正文、表格和来源。
 
-首页与两篇报告均已接入同一个浅色主题及共享组件。手机报告已移除临时深色配置。不同内容保留各自布局，不再单独设立页面主题。
-
-调整主题时检查：桌面与390px/768px移动布局、14px字体下限、图表文字的实际缩放、键盘焦点与来源弹窗。品牌颜色不能随主题切换任意换位；预测与统计属性不能通过配色隐藏。
+[历史 B-lite 方向稿与规范](../design/b-lite-spec.md)
