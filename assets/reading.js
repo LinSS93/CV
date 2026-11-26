@@ -3,6 +3,7 @@
   'use strict';
   const main = document.querySelector('main');
   const dialog = document.getElementById('readingDialog');
+  const openButton = document.getElementById('readingOpen');
   const current = document.getElementById('readingCurrent');
   const nav = document.getElementById('readingNav');
   if (!main || !dialog || !current || !nav) return;
@@ -11,7 +12,6 @@
   const meter = document.querySelector('.site-reading-meter');
   const label = document.querySelector('[data-reading-label]')?.dataset.readingLabel || current.textContent;
   const chapterSelector = '[id][data-reading-title]';
-  const headerLinks = [...document.querySelectorAll('.report-chrome nav a[href^="#"]')];
   let chapters = [];
   let positions = [];
   let maxScroll = 0;
@@ -71,10 +71,6 @@
     currentChapter?.link.removeAttribute('aria-current');
     active?.link.setAttribute('aria-current', 'location');
     current.textContent = active?.label ?? label;
-    for (const link of headerLinks) {
-      if (link.hash === active?.link.hash) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
     currentChapter = active;
   }
 
@@ -112,7 +108,10 @@
     }).observe(main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['id', 'data-reading-title', 'hidden', 'open', 'class', 'style'] });
   }
 
-  document.getElementById('readingOpen')?.addEventListener('click', () => dialog.showModal());
+  if (openButton && typeof dialog.showModal === 'function') {
+    openButton.addEventListener('click', () => dialog.showModal());
+    openButton.hidden = false;
+  }
   document.getElementById('readingClose')?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

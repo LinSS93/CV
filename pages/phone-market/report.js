@@ -69,7 +69,7 @@
   }
   function renderShareChart() {
     const ps = periods(), svg = $('shareChart');
-    const left=44, right=995, top=22, bottom=325;
+    const left=44, right=978, top=22, bottom=325;
     const x = i => left + i * (right-left)/(ps.length-1);
     let markup = '<title>品牌份额与竞争名次，2026年统计期</title>';
     if (state.view === 'share') {
@@ -84,7 +84,7 @@
         const last = ps.at(-1);
         const val = b.id==='其他'?last.others:last.values[b.id];
         const middle = y((baseline.at(-1)+lower.at(-1))/2);
-        markup += `<text x="1007" y="${middle+4}" fill="${b.color}" style="font-size:14px">${esc(b.id)} ${num(val)}%</text>`;
+        markup += `<text x="988" y="${middle+4}" fill="${b.color}" style="font-size:14px">${esc(b.id)} ${num(val)}%</text>`;
       });
       [0,25,50,75,100].forEach(v => markup += `<line x1="${left}" x2="${right}" y1="${y(v)}" y2="${y(v)}" stroke="${themeValue('bg')}" stroke-opacity=".25"/><text class="axis-label" x="4" y="${y(v)+4}">${v}%</text>`);
     } else {
@@ -98,7 +98,7 @@
         // C1: Equal shares stay tied. C3: Offset their labels for legibility.
         const same = data.brands.filter(o=>rank(ps.at(-1),o.id)===rank(ps.at(-1),b.id));
         const offset = same.length>1 ? (same.indexOf(b)-(same.length-1)/2)*17 : 0;
-        markup += `<text x="1008" y="${y(rank(ps.at(-1),b.id))+4+offset}">${esc(b.id)}</text>`;
+        markup += `<text x="988" y="${y(rank(ps.at(-1),b.id))+4+offset}">${esc(b.id)}</text>`;
       });
     }
     ps.forEach((p,i) => {
@@ -136,7 +136,7 @@
     $('shareSource').href=sourceURL(p.records['苹果'].source);
     document.querySelectorAll('.brand-chip').forEach(el=>el.querySelector('span').textContent=`${el.dataset.brand} ${num(p.values[el.dataset.brand])}%`);
     const cursor=$('shareCursor');
-    if(cursor){const x=44+state.index*951/(ps.length-1);cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);}
+    if(cursor){const x=44+state.index*934/(ps.length-1);cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);}
     $('subbrands').innerHTML = data.brands.filter(b=>b.children.length).flatMap(b=>b.children.map(child=>{
       const within=p.values[child]/p.values[b.id]*100;
       return `<div class="subbrand-line"><div><span>${esc(b.id)} / ${esc(child)}</span><span>市场 ${num(p.values[child])}% · 母品牌内 ${num(within)}%</span></div><div class="subbrand-track"><div class="subbrand-fill" style="--brand:${b.color};width:${within}%"></div></div></div>`;
@@ -223,7 +223,7 @@
     $('heatmap').innerHTML=html+'</div>';
   }
   function renderLaunches() {
-    $('launchGrid').innerHTML=data.launch.map(p=>`<article class="launch-card"><p class="eyebrow" style="color:${colors[p.brand]}">${esc(p.brand)} / SELL OUT</p><h3>${esc(p.model)}</h3><p class="launch-scope">${esc(p.scope)}</p>${p.observations.map(o=>`<div class="launch-observation"><a href="${esc(sourceURL(o.source))}" target="_blank" rel="noopener noreferrer">${esc(o.window)} ↗</a><strong>${num(o.value,2)}<span>万台 · ${o.bound==='near'?'接近':'约'}</span></strong></div>`).join('')}</article>`).join('');
+    $('launchGrid').innerHTML=data.launch.map(p=>`<article class="launch-card"><p class="eyebrow" style="color:${colors[p.brand]}">${esc(p.brand)} · 终端首销</p><h3>${esc(p.model)}</h3><p class="launch-scope">${esc(p.scope)}</p>${p.observations.map(o=>`<div class="launch-observation"><a href="${esc(sourceURL(o.source))}" target="_blank" rel="noopener noreferrer">${esc(o.window)} ↗</a><strong>${num(o.value,2)}<span>万台 · ${o.bound==='near'?'接近':'约'}</span></strong></div>`).join('')}</article>`).join('');
     $('mixCharts').innerHTML=data.mixes.map(m=>`<div class="mix-item"><p><span>${esc(m.label)}</span>${sourceAnchor(m.source,m.window+' ↗')}</p><div class="mix-strip">${m.parts.map((p,i)=>`<div class="mix-part" style="width:${p.share}%;background:${themeValue(['mix-first','mix-second','mix-third'][i])}" aria-label="${esc(p.model)} ${num(p.share)}%"></div>`).join('')}</div><div class="mix-labels">${m.parts.map((p,i)=>`<span><i style="--mix-color:${themeValue(['mix-first','mix-second','mix-third'][i])}"></i>${esc(p.model)} · ${num(p.share)}%</span>`).join('')}</div></div>`).join('');
     $('comparisonCharts').innerHTML=data.comparisons.map(c=>`<div class="comparison-item"><p class="comparison-label">${esc(c.label)} · ${esc(c.window)}</p><p class="comparison-baseline"><span>基准：${esc(c.baseline)}</span>${sourceAnchor(c.source)}</p><div class="comparison-bar" role="img" aria-label="${esc(c.label)}约为${esc(c.baseline)}的${c.ratio}%" style="--brand:${c.label.startsWith('iPhone')?colors['苹果']:colors['荣耀']}"><div style="width:${c.ratio/150*100}%"></div></div><p class="comparison-value">约 ${c.ratio}% · 对应增幅 ${signed(c.ratio-100)}%</p></div>`).join('');
   }
@@ -360,7 +360,7 @@
   }
   function deferSections(renderers, chartSizes) {
     // C3: Build each off-screen section once, then hydrate any remaining sections for print.
-    const pending = new Map(Object.entries(renderers).map(([id, render]) => [$(id), render]));
+    const pending = new Map(Object.entries(renderers).map(([id, render]) => [$(id), render]).filter(([el]) => Boolean(el)));
     const observer = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
           entries.filter(entry => entry.isIntersecting).forEach(entry => renderSection(entry.target));
@@ -377,11 +377,15 @@
         readableSvg(svg);
       });
     }
-    // C5: Render the linked section before aligning it to the viewport.
+    // C5: Render the linked section and all sections above it so scroll position never shifts.
     function renderAnchor() {
       const target = $(location.hash.slice(1));
       if(!target)return;
-      renderSection(target.closest('.report-section'));
+      const targetSection = target.closest('.report-section');
+      for (const [section] of [...pending]) {
+        renderSection(section);
+        if (section === targetSection) break;
+      }
       requestAnimationFrame(() => target.scrollIntoView({behavior:'instant',block:'start'}));
     }
     const renderAll = () => pending.forEach((render, section) => renderSection(section));

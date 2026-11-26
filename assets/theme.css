@@ -11,12 +11,10 @@
   --site-faint: #52657e;
   --site-accent: #1847b5;
   --site-accent-hover: #123990;
-  --site-accent-light: #aec8ff;
   --site-on-accent: #fff;
   --site-positive: #137668;
   --site-warning: #b24c36;
   --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --site-font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "STZhongsong", "Songti SC", "SimSun", Georgia, serif;
   --site-font-heading: var(--site-font);
   --site-font-mono: "SFMono-Regular", "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
   --site-chart-dram: #245ce2;
@@ -30,9 +28,9 @@
   --site-radius-feature: 26px;
   --site-radius-control: 12px;
   --site-radius-pill: 999px;
-  --site-elevation: 0 12px 32px var(--site-shadow);
-  --site-panel-frost: linear-gradient(160deg, #ffffff, var(--site-panel) 60%, var(--site-raised));
-  --site-hero-bg: radial-gradient(ellipse at 81% 6%, #d4e5ff 0, transparent 55%), linear-gradient(155deg, #f7fbff, var(--site-bg-deep));
+  --site-elevation: 0 18px 42px -18px var(--site-shadow), 0 1px 0 #ffffffcc inset;
+  --site-panel-frost: linear-gradient(160deg, #ffffff, var(--site-panel) 58%, var(--site-raised));
+  --site-hero-glow: radial-gradient(ellipse 68% 58% at 86% 6%, #4a82ff26, transparent 70%), radial-gradient(ellipse 52% 48% at 10% 0%, #38bdf81c, transparent 66%);
   --site-content-width: 1280px;
   --site-header-height: 76px;
   --site-space-card: 24px;
@@ -66,7 +64,6 @@
 @media (max-width: 800px), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
   :root {
     --site-panel-frost: var(--site-panel);
-    --site-hero-bg: var(--site-raised);
     --site-elevation: none;
   }
 }
@@ -77,7 +74,6 @@
     --site-panel: white;
     --site-raised: white;
     --site-panel-frost: white;
-    --site-hero-bg: white;
     --site-elevation: none;
   }
 }

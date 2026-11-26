@@ -1,0 +1,6 @@
+# Temporary exports and local caches
+.trae-html-share-packages/
+.screenshots/
+.vite/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="林成哲的咖啡店经营分析报告。开店前比较成都 8 个商圈与铺位，开店后用经营日报将出品损耗率从 6.6% 降至 2.7%，并以脱敏指数、占比与倍率复盘 24 个月经营台账与资金周转。">
+  <meta name="theme-color" content="#f6f3ef">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="从经营日报到备料决策：咖啡店经营分析 · 林成哲">
+  <meta property="og:description" content="开店前选址测算、开店后用日报把出品损耗率从 6.6% 降至 2.7%，以及 24 个月脱敏经营台账与资金周转复盘。">
+  <title>从经营日报到备料决策 · 林成哲</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/editorial.css">
+  <link rel="stylesheet" href="coffee-operations/report.css">
+  <script defer src="../assets/reading.js"></script>
+  <script defer src="../assets/reveal.js"></script>
+  <script defer src="coffee-operations/report.js"></script>
+</head>
+<body class="coffee-report">
+  <a class="skip-link" href="#main">跳到报告正文</a>
+  <header class="site-header">
+    <a class="site-identity" href="../index.html" aria-label="林成哲的简历"><span class="site-identity-name">林成哲的简历</span></a>
+    <nav class="site-nav" aria-label="网站导航">
+      <a href="../index.html">首页</a><a href="../index.html#skills">工具</a><a href="../index.html#work">履历</a><a href="../index.html#portfolio" aria-current="page">作品</a>
+    </nav>
+    <div class="site-header-tools">
+      <span id="readingCurrent" class="site-reading-current">咖啡店经营分析</span>
+      <button type="button" id="readingOpen" class="site-icon-button" aria-label="打开报告目录" aria-haspopup="dialog" aria-controls="readingDialog" hidden>目录</button>
+    </div>
+    <div class="site-reading-meter" aria-hidden="true"><i></i></div>
+  </header>
+  <main id="main" data-reading-label="咖啡店经营分析">
+    <noscript><nav class="site-container report-shortcuts" aria-label="报告章节"><a href="#preopening">开店前调研</a><a href="#decision">实际经营过程</a><a href="#model">流水指数与盈余率</a><a href="#products">主推与渠道</a><a href="#cases">定价与甜品决策</a><a href="#capital">启动资金测算</a></nav></noscript>
+
+    <section class="coffee-cover site-container" aria-labelledby="report-title">
+      <div class="coffee-cover-copy">
+        <p class="coffee-kicker">经营分析案例 · 2024.10—2026.09 · 经营金额已脱敏</p>
+        <h1 id="report-title">从经营日报<br>到<em>备料决策</em></h1>
+        <p class="coffee-deck">开店前，用商圈铺位挂牌、客群与租金试算筛选落点；开店后，把单品销量、分时客流、成本和库存放进同一张日报，用它调整主推与备料，并通过阶梯定价、外卖菜单边界与甜品轻资产外包守住盈余，以指数、占比和倍率复盘 24 个月经营表现。</p>
+        <p class="coffee-role">林成哲 · 门店合伙人与经营者 · 资料核对截至 <time datetime="2026-11-27">2026.11.27</time></p>
+        <nav class="coffee-cover-links" aria-label="报告快捷入口">
+          <a class="site-button" href="#cases">看定价与甜品外包决策 <span aria-hidden="true">↘</span></a>
+          <a class="coffee-text-link" href="#model">看 24 个月走势与盈余率 ↓</a>
+        </nav>
+      </div>
+      <figure class="coffee-cover-figure site-bare-figure">
+        <img src="../images/50.webp" width="1200" height="1600" alt="门店出品实拍：手冲咖啡、分享壶和白色咖啡杯">
+        <figcaption>门店手冲咖啡 · 出品实拍</figcaption>
+      </figure>
+      <!-- C10: Desensitized operating highlights using ratios and multiples. -->
+      <dl class="coffee-stats" aria-label="门店经营摘要（脱敏口径）">
+        <div><dt>出品损耗率 · 降幅 59.1%</dt><dd>6.6% <span>降至</span> 2.7%</dd></div>
+        <div><dt>24 个月累计盈余率 · 已扣折旧</dt><dd>14.0<span>%</span></dd></div>
+        <div><dt>峰值相对淡季流水倍率</dt><dd>2.24<span>×</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="coffee-section site-container" id="preopening" data-reading-title="开店前调研" aria-labelledby="preopening-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">开店前 · 成都选址（公开市场挂牌行情）</p>
+        <h2 id="preopening-title">从商圈比较到铺位筛选</h2>
+        <p>先按「早咖夜酒」的经营方式筛出候选商圈，再下钻到具体铺位，把公开挂牌单价、面积总租、客群结构和夜间业态放在同一张表里比较，最后带入开业投入与日常盈亏试算。</p>
+      </div>
+      <div class="coffee-decision-grid">
+        <ol class="coffee-process" aria-label="开店前调研方法">
+          <li><div><h3>统一单价，再回看总租压力</h3><p>记录候选铺位的挂牌面积与月租，统一折算为每平方米月租便于横向比较，同时回看每月固定总支出。例如太古里周边样本单价 115 元/㎡/月，但面积达 200㎡，月租总额仍为 2.3 万元，对初创门店现金流压力偏高。</p></div></li>
+          <li><div><h3>核对客群与「早咖夜酒」的匹配度</h3><p>春熙路客流大但参考月租高达 3.3 万元；九眼桥夜间业态成熟、竞争也更激烈；玉林和望平街进入备选，最终落点天仙桥北路——周边挂牌单价仅约为春熙路样本的 1/5（约 17%–20%），同时具备稳定的夜间消费氛围。</p></div></li>
+          <li><div><h3>把选址条件带进盈亏试算</h3><p>按白天咖啡、晚上酒吧共用一处空间的模式，拆分开业一次性投入、共用成本分摊和月度支出，测算不同客单价、杯量与外卖占比下的盈亏平衡线。</p></div></li>
+        </ol>
+        <figure class="coffee-chart-card site-bare-figure">
+          <figcaption>候选铺位挂牌租金对照</figcaption>
+          <p class="coffee-note">2023—2024 年公开挂牌选址对比表 · 元 / ㎡ / 月（按单价从高到低排列）</p>
+          <ul class="coffee-hbars coffee-location-bars">
+            <li><span>春熙路</span><i style="--bar:100%" aria-hidden="true"></i><strong>367</strong></li>
+            <li><span>九眼桥</span><i style="--bar:43.60%" aria-hidden="true"></i><strong>160</strong></li>
+            <li><span>建设巷</span><i style="--bar:39.51%" aria-hidden="true"></i><strong>145</strong></li>
+            <li><span>玉林</span><i style="--bar:34.88%" aria-hidden="true"></i><strong>128</strong></li>
+            <li><span>东郊记忆</span><i style="--bar:33.79%" aria-hidden="true"></i><strong>124</strong></li>
+            <li><span>太古里周边</span><i style="--bar:31.34%" aria-hidden="true"></i><strong>115</strong></li>
+            <li><span>望平街</span><i style="--bar:27.25%" aria-hidden="true"></i><strong>100</strong></li>
+            <li><span>天仙桥一带</span><i style="--bar:20.44%" aria-hidden="true"></i><strong>62.5–75</strong></li>
+          </ul>
+          <p class="coffee-note">每条代表公开选址对比表中的参考铺位。天仙桥一栏为周边两个参考铺位区间，条长按上限绘制；后续咖啡业务台账按酒吧承担房租核算。</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="coffee-section site-container" id="decision" data-reading-title="实际经营过程" aria-labelledby="decision-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">实际经营 · 日报驱动降损</p>
+        <h2 id="decision-title">先找出成本从哪里漏掉</h2>
+        <p>开业初期损耗偏高，不仅来自赠饮与重做，更来自备料不准——备多了导致鲜奶等短保原料报废，备少了又不得不临时高价补采。要把损耗压下来，必须回到单品销量和分时客流里找规律。</p>
+      </div>
+      <div class="coffee-decision-grid">
+        <ol class="coffee-process" aria-label="经营优化过程">
+          <li><div><h3>搭日报：把卖什么、何时卖、剩多少放进一张表</h3><p>搭建门店日常经营报表，持续记录营收、畅销单品排名、各时段客流占比、原料成本和日末库存，让前端销售与后端备料对齐同一份数据。</p></div></li>
+          <li><div><h3>调动作：围绕核心单品与高峰时段定主推和备料</h3><p>依据单品动销和分时客流调整菜单主推与展陈，再结合短保物料周转安排采购与备料，减少牛奶、燕麦奶等核心物料缺货引发的临时高价采购。</p></div></li>
+          <li><div><h3>做复盘：在稳住出品规模的前提下检验降损成效</h3><p>开业初期出品损耗率为 6.6%，经营后期压降至 2.7%，相对降幅达 59.1%；同时联动跟踪营收走势与日均出品规模，确认降损并非靠压缩供应换来。</p></div></li>
+        </ol>
+        <figure class="coffee-chart-card site-bare-figure">
+          <figcaption>出品损耗率前后对照</figcaption>
+          <p class="coffee-number">下降 3.9 个百分点</p>
+          <div class="coffee-loss-chart">
+            <div><span>开业初期</span><i style="--bar:82.5%" aria-hidden="true"></i><strong>6.6%</strong></div>
+            <div><span>经营后期</span><i style="--bar:33.75%" aria-hidden="true"></i><strong>2.7%</strong></div>
+          </div>
+          <p class="coffee-note">来自门店经营摘要，两条按相同的 0–8% 尺度绘制，代表开业初期与经营后期两个实测端点（相对降幅 59.1%）。</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="coffee-section site-container" id="model" data-reading-title="流水指数与盈余率" aria-labelledby="model-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">实际经营 · 24 个月台账（脱敏指数与比率）</p>
+        <h2 id="model-title">流水波动、平台扣费与盈余率分开看</h2>
+        <p>为保护门店经营隐私，本节隐去具体人民币金额，全部基于经确认的 24 个月真实台账折算为相对指标：以「24 个月月均流水 = 100（1.00×）」衡量规模波动，以「经营盈余 ÷ 台账收入」衡量当月盈利效率。</p>
+      </div>
+      <dl class="coffee-stats coffee-model-totals" aria-label="24 个月经营结构摘要">
+        <div><dt>累计经营盈余率 · 台账收入口径</dt><dd>14.0<span>%</span></dd></div>
+        <div><dt>全周期外卖平台扣费占总流水</dt><dd>4.6<span>%</span></dd></div>
+        <div><dt>稳态期月流水水平（2026.05—09）</dt><dd>1.17–1.25<span>×</span></dd></div>
+      </dl>
+      <div class="coffee-chart-card coffee-month-card" id="coffee-months" hidden>
+        <div class="coffee-chart-heading">
+          <div><h3>24 个月走势（点击柱条查看当月指标）</h3><p class="coffee-note">2024.10—2026.09 · 流水指数（月均 = 100） / 经营盈余率（%）</p></div>
+          <div class="site-segmented" aria-label="图表指标">
+            <button type="button" data-coffee-metric="index" aria-pressed="true">流水指数</button>
+            <button type="button" data-coffee-metric="margin" aria-pressed="false">经营盈余率</button>
+          </div>
+        </div>
+        <p class="coffee-note" id="coffee-axis"></p>
+        <div class="coffee-month-plot" id="coffee-bars" role="group" aria-label="24 个月经营走势柱状图"></div>
+        <div class="coffee-ticks" aria-hidden="true"><span>2024.10</span><span>2025.04</span><span>2025.10</span><span>2026.04</span><span>2026.09</span></div>
+        <div class="coffee-month-detail">
+          <label for="coffee-month-select">查看月份 <select id="coffee-month-select"></select></label>
+          <output id="coffee-month-detail" aria-live="polite"></output>
+        </div>
+      </div>
+      <noscript><p class="coffee-note">2024.10—2026.09 共 24 个月累计经营盈余率 14.0%（已扣折旧），全周期外卖平台扣费占总流水 4.6%，流水低谷 0.66×、峰值 1.48×（峰谷比 2.24×）。启用 JavaScript 可交互查看逐月走势与明细。</p></noscript>
+      <p>从节奏看，开业首月（2024 年 10 月）流水达到全周期月均的 <strong>1.10×</strong>（指数 110.4），盈余率 23.7%；11 月至次年 2 月进入冬季淡季，流水回落至月均的 <strong>0.66×—0.72×</strong>，连续四个月小幅账面亏损（月盈余率介于 −0.1% 至 −7.6%，四个月合计盈余率 −4.3%）。2025 年 2 月切入外卖渠道，3 月盈余率转正（+1.8%），4 月外卖流水环比放大至上月的 <strong>1.85×</strong>（+84.6%，扣费后实收留存率 80.8%）；10 月冲至单月峰值（<strong>1.48×</strong> 月均、冬季低谷的 <strong>2.24×</strong>，当月盈余率 33.1%），2026 年 5—9 月稳定在月均的 <strong>1.17×—1.25×</strong>（月盈余率 20.8%—23.4%）。</p>
+      <p class="coffee-note">口径说明：原始逐月数据来自经营者确认的 Excel 台账，24 个月累计经营盈余已达到开业一次性投入的 <strong>1.57 倍</strong>（已扣折旧）。按合作约定，台账中咖啡业务分摊租金为零，店主顶班工时未另计薪。</p>
+      <details class="coffee-details">
+        <summary>查看 24 个月脱敏经营指标明细（2024.10—2026.09）</summary>
+        <div class="site-table-wrap">
+          <table class="site-table" id="coffee-ledger-table"></table>
+        </div>
+      </details>
+    </section>
+
+    <section class="coffee-section site-container" id="products" data-reading-title="主推与渠道拆解" aria-labelledby="products-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">经营台账与品类核算 · 2026 年 6 月（结构占比）</p>
+        <h2 id="products-title">主推看毛利占比，外卖看扣费后留存率</h2>
+        <p>以经营进入稳态的 2026 年 6 月台账为例：品类毛利结构决定哪些单品和原料必须优先保供，渠道扣费结构则决定了外卖增量真正能留存多少毛利。</p>
+      </div>
+      <div class="coffee-pair">
+        <figure class="coffee-chart-card site-bare-figure">
+          <figcaption>按品类看核算毛利占比</figcaption>
+          <p class="coffee-note">已扣物料与包材，尚未扣除平台佣金和配送费（六大品类合计 = 100%）。</p>
+          <ul class="coffee-hbars">
+            <li><span>美式</span><i style="--bar:100%" aria-hidden="true"></i><strong>46.1%</strong></li>
+            <li><span>拿铁</span><i style="--bar:66.36%" aria-hidden="true"></i><strong>30.6%</strong></li>
+            <li><span>奶盖</span><i style="--bar:24.22%" aria-hidden="true"></i><strong>11.2%</strong></li>
+            <li><span>冬瓜茶</span><i style="--bar:12.58%" aria-hidden="true"></i><strong>5.8%</strong></li>
+            <li><span>手冲</span><i style="--bar:10.31%" aria-hidden="true"></i><strong>4.8%</strong></li>
+            <li><span>甜品</span><i style="--bar:3.31%" aria-hidden="true"></i><strong>1.5%</strong></li>
+          </ul>
+          <p>美式与拿铁合计贡献 <strong>76.7%</strong> 的品类毛利（前者是甜品的 30 倍以上），是日常备料与不断货管理的最高优先级；特调与手冲承担差异化复购与客单拉升。</p>
+        </figure>
+        <figure class="coffee-chart-card site-bare-figure">
+          <figcaption>每 100% 外卖流水怎样进入台账</figcaption>
+          <p class="coffee-note">2026 年 6 月外卖渠道合计 · 当月外卖占全店总流水 31.7%</p>
+          <dl class="coffee-bridge">
+            <div><dt>外卖流水（扣费前）</dt><dd>100.0%</dd></div>
+            <div><dt>扣平台佣金</dt><dd>−6.6%</dd></div>
+            <div><dt>扣配送服务费</dt><dd>−13.8%</dd></div>
+            <div><dt>外卖净收入留存率（入台账）</dt><dd>79.6%</dd></div>
+          </dl>
+          <p>佣金和配送合计吃掉 <strong>20.4%</strong> 的外卖流水。只有把平台费与外卖专属包材、物料一起扣除后，才能真实评估外卖对固定成本的贡献。</p>
+        </figure>
+      </div>
+      <div class="coffee-photo-strip" aria-label="门店核心出品实拍">
+        <figure class="site-bare-figure">
+          <img src="../images/51.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="门店出品实拍：冰拿铁">
+          <figcaption>冰拿铁 · 拿铁与美式贡献 76.7% 品类毛利</figcaption>
+        </figure>
+        <figure class="site-bare-figure">
+          <img src="../images/53.webp" width="1800" height="1350" loading="lazy" decoding="async" alt="门店出品实拍：蓝杯奶咖配苹果片">
+          <figcaption>热奶咖 · 堂食高频复购与稳定出品</figcaption>
+        </figure>
+        <figure class="site-bare-figure">
+          <img src="../images/52.webp" width="1800" height="1374" loading="lazy" decoding="async" alt="门店出品实拍：浓缩咖啡配橘子与薄荷">
+          <figcaption>浓缩特调 · 围绕时令风味做差异化菜单</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="coffee-section site-container" id="cases" data-reading-title="定价与甜品决策" aria-labelledby="cases-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">真实经营决策 · 定价结构与 Make-or-Buy 权衡</p>
+        <h2 id="cases-title">两笔关键经营账：咖啡怎么定价，甜品为何外包？</h2>
+        <p>看清“美式+拿铁占 76.7% 毛利、甜品仅占 1.5%、外卖扣费吃掉 20.4%”的结构后，门店日常最关键的两个决策逻辑也就浮出水面：用目标价倒推供应链守住主力毛利，用轻资产外包隔离非核心品类的固定成本。</p>
+      </div>
+
+      <!-- C16: Real operator pricing & dessert Make-or-Buy decisions without internal partner conflict details. -->
+      <div class="coffee-pair coffee-cases-grid">
+        <article class="coffee-chart-card coffee-case-card" data-reveal>
+          <p class="coffee-kicker">决策案例一 · 咖啡定价与渠道边界</p>
+          <h3>先锁周边价格带，再倒推豆子选型与加价阶梯</h3>
+          <p>定价不是“先买贵豆子再拍脑袋加价”，而是先对标周边独立咖啡店确定目标价位带，再按成本空间反向筛选咖啡豆与辅料。最终配置两款差异化主力豆——中浅烘「琥珀」（姜花 / 甜橙 / 热带水果风味）与深烘「墨玉」（黑布林 / 黑糖 / 乌梅风味），兼顾果酸与醇厚两类客群。</p>
+          <div class="coffee-ladder" aria-label="咖啡模块化阶梯定价结构">
+            <div class="coffee-ladder-step">
+              <span>基准锚点</span>
+              <strong>美式咖啡</strong>
+              <small>锁定主力流量与基础毛利</small>
+            </div>
+            <div class="coffee-ladder-step">
+              <span>+4 元</span>
+              <strong>经典奶咖系列</strong>
+              <small>拿铁 / 卡布奇诺 / 澳白 / Dirty</small>
+            </div>
+            <div class="coffee-ladder-step">
+              <span>再 +2 元</span>
+              <strong>升级植物奶</strong>
+              <small>替换燕麦奶，边际成本直接覆盖</small>
+            </div>
+          </div>
+          <ul class="coffee-case-points">
+            <li><strong>外卖节奏与菜单克制</strong>：开业初期出于保利润未立刻开外卖；在冬季淡季连续账面亏损后，于 <strong>2025 年 2 月</strong>切入外卖以跨过盈亏线（次月盈余率转正至 +1.8%）。外卖仅上架常规标准菜单、不上高价手冲，把高标准化主力款放在承担 20.4% 扣费的渠道跑量，把高客单手冲留给堂食。</li>
+            <li><strong>稳住价格锚点、用菜单分层拉新</strong>：开业后始终未变动基础定价，避免频繁调价稀释老客信任；而是通过补充时令风味特调（如油柑茉莉美式、砂糖橘美式）与增设超大杯选项，在原有价格框架内拓展客单与复购场景。</li>
+          </ul>
+        </article>
+
+        <article class="coffee-chart-card coffee-case-card" data-reveal>
+          <p class="coffee-kicker">决策案例二 · 甜品外包（Make-or-Buy）</p>
+          <h3>毛利只占 1.5%，如何既保搭配体验又不背重资产？</h3>
+          <p>开店前我们甚至评估过“完全不做甜品”——参考瑞幸、星巴克等高客流连锁门店，烘焙甜品单品月销不过十位数的情况比比皆是。但兼顾精品咖啡店定位以及“甜品配意式浓缩”的经典堂食场景，仍需保留甜品补位，关键在于<strong>绝不用重资产自制去换极低的边际产出</strong>。</p>
+          <div class="coffee-mob-wrap">
+            <table class="coffee-mob-table" aria-label="甜品自制与外包方案对比">
+              <thead>
+                <tr><th scope="col">决策维度</th><th scope="col">自制方案（初期排除）</th><th scope="col">外包方案（实际采用）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">前期固定投入</th><td>整套烘焙设备 + 额外装修与操作区</td><td><strong>零设备、零额外装修</strong></td></tr>
+                <tr><th scope="row">人力成本</th><td>至少 1 名专职烘焙师固定薪资</td><td><strong>零制作人工</strong></td></tr>
+                <tr><th scope="row">损耗可控性</th><td>原料短保、试错与滞销报废叠加</td><td><strong>制作损耗为 0</strong>；保质期内售出门店损耗为 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="coffee-case-verdict"><strong>台账事后验证：</strong>2026 年 6 月稳态结构中，甜品仅贡献全店 <strong>1.5%</strong> 的品类毛利（美式是其 30 倍以上）。这一结果直接反向验证了当初的判断——如果重资产自制，1.5% 的毛利远不足以覆盖烘焙设备折旧与专职人力；外包把固定成本彻底转化为可控可变成本，让我们把全部人力与备料精力聚焦在贡献 <strong>76.7%</strong> 毛利的美式与拿铁上。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="coffee-section site-container" id="sensitivity" data-reading-title="损耗敏感性" aria-labelledby="sensitivity-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">成本测算 · 损耗对盈余的杠杆效应</p>
+        <h2 id="sensitivity-title">损耗每多 1 个百分点，吃掉多少盈余？</h2>
+        <p>前文的 6.6% → 2.7% 是门店「出品损耗率」的早后期对照；Excel 月度台账中的「综合损耗率」口径更宽，同时计入原料报废、重做、员工饮、赠饮和盘点差异，2026 年 6 月为 3.8%。以当月 23.4% 的经营盈余率为参照，综合损耗每上升 <strong>1 个百分点</strong>，就会直接吞噬当月约 <strong>4.3%</strong> 的经营盈余。</p>
+      </div>
+      <div class="coffee-chart-card coffee-scenario">
+        <div>
+          <h3>按 2026 年 6 月稳态结构试算</h3>
+          <p class="coffee-note">起点为当月台账综合损耗率 3.8%（对应月盈余率 23.4%），拖动滑块观察损耗对利润的侵蚀比例。</p>
+          <label id="coffee-loss-label" for="coffee-loss-input" hidden>试算综合损耗率 <output id="coffee-loss-percent" for="coffee-loss-input">3.8%</output><input type="range" id="coffee-loss-input" min="0" max="10" step="0.1" value="3.8"></label>
+        </div>
+        <div><span>相当于吞噬稳态月盈余的比例</span><strong id="coffee-loss-cost" aria-live="polite">16.2%</strong><p class="coffee-note" id="coffee-loss-equation">3.8% 损耗 ÷ 23.4% 月盈余率 ≈ 16.2% · 较当前基准 0.0 pp</p></div>
+      </div>
+    </section>
+
+    <section class="coffee-section site-container" id="capital" data-reading-title="启动资金与现金储备" aria-labelledby="capital-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">资金测算 · 预算结构与压力测试（基准预算 = 100%）</p>
+        <h2 id="capital-title">启动资金怎么分配，周转安全垫要留多少？</h2>
+        <p>以基准启动预算为 <strong>100%（1.00×）</strong> 拆解：开业一次性投入占 <strong>46.8%</strong>，开业后账面可留 <strong>53.2%</strong> 现金；若提前预留经营中的一次性设备更新支出（占预算 <strong>15.3%</strong>），实际可用于日常周转的安全垫仅剩 <strong>37.9%</strong>。</p>
+      </div>
+      <div class="coffee-pair">
+        <article class="coffee-chart-card">
+          <h3>情景一：正常回款，仅经历淡季账面亏损</h3>
+          <p>2024 年 11 月至 2025 年 2 月，四个月累计账面亏损仅占基准预算的 <strong>2.7%</strong>；加回非付现折旧后，期间经营现金净额转为正值（约占预算 <strong>+1.5%</strong>）。在逐月正常回款的前提下，1.00× 基准预算足以平稳度过冬季淡季。</p>
+        </article>
+        <article class="coffee-chart-card">
+          <h3>情景二：回款延迟，需先垫付三个月刚性支出</h3>
+          <p>按开业前三个月的用料、包材与工资测算，需提前垫付基准预算的 <strong>38.9%</strong>。若已预留更新支出，剩余 <strong>37.9%</strong> 周转现金只能覆盖两个完整月，第三个月存在约 <strong>1.0%</strong> 的预算缺口；若把水电等全部付现成本算入，三个月垫付需求升至基准预算的 <strong>49.1%</strong>。</p>
+        </article>
+      </div>
+      <p>换言之，若要同时覆盖开业投入（46.8%）、预留一次性更新支出（15.3%），并兜住前三个月极端无回款时的全部付现成本（49.1%），安全启动资金需要准备到基准预算的 <strong>1.11 倍</strong>（相当于开业一次性投入的 <strong>2.38 倍</strong>）。</p>
+      <p class="coffee-note">说明：所有比例均按门店真实投入与情景预算同口径折算；经营现金净额按台账盈余加回折旧估算，实际资金水位仍受平台结算周期、采购账期和发薪日影响。</p>
+    </section>
+
+    <section class="coffee-section site-container" id="benchmark" data-reading-title="行业对照" aria-labelledby="benchmark-title">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">行业研究 · 成都公开样本对照</p>
+        <h2 id="benchmark-title">换一家店经营，先重算租金和人力</h2>
+        <p>成都行业研究中的 40㎡ 精品咖啡店基准模型按客单价 45 元、日均 31 单测算，公开模型月流水为 41,850 元（含 5,400 元月租，房租占模型流水 <strong>12.9%</strong>）。本店稳态月流水已达到该行业模型的 <strong>1.03 倍</strong>，但两者成本结构不同：本店台账中咖啡业务分摊租金为零。</p>
+      </div>
+      <div class="coffee-benchmark">
+        <div><h3>本店稳态流水相对行业模型</h3><strong>1.03×</strong><span>2026 年 6 月扣平台费前流水 · 行业基准 = 1.00×</span></div>
+        <div><h3>成都 40㎡ 店型基准模型</h3><strong>41,850 元</strong><span>公开行业测算 · 30 天 × 31 单 × 45 元（含月租 5,400 元）</span></div>
+      </div>
+      <p>若把相当于流水 <strong>12.6%—15.7%</strong> 的行业参考房租放回本店算账：按 24 个月全周期平均盈余率（占总流水 <strong>13.3%</strong>）看，单独租店在爬坡期很难扛住固定房租；但在进入稳态的 2026 年 5—9 月（盈余率占总流水 <strong>19.5%—21.9%</strong>），即使扣除同等房租，仍有约 <strong>6.1—9.3 个百分点</strong>的安全边际。这直接印证了「早咖夜酒」共用空间分摊房租，是小店活过冷启动的关键前提。</p>
+      <p>将这套分析方法迁移到新店或其他零售业态时，可以复用「单品销量—分时客流—备料与损耗」的监控框架，但房租占比、排班人力、有效营业天数和平台抽佣必须按新店条件从头重算。</p>
+    </section>
+
+    <section class="coffee-section site-container coffee-related" aria-labelledby="relatedResearchTitle">
+      <div class="coffee-section-head" data-reveal>
+        <p class="coffee-kicker">继续阅读 · 其他研究作品</p>
+        <h2 id="relatedResearchTitle">相关研究</h2>
+        <p>除了实体门店经营分析，网站还收录了大厂经纪人流失治理实战与消费电子市场追踪。</p>
+      </div>
+      <div class="coffee-pair">
+        <a class="coffee-related-card" href="beike_agent_retention.html">
+          <div>
+            <p class="coffee-kicker">核心经营分析案例 · 成都链家</p>
+            <h3>破解经纪人流失：从“多招补缺”到新人破冰</h3>
+            <p>打通五部门孤立数据建日度监测，用队列分析锁定 3/6 月离职断崖，复盘跨部门博弈与业绩分边落地。</p>
+          </div>
+          <span class="coffee-related-link">阅读贝壳流失案例 ↗</span>
+        </a>
+        <a class="coffee-related-card" href="china_phone_market_analysis.html">
+          <div>
+            <p class="coffee-kicker">外部市场监测 · 2026.10</p>
+            <h3>中国手机市场，谁在领跑？</h3>
+            <p>对照 2016—2025 年出货量与 2026 年周度份额、机型排名及新机涨价样本，追溯 639 条原帖。</p>
+          </div>
+          <span class="coffee-related-link">阅读手机市场报告 ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-container site-footer">
+    <span>林成哲 · 数据分析与经营分析</span>
+    <div><a href="../index.html">返回简历 ↗</a> · <a href="beike_agent_retention.html">贝壳流失案例 ↗</a> · <a href="china_phone_market_analysis.html">中国手机市场 ↗</a> · <a href="#main">回到顶部 ↑</a></div>
+  </footer>
+  <dialog id="readingDialog" class="site-dialog" aria-labelledby="readingDialogTitle">
+    <div class="site-dialog-top"><span class="site-eyebrow">报告目录</span><button type="button" id="readingClose" class="site-icon-button">关闭 ×</button></div>
+    <h2 id="readingDialogTitle">咖啡店经营分析</h2>
+    <nav id="readingNav" class="site-reading-nav" aria-label="完整章节目录"></nav>
+    <div class="site-dialog-actions"><a class="site-link" href="../index.html">返回简历 ↗</a><button type="button" id="reportPrint" class="site-icon-button">打印报告</button></div>
+  </dialog>
+  <dialog id="coffeeLightbox" class="coffee-lightbox" aria-label="图片预览">
+    <form method="dialog"><button class="coffee-lightbox-close" type="submit" aria-label="关闭图片预览" autofocus>×</button></form>
+    <figure class="coffee-lightbox-figure">
+      <img id="coffeeLightboxImage" alt="">
+      <figcaption id="coffeeLightboxCaption"></figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>

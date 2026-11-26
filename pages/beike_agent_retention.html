@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="林成哲的贝壳找房（成都链家）经纪人流失治理深度案例：搭建五部门整合与日度监测模型，识别入职第 3、6 个月双断崖与有效客源痛点，推动精准分店、招聘计划调整与对标上海的业绩分边落地，流失率由 12.0% 降至 4.5%，累计减少流失约 4500 人、估算节省约 5400 万元。">
+  <meta name="theme-color" content="#edf3f9">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="破解经纪人流失：成都链家 12.0% → 4.5% 深度复盘 · 林成哲">
+  <meta property="og:description" content="打破五部门数据孤岛，用队列生存分析识别 3 个月与 6 个月双断崖，拆解真实分工、跨部门博弈与业绩分边落地。">
+  <title>破解经纪人流失：成都链家深度复盘 · 林成哲</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/editorial.css">
+  <link rel="stylesheet" href="beike-retention/report.css">
+  <script defer src="../assets/reading.js"></script>
+  <script defer src="../assets/reveal.js"></script>
+  <script defer src="beike-retention/report.js"></script>
+</head>
+<body class="beike-report">
+  <a class="skip-link" href="#main">跳到案例正文</a>
+  <!-- C5: Unified site-wide navigation allowing direct return to the résumé homepage. -->
+  <header class="site-header">
+    <a class="site-identity" href="../index.html" aria-label="林成哲的简历"><span class="site-identity-name">林成哲的简历</span></a>
+    <nav class="site-nav" aria-label="网站导航">
+      <a href="../index.html">首页</a>
+      <a href="../index.html#skills">工具</a>
+      <a href="../index.html#work">履历</a>
+      <a href="../index.html#portfolio" aria-current="page">作品</a>
+    </nav>
+    <div class="site-header-tools">
+      <span id="readingCurrent" class="site-reading-current">贝壳流失治理案例</span>
+      <button type="button" id="readingOpen" class="site-icon-button" aria-label="打开案例目录" aria-haspopup="dialog" aria-controls="readingDialog" hidden>目录</button>
+    </div>
+    <div class="site-reading-meter" aria-hidden="true"><i></i></div>
+  </header>
+
+  <main id="main" data-reading-label="贝壳流失治理案例">
+    <noscript>
+      <nav class="site-container report-shortcuts" aria-label="案例章节">
+        <a href="#foundation">数据底座与个人边界</a>
+        <a href="#diagnosis">为什么聚焦新人</a>
+        <a href="#cohort">3/6个月离职断崖</a>
+        <a href="#lag">招聘滞后效应</a>
+        <a href="#interventions">策略落地与组织博弈</a>
+        <a href="#impact">结果测算与归因边界</a>
+      </nav>
+    </noscript>
+
+    <!-- Cover -->
+    <section class="beike-cover site-container" aria-labelledby="report-title">
+      <div class="beike-cover-copy">
+        <p class="beike-kicker">核心经营分析案例 · 成都链家 · 2020.06—2022.06（长期治理项目）</p>
+        <h1 id="report-title">破解经纪人流失：<br>从<em>“多招补缺”</em>到<em>新人破冰</em></h1>
+        <p class="beike-deck">面对高峰期 12.0% 的经纪人流失率，先打通五个部门的孤立数据并建起日度监测与预警体系；通过司龄、职级与入职批次生存分析，叠加一线访谈，证伪“新人不稳定只能大浪淘沙”的惯性归因，推动精准分店、招聘计划调整与对标上海的业绩分边落地。</p>
+        <p class="beike-role">林成哲 · 成都链家 HRSSC 数据分析 / 高级策略 / 高级薪酬专员 · 整理更新 <time datetime="2026-11-26">2026.11.26</time></p>
+        <nav class="beike-cover-links" aria-label="案例快捷入口">
+          <a class="site-button" href="#cohort">看 3/6 个月离职断崖 <span aria-hidden="true">↘</span></a>
+          <a class="beike-text-link" href="#interventions">看跨部门落地与组织博弈 ↓</a>
+        </nav>
+      </div>
+
+      <!-- C13, C15: Present internal outcome endpoints cleanly without synthetic curves, paired with explicit methodology notes. -->
+      <aside class="beike-scorecard" aria-label="项目实绩概览（成都链家内部核算口径）">
+        <div class="scorecard-head">
+          <span>成都链家 · 内部核算实绩</span>
+          <span class="scorecard-pill">真实项目结果</span>
+        </div>
+        <div class="scorecard-bars" aria-label="经纪人流失率前后对照：12.0% 降至 4.5%">
+          <div class="scorecard-bar-row">
+            <div class="scorecard-bar-label"><span>治理前高峰期</span><strong>12.0%</strong></div>
+            <div class="scorecard-track"><i style="--w:100%" class="bar-before"></i></div>
+          </div>
+          <div class="scorecard-bar-row">
+            <div class="scorecard-bar-label"><span>治理后回落至</span><strong>4.5%</strong></div>
+            <div class="scorecard-track"><i style="--w:37.5%" class="bar-after"></i></div>
+          </div>
+        </div>
+        <dl class="scorecard-grid">
+          <div>
+            <dt>累计减少流失</dt>
+            <dd>≈ 4,500<span> 人</span></dd>
+          </div>
+          <div>
+            <dt>估算节省人工成本</dt>
+            <dd>≈ 5,400<span> 万元</span></dd>
+          </div>
+          <div>
+            <dt>单人沉没成本口径</dt>
+            <dd>1.2<span> 万元/人</span></dd>
+          </div>
+          <div>
+            <dt>业绩分边落地观察</dt>
+            <dd>+1.2<span> pp 留存</span></dd>
+          </div>
+        </dl>
+        <p class="scorecard-foot">口径说明：整体成果为成都链家内部核算结果（入职 3 个月内离职新人平均承担 1.2 万元人工成本）；正文交互图表采用脱敏模拟数据，用于还原分析方法与断崖结构。</p>
+      </aside>
+
+      <dl class="beike-stats" aria-label="案例核心指标摘要">
+        <div><dt>覆盖范围与持续周期</dt><dd>成都链家 <span>2020.06—2022.06</span></dd></div>
+        <div><dt>模拟基线 · 0–6 个月 / A0+A1 离职占比</dt><dd>79% <span>/</span> 89.2%</dd></div>
+        <div><dt>模拟批次 · 在职第 3 / 第 6 月平均离职率</dt><dd>28.2% <span>/</span> 16.1%</dd></div>
+      </dl>
+    </section>
+
+    <!-- Section 1: Data Foundation & Ownership -->
+    <section class="beike-section site-container" id="foundation" data-reading-title="数据底座与个人边界" aria-labelledby="foundation-title">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">01 · 深度诊断与真实分工</p>
+        <h2 id="foundation-title">先打破五个部门的数据孤岛，把流失颗粒度精确到“日”</h2>
+        <p>项目从 2020 年 6 月入职启动，到 2022 年 6 月离开时仍是长期治理工程。动手给建议前，第一件事是把分散在五个业务与人力部门的孤立表串起来，用 Power BI Measure（度量值）将流失率与离职人数从按月统计推进到<strong>精确到日</strong>——就像折线图分段越细，越能第一时间捕捉到异常波动。</p>
+      </div>
+
+      <div class="beike-pipeline" data-reveal>
+        <div class="pipeline-col">
+          <p class="pipeline-label">五源孤立数据输入</p>
+          <ul class="source-nodes">
+            <li><strong>经纪人发展中心</strong><span>招聘渠道（社招 / 校招等）</span></li>
+            <li><strong>人力资源中心 SSC</strong><span>HRIS 档案（入离职日、职级、大区/商圈/门店/团队、离职原因）</span></li>
+            <li><strong>薪酬绩效部</strong><span>个人业绩（成交额、佣金收入）</span></li>
+            <li><strong>业务策略中心</strong><span>经纪人行程量（房源开发、带看、维护、踩盘、电话量）</span></li>
+            <li><strong>组织发展部</strong><span>满意度调查与一线深度离职访谈</span></li>
+          </ul>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-col pipeline-engine">
+          <p class="pipeline-label">本人主导清洗与建模</p>
+          <div class="engine-box">
+            <h3>MySQL + Power BI 多维模型</h3>
+            <p>统一五个部门不同格式与主键口径，以度量值实现<strong>日级动态流失率</strong>与 12 个维度联动交叉。</p>
+            <ul class="dim-tags" aria-label="12 个多维交叉分析维度">
+              <li>入职时间</li><li>在职时长</li><li>职级</li><li>大区/商圈</li>
+              <li>行程量</li><li>个人业绩</li><li>佣金</li><li>招聘渠道</li>
+              <li>学历</li><li>年龄</li><li>离职原因</li><li>访谈反馈</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-col">
+          <p class="pipeline-label">监测与干预闭环</p>
+          <ul class="output-nodes">
+            <li><strong>日度监控与高危预警</strong><span>Power BI 线上看板实时追踪异常</span></li>
+            <li><strong>周 / 半月 / 月 / 半年 / 年复盘</strong><span>分析报告同步各部门，统一口径减少内耗</span></li>
+            <li><strong>定向策略测算与说服</strong><span>为招聘调整与薪酬激励提供测算依据</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- C15: Explicit personal ownership vs cross-department persuasion boundary -->
+      <div class="beike-pair ownership-pair" data-reveal>
+        <article class="beike-card ownership-card ownership-owned">
+          <p class="beike-card-tag">本人全权负责 · 基础设施与诊断</p>
+          <h3>独立交付数据基建、日度模型与预警体系</h3>
+          <ul>
+            <li><strong>指标与日度监测模型</strong>：明确“离职即流失”口径，用 Power BI Measure 建立日级流失率与历史基线，无需跨部门依赖即可持续运行。</li>
+            <li><strong>跨源整合与多维归因</strong>：用 MySQL 与 Power BI 清洗五部门异构数据，完成司龄、职级与入职批次生存分析，叠加离职访谈锁定真因。</li>
+            <li><strong>预警与定期复盘机制</strong>：输出高流失风险预警与周期性流失复盘，向一线经理推送流失日报/周报。</li>
+          </ul>
+        </article>
+        <article class="beike-card ownership-card ownership-persuaded">
+          <p class="beike-card-tag">数据说服协作落地 · 跨部门推动</p>
+          <h3>拿证据推动业务策略、薪酬激励与招聘调整</h3>
+          <ul>
+            <li><strong>调整招聘计划与渠道</strong>：将专题分析报告直接同步经纪人发展中心总监，在不强推破坏执行团队稳定性的滞后考核前提下，促成招聘计划与渠道结构调整。</li>
+            <li><strong>薪酬激励与业绩分边测算</strong>：联合业务策略中心与薪酬绩效部测算开单奖、保底期延长及资源倾斜方案，并对标上海链家推动业绩分边落地。</li>
+            <li><strong>赋能经理与成长路径</strong>：向 HRBP 与组织发展部输出低流失团队特征与高潜新人画像，用于经理培训与星级案例推广。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Structural Diagnosis (Tenure & Rank) -->
+    <section class="beike-section site-container" id="diagnosis" data-reading-title="为什么聚焦新人" aria-labelledby="diagnosis-title">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">02 · 流失人群结构拆解（脱敏模拟数据演示）</p>
+        <h2 id="diagnosis-title">老员工极少流失，近八成离职集中在入职前半年</h2>
+        <p>把总流失拆到司龄与职级两个维度，结构失衡立刻暴露：无论是按司龄看（0–6 个月占模拟离职 <strong>79%</strong>），还是按职级看（A0 与 A1 入门职级占 <strong>89.2%</strong>），流失矛盾几乎完全集中在新人阶段；一旦熬过一年，老经纪人月流失率会断崖式跌至 <strong>0.33% 以下</strong>。</p>
+      </div>
+
+      <div class="beike-card" id="structureCard">
+        <div class="chart-heading">
+          <div>
+            <h3 id="structureTitle">按司龄拆分：离职占比与月均流失率</h3>
+            <p class="site-note" id="structureSubtitle">演示口径：模拟全年离职样本 7,583 人（按在职时长分组）</p>
+          </div>
+          <div class="site-segmented" role="group" aria-label="结构拆分维度">
+            <button type="button" data-struct-mode="tenure" aria-pressed="true">按司龄</button>
+            <button type="button" data-struct-mode="rank" aria-pressed="false">按职级 A0–A8+</button>
+          </div>
+        </div>
+        <div class="structure-bars" id="structureBars"></div>
+        <p class="site-note structure-takeaway" id="structureTakeaway"></p>
+      </div>
+    </section>
+
+    <!-- Section 3: Cohort Survival & 3/6 Month Cliffs -->
+    <section class="beike-section site-container" id="cohort" data-reading-title="3/6个月离职断崖" aria-labelledby="cohort-title">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">03 · 队列生存分析与一线访谈交叉验证（脱敏模拟数据）</p>
+        <h2 id="cohort-title">为什么第 3 个月和第 6 个月总出现集中断崖？</h2>
+        <p>如果只看“0–6 个月流失率高”，很容易落入<strong>表象归因</strong>——认为新人稳定性差、应该靠“多招人大浪淘沙”补缺口。但把每个月入职的新人单独编组，逐月追踪他们在职第 1 到第 12 个月的离职率，就会看到两条整齐得惊人的竖线：<strong>无论几月入职，第 3 个月（均值 28.2%）和第 6 个月（均值 16.1%）都会出现大规模离职断崖。</strong></p>
+      </div>
+
+      <div class="beike-card cohort-card">
+        <div class="chart-heading">
+          <div>
+            <h3 id="cohortChartTitle">入职批次 × 在职月份离职率热力图（点击任意格子查看解读）</h3>
+            <p class="site-note">脱敏模拟数据 · 颜色越深代表当月离职率越高，第 3 / 第 6 月为显著断崖</p>
+          </div>
+          <div class="site-segmented" role="group" aria-label="队列视图切换">
+            <button type="button" data-cohort-view="heatmap" aria-pressed="true">批次热力图</button>
+            <button type="button" data-cohort-view="curve" aria-pressed="false">断崖均值 & 留存曲线</button>
+          </div>
+        </div>
+
+        <div id="cohortHeatmapWrap" class="cohort-scroll" tabindex="0" aria-label="12 个入职批次在职 1 至 12 个月离职率热力图，窄屏可左右滑动">
+          <div id="cohortHeatmap"></div>
+        </div>
+        <div id="cohortCurveWrap" class="cohort-curve-wrap" hidden>
+          <div class="svg-scroll" tabindex="0" aria-label="在职第 1 至 12 个月平均离职率与累计留存率曲线">
+            <svg id="cohortCurveSvg" viewBox="0 0 920 320" role="img" aria-label="在职 1 至 12 个月平均离职率与推算累计留存率"></svg>
+          </div>
+          <div class="chart-legend-inline">
+            <span><i class="leg-swatch leg-cliff"></i>各月平均离职率（% · M3=28.2%、M6=16.1%）</span>
+            <span><i class="leg-swatch leg-surv"></i>推算累计留存率（% · 6 个月末跌至约 49%）</span>
+          </div>
+        </div>
+
+        <div class="cohort-readout">
+          <output id="cohortOutput" aria-live="polite">点击上方任意格子查看对应批次明细；默认重点提示：10 个完整观察批次在职第 3 个月离职率全部落在 26.5%–29.7% 之间，第 6 个月落在 12.8%–18.5% 之间。</output>
+        </div>
+      </div>
+
+      <div class="beike-pair contrast-pair" data-reveal>
+        <article class="beike-card contrast-wrong">
+          <p class="contrast-badge">表象归因（误区）</p>
+          <h3>“新人稳定性差，多招人就能补缺口”</h3>
+          <p>仅看司龄汇总流失率时，业务惯性倾向于把流失归咎于新人吃苦耐劳度不够，于是不断扩大招聘指标，试图用“大浪淘沙”维持在岗规模——结果不仅浪费了每人约 1.2 万元的早期人工与培训成本，还把 3 个月后的离职高峰越推越高。</p>
+        </article>
+        <article class="beike-card contrast-right">
+          <p class="contrast-badge">深度洞察（数据 + 访谈交叉验证）</p>
+          <h3>真正卡点是“缺少有效客源”与“初期零正反馈”</h3>
+          <p>一线在职与离职访谈戳破了表象：新人的核心痛点<strong>既不是“完全没客源”，也不是“老员工不愿带”</strong>（老带新本就是链家深耕多年的文化与既定 KPI），而是<strong>缺少有效客源</strong>——从 CRM 系统大量外呼收到的多是“不买房、先看看”。房产是数百万元的大宗低频交易，新人入职 3–6 个月极难独立成交，长期没有正反馈，最终在考核节点集中离职或被淘汰。<strong>破局关键不在于多招人，而在于让新人尽快在交易里拿到正反馈。</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Hiring Lag Verification -->
+    <section class="beike-section site-container" id="lag" data-reading-title="招聘滞后效应" aria-labelledby="lag-title">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">04 · 滞后效应验证与月度监测（脱敏模拟数据）</p>
+        <h2 id="lag-title">为什么收紧招聘，3 个月后离职率会同步下降？</h2>
+        <p>由于每批新人在入职第 3 个月集中面临近三成的离职断崖，<strong>招聘规模本身就是 3–4 个月后离职波动的先行指标</strong>。2020–2022 年两年的实践反复验证了这一规律：2022 年后期公司招聘目标明显收缩后，滞后约 3 个月的离职率随之回落。在 24 个月模拟监测序列中，同样能直观看到 5–7 月入职高峰如何在 10–11 月回响为离职率峰值。</p>
+      </div>
+
+      <div class="beike-card lag-card">
+        <div class="chart-heading">
+          <div>
+            <h3 id="lagChartTitle">24 个月入职规模 vs 月度离职波动（支持滞后对齐）</h3>
+            <p class="site-note" id="lagChartSub">脱敏模拟序列（24 个月监测样本） · 点击任意月份柱条查看当月明细</p>
+          </div>
+          <div class="lag-toolbar">
+            <div class="site-segmented" role="group" aria-label="选择数据集">
+              <button type="button" data-lag-dataset="s1" aria-pressed="true">24 个月监测序列</button>
+              <button type="button" data-lag-dataset="s2" aria-pressed="false">12 个月年度样本</button>
+            </div>
+            <div class="site-segmented" id="lagShiftControls" role="group" aria-label="入职曲线滞后月数">
+              <button type="button" data-lag-shift="0" aria-pressed="false">当月</button>
+              <button type="button" data-lag-shift="3" aria-pressed="true">滞后 +3 月</button>
+              <button type="button" data-lag-shift="4" aria-pressed="false">滞后 +4 月</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lag-kpi-strip" id="lagKpiStrip"></div>
+
+        <div class="svg-scroll" tabindex="0" aria-label="入职人数与离职波动交互对照图，窄屏可左右滑动">
+          <svg id="lagChartSvg" viewBox="0 0 960 330" role="img" aria-label="月度入职人数与离职人数、流失率走势对照"></svg>
+        </div>
+
+        <div class="chart-legend-inline" id="lagLegend">
+          <span><i class="leg-swatch leg-leaver"></i>当月离职人数（柱条）</span>
+          <span><i class="leg-swatch leg-hire"></i><em id="lagHireLegendText">入职人数（向右滞后 3 个月对齐）</em></span>
+          <span><i class="leg-swatch leg-rate"></i>当月整体流失率（%）</span>
+        </div>
+
+        <div class="lag-detail-bar">
+          <label for="lagMonthSelect">查看月份 <select id="lagMonthSelect"></select></label>
+          <output id="lagMonthOutput" aria-live="polite"></output>
+        </div>
+      </div>
+
+      <details class="beike-details">
+        <summary>展开查看模拟数据明细表（24 个月职级与司龄序列 / 12 个月年度样本）</summary>
+        <div class="site-table-wrap">
+          <table class="site-table" id="beikeDataTable"></table>
+        </div>
+        <p class="site-note">说明：模拟数据用于还原监测口径、职级集中度（A0+A1=89.2%）与 3–4 个月滞后回响结构。24 个月监测序列中，2023/05–07 与 2024/05–07 两次入职高峰后，均在 10–11 月出现离职率跳升（入职与离职的相关系数从当月 +0.09 升至滞后 3 个月 +0.21、滞后 4 个月 +0.33）；结合队列分析中第 3 月 28.2% 的批次断崖，从机制上解释了收缩招聘如何降低 3 个月后的离职规模。</p>
+      </details>
+    </section>
+
+    <!-- Section 5: Interventions & Real Organizational Friction -->
+    <section class="beike-section site-container" id="interventions" data-reading-title="策略落地与组织博弈" aria-labelledby="interventions-title">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">05 · 针对性干预 · 按真实落地次序与阻力拆解</p>
+        <h2 id="interventions-title">真正推动跨部门落地，关键不是写完 PPT，而是看清绩效阻力</h2>
+        <p>很多分析方案停在纸面，是因为忽略了各部门各自的 KPI 约束。在成都链家推进四大干预抓手的过程中，哪项先落、哪项卡住、最后怎么破冰，完全取决于是否触动既有绩效与利益格局。</p>
+      </div>
+
+      <ol class="roadmap-list" data-reveal>
+        <li class="roadmap-item roadmap-first">
+          <div class="roadmap-meta">
+            <span class="roadmap-phase">阶段一 · 最先落地</span>
+            <span class="roadmap-friction">实施阻力最小 · 不改绩效</span>
+          </div>
+          <h3>精准招聘与精准分店</h3>
+          <p class="roadmap-dept">合作部门：经纪人发展中心</p>
+          <p>用流失率数据反向迭代面试画像，缩减高流失招聘渠道合作；同时把评估出的<strong>高潜力新人优先分配至业绩与氛围更优秀的门店</strong>，缩短首单爬坡时间。因为不涉及任何既有薪酬与绩效考核调整，落地速度最快。</p>
+        </li>
+
+        <li class="roadmap-item roadmap-friction-card">
+          <div class="roadmap-meta">
+            <span class="roadmap-phase">组织博弈 · 真实难点</span>
+            <span class="roadmap-friction">招聘绩效导向冲突</span>
+          </div>
+          <h3>如何说服“只看入职量”的招聘部门调整节奏？</h3>
+          <p class="roadmap-dept">合作部门：经纪人发展中心（管理层推进）</p>
+          <p>招聘团队确实存在“重入职人数、轻后期留存”的问题，但从部门现实看，强行把留存率压进一线招聘专员考核行不通：一是专员绩效本以招聘量为核心，骤改考核会挫伤积极性；二是若按 3–6 个月留存发提成，结算周期拉得过长，短期反而会引发招聘团队自身流失。当时没有在执行层硬推考核，而是<strong>直接把专题研究报告同步给部门总监</strong>，由更高管理视角推动调整了整体招聘计划。</p>
+        </li>
+
+        <li class="roadmap-item">
+          <div class="roadmap-meta">
+            <span class="roadmap-phase">阶段二 · 持续配套</span>
+            <span class="roadmap-friction">激励托底 + 管理赋能</span>
+          </div>
+          <h3>多元化新人激励、经理数据赋能与清晰成长路径</h3>
+          <p class="roadmap-dept">合作部门：业务策略中心、薪酬绩效部、HRBP、组织发展部</p>
+          <ul class="roadmap-bullets">
+            <li><strong>薪酬与资源托底</strong>：增设新人开单奖、延长新人保底期、将线上线索资源适度向新人倾斜，缓解入职初期的收入焦虑。</li>
+            <li><strong>赋能店经理</strong>：定期推送流失日报与周报，识别并推广低流失率团队经理的最佳实践，强化面试、融入与绩效辅导培训。</li>
+            <li><strong>清晰发展路径</strong>：明确初级经纪人 → 资深专家 → 管理岗晋升标准，树立快速成长的明星新人标杆。</li>
+          </ul>
+        </li>
+
+        <li class="roadmap-item roadmap-key">
+          <div class="roadmap-meta">
+            <span class="roadmap-phase">阶段三 · 最晚落地但最关键</span>
+            <span class="roadmap-friction">对标上海链家 · 观察留存 +1.2 pp</span>
+          </div>
+          <h3>业绩分边：让没独立开单的新人也能拿到正反馈</h3>
+          <p class="roadmap-dept">合作部门：业务策略中心、薪酬绩效部</p>
+          <p>在早期分析时，我就提出了通过<strong>业绩分边</strong>深化新老协同的设想，并专门与全国经纪人流失率最低的<strong>上海链家</strong>做过深度交流。由于触及一线业绩分配习惯，该方案推进周期最长，直到成都总部从上海引入新任总经理后才真正落地。</p>
+          <p>落地后效果最直接：即便新人在 3 个月、6 个月内尚未独立成交，也能通过深度参与老经纪人的房产交易全流程获得分边业绩与成就感，填补了大宗交易初期“零正反馈”的真空。<strong>各项措施实施后，观察到留存率约 1.2 个百分点的提升。</strong></p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Section 6: Results, Cost Calculator & Honest Attribution -->
+    <section class="beike-section site-container" id="impact" data-reading-title="结果测算与归因边界" aria-labelledby="impact-title">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">06 · 经济测算与归因边界</p>
+        <h2 id="impact-title">5,400 万怎么算出来？哪些算策略功劳，哪些需扣除大盘？</h2>
+        <p>做经营分析，给老板报一个大数字不难，难的是把<strong>计算口径</strong>和<strong>归因局限</strong>同时摆在桌面上。下面是本项目的成本测算模型与诚实边界说明。</p>
+      </div>
+
+      <!-- C13: Interactive ROI calculator defaulting to 4500 * 1.2万 = 5400万 -->
+      <div class="beike-card calc-card">
+        <div class="calc-controls">
+          <div class="calc-head">
+            <h3>人力成本节省测算器（按内部口径默认值初始化）</h3>
+            <button type="button" id="calcReset" class="site-icon-button calc-reset">恢复内部基准</button>
+          </div>
+          <p class="site-note">公司内部测算逻辑：入职三个月内离职的新人，公司平均每人承担招聘、培训、底薪与管理等人工成本 <strong>1.2 万元</strong>。拖动滑块可检验不同留存人数与单人成本口径下的节省规模。</p>
+          <div class="calc-slider-group">
+            <label for="calcRetained">累计减少流失人数 <output id="calcRetainedVal" for="calcRetained">4,500 人</output></label>
+            <input type="range" id="calcRetained" min="1000" max="6000" step="100" value="4500">
+          </div>
+          <div class="calc-slider-group">
+            <label for="calcUnitCost">入职 3 个月内离职单人承担成本 <output id="calcUnitCostVal" for="calcUnitCost">1.2 万元</output></label>
+            <input type="range" id="calcUnitCost" min="0.6" max="2.0" step="0.1" value="1.2">
+          </div>
+        </div>
+        <div class="calc-output">
+          <p class="beike-kicker">估算节省人工成本</p>
+          <strong id="calcTotal" aria-live="polite">5,400 万元</strong>
+          <p class="site-note" id="calcFormula">4,500 人 × 1.2 万元/人 = 5,400 万元（与项目内部测算基准一致）</p>
+        </div>
+      </div>
+
+      <!-- C4, C13, C15: Honest attribution boundaries -->
+      <div class="boundary-grid" data-reveal>
+        <article class="beike-card">
+          <p class="beike-card-tag">已确认的真实项目口径</p>
+          <h3>整体成效与单点观察</h3>
+          <ul>
+            <li><strong>业务范围</strong>：成都链家（2020.06—2022.06 持续推进）。</li>
+            <li><strong>整体变化</strong>：经纪人流失率由高峰期 <strong>12.0%</strong> 降至约 <strong>4.5%</strong>，按内部口径累计减少流失约 <strong>4,500 人</strong>，估算节省人力成本约 <strong>5,400 万元</strong>。</li>
+            <li><strong>关键动作观察</strong>：业绩分边落地后，观察到留存率约 <strong>1.2 个百分点</strong>提升。</li>
+          </ul>
+        </article>
+        <article class="beike-card">
+          <p class="beike-card-tag">不可忽略的归因限定</p>
+          <h3>市场行情与招聘收缩的叠加</h3>
+          <ul>
+            <li><strong>市场环境限定</strong>：2020–2022 年推进期间，成都楼市整体仍处上升通道；作为人力部门成员，较难获取业务端全量精确成交收入数据，因此无法精确量化剥离行情对留存的自然拉动。</li>
+            <li><strong>招聘规模滞后效应</strong>：2022 年后期公司招聘人数目标明显下调。结合 2 年实践与 3 个月断崖机制，招聘收缩本身也会在滞后约 3 个月时拉低整体流失率，不能把全部降幅都简单归因于单一 HR 策略。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 7: Reusable Playbook -->
+    <section class="beike-section site-container" id="playbook" data-reading-title="可迁移方法" aria-labelledby="playbook-title">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">07 · 可迁移方法</p>
+        <h2 id="playbook-title">这套方法如何迁移到其他一线业务分析场景？</h2>
+      </div>
+      <div class="beike-trio" data-reveal>
+        <article class="beike-card">
+          <span class="trio-num">01</span>
+          <h3>拆穿“汇总均值陷阱”</h3>
+          <p>不论分析人员流失、客户留存还是商品动销，先按入职/获客批次和日级颗粒度做队列拆解，往往能直接推翻靠直觉拍脑袋的“加大前端投放/招聘”方案。</p>
+        </article>
+        <article class="beike-card">
+          <span class="trio-num">02</span>
+          <h3>定量模型 + 一线访谈交叉</h3>
+          <p>数据能告诉你“第 3 个月掉了 28%”，但只有走到一线听真实反馈，才能分辨出问题究竟是“没人带”还是“CRM 外呼缺有效客源、初期无正反馈”。</p>
+        </article>
+        <article class="beike-card">
+          <span class="trio-num">03</span>
+          <h3>按组织阻力排落地次序</h3>
+          <p>先落不触动绩效的快赢项建立信任，对涉及部门 KPI 冲突的议题用专题研究向上对齐决策层，对标标杆城市打磨核心机制等待组织窗口落地。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Related Research -->
+    <section class="beike-section site-container beike-related" aria-labelledby="relatedResearchTitle">
+      <div class="beike-section-head" data-reveal>
+        <p class="beike-kicker">继续阅读 · 其他经营与市场研究</p>
+        <h2 id="relatedResearchTitle">相关作品</h2>
+        <p>看完大厂人力与业务协同实战，可以继续查看自营实体门店的 P&amp;L 复盘与消费电子行业研究。</p>
+      </div>
+      <div class="beike-pair">
+        <a class="beike-related-card" href="coffee_operations_analysis.html">
+          <div>
+            <p class="beike-kicker">实体经营复盘 · 2024.10—2026.09</p>
+            <h3>从经营日报到备料决策</h3>
+            <p>开店前比对成都 8 个商圈铺位，开店后用日报将出品损耗率从 6.6% 降至 2.7%，并复盘定价与甜品外包决策。</p>
+          </div>
+          <span class="beike-related-link">阅读咖啡店经营报告 ↗</span>
+        </a>
+        <a class="beike-related-card" href="china_phone_market_analysis.html">
+          <div>
+            <p class="beike-kicker">外部市场监测 · 2026.10</p>
+            <h3>中国手机市场，谁在领跑？</h3>
+            <p>对照 2016—2025 年出货量与 2026 年周度份额、机型排名及新机涨价样本，追溯 639 条原帖。</p>
+          </div>
+          <span class="beike-related-link">阅读手机市场报告 ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-container site-footer">
+    <span>林成哲 · 数据分析与经营分析</span>
+    <div>
+      <a href="../index.html">返回简历 ↗</a> ·
+      <a href="coffee_operations_analysis.html">咖啡店经营报告 ↗</a> ·
+      <a href="china_phone_market_analysis.html">中国手机市场 ↗</a> ·
+      <a href="#main">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="readingDialog" class="site-dialog" aria-labelledby="readingDialogTitle">
+    <div class="site-dialog-top">
+      <span class="site-eyebrow">案例目录</span>
+      <button type="button" id="readingClose" class="site-icon-button">关闭 ×</button>
+    </div>
+    <h2 id="readingDialogTitle">破解经纪人流失：成都链家深度复盘</h2>
+    <nav id="readingNav" class="site-reading-nav" aria-label="完整章节目录"></nav>
+    <div class="site-dialog-actions">
+      <a class="site-link" href="../index.html">返回简历 ↗</a>
+      <button type="button" id="reportPrint" class="site-icon-button">打印案例</button>
+    </div>
+  </dialog>
+</body>
+</html>

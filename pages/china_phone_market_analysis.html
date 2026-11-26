@@ -21,20 +21,28 @@
 </head>
 <body class="phone-report">
   <a class="skip-link" href="#main">跳到报告正文</a>
-  <header class="site-header report-chrome">
-    <a class="site-identity" href="../index.html"><span class="site-mark" aria-hidden="true">LC</span><span>林成哲<small>研究与观察</small></span></a>
-    <nav aria-label="报告章节"><a href="#history">十年历史</a><a href="#competition">品牌竞争</a><a href="#models">机型排名</a><a href="#storage-cost">新机涨价</a></nav>
-    <span id="readingCurrent" class="site-reading-current">中国手机市场</span>
-    <button type="button" id="readingOpen" class="site-icon-button" aria-haspopup="dialog" aria-controls="readingDialog"><span aria-hidden="true">☰</span>目录</button>
+  <header class="site-header">
+    <a class="site-identity" href="../index.html" aria-label="林成哲的简历"><span class="site-identity-name">林成哲的简历</span></a>
+    <nav class="site-nav" aria-label="网站导航">
+      <a href="../index.html">首页</a>
+      <a href="../index.html#skills">工具</a>
+      <a href="../index.html#work">履历</a>
+      <a href="../index.html#portfolio" aria-current="page">作品</a>
+    </nav>
+    <div class="site-header-tools">
+      <span id="readingCurrent" class="site-reading-current">中国手机市场</span>
+      <button type="button" id="readingOpen" class="site-icon-button" aria-label="打开报告目录" aria-haspopup="dialog" aria-controls="readingDialog" hidden>目录</button>
+    </div>
     <div class="site-reading-meter" aria-hidden="true"><i></i></div>
   </header>
   <main id="main" data-reading-label="中国手机市场">
+    <noscript><nav class="site-container report-shortcuts" aria-label="报告章节"><a href="#history">十年历史</a><a href="#competition">品牌竞争</a><a href="#models">机型排名</a><a href="#storage-cost">新机涨价</a></nav></noscript>
     <section class="hero container" aria-labelledby="report-title">
       <div class="hero-copy">
-        <p class="eyebrow">市场研究 · 2026 年 10 月</p>
+        <p class="eyebrow">外部市场监测 · 消费电子追踪 · 2026 年 10 月</p>
         <h1 id="report-title">中国手机<br><em>市场观察</em></h1>
         <p class="hero-description">2016—2025 年中国智能手机出货量缩减近四成。2026 年，品牌份额继续变化，苹果、荣耀和 vivo 的同容量新品样本均提高了首发价。</p>
-        <div class="hero-actions"><a class="primary-link" href="#competition">查看品牌份额 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#methodology">数据与方法 ↗</a></div>
+        <div class="hero-actions"><a class="primary-link" href="#competition">查看品牌份额 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="#ba-playbook">看经营分析决策建议 ↓</a></div>
         <p class="hero-byline">林成哲 <span>· 资料核对截至 <time datetime="2026-10-02">2026.10.02</time></span></p>
       </div>
       <figure class="snapshot-panel">
@@ -42,7 +50,7 @@
         <h2>母品牌终端销量份额</h2>
         <div class="race-bars" id="raceBars" aria-live="off"></div>
         <div class="race-timeline"><button type="button" id="heroPlay" aria-label="播放首屏品牌排行">▶</button><input id="heroPeriod" type="range" min="0" max="25" value="25" aria-label="选择首屏排行统计期"><span>拖动 / 播放</span></div>
-        <div class="race-footer"><span>份额单位 % · <span id="snapshotWindow">09.14—09.20</span></span><a id="snapshotSource" href="#methodology">查看原帖 ↗</a></div>
+        <div class="race-footer"><span>份额单位 % · <span id="snapshotWindow">09.14—09.20</span></span><a id="snapshotSource" href="#competition">查看原帖 ↗</a></div>
       </figure>
       <div class="hero-metrics" id="heroMetrics"><div><span class="metric-number">26<span>周</span></span><p>品牌份额 · W13—W38</p></div><div><span class="metric-number">25<span>周</span></span><p>旗舰系列销量 · W13—W37</p></div><div><span class="metric-number">639<span>条</span></span><p>微博原帖 · 收集截至 2026.10.01</p></div></div>
     </section>
@@ -61,7 +69,7 @@
         <div class="timeline-controls"><div class="timeline-input"><label for="historyYear" id="historyYearLabel">2025 年</label><input id="historyYear" type="range" min="0" max="9" value="9" aria-label="选择历史统计年"></div><a class="source-link" href="phone-market/history.json" download="phone-market-history-2016-2025.json">下载十年资料 ↓</a></div>
         <p class="chart-note">来源：IDC 年度市场资料，逐年出处见数据表。曲线连接连续进入年度前五的年份。华为与荣耀按 IDC 当年发布的分类统计，荣耀独立前采用合并口径。</p>
       </div>
-      <div class="two-column"><article class="analysis-card"><p class="eyebrow">THE SELECTED YEAR</p><h3 id="historySnapshotTitle">2025 年的市场截面</h3><div id="historySnapshot"></div><p id="historyYearSource" class="chart-note"></p></article><article class="analysis-card"><p class="eyebrow">A DIFFERENT READING</p><h3>份额提升与绝对出货量，呈现不同的增长幅度。</h3><p id="historyAppleReading"></p><p id="historyCompetitionReading"></p></article></div>
+      <div class="two-column"><article class="analysis-card"><p class="eyebrow">所选年份截面</p><h3 id="historySnapshotTitle">2025 年的市场截面</h3><div id="historySnapshot"></div><p id="historyYearSource" class="chart-note"></p></article><article class="analysis-card"><p class="eyebrow">另一种读法</p><h3>份额提升与绝对出货量，呈现不同的增长幅度。</h3><p id="historyAppleReading"></p><p id="historyCompetitionReading"></p></article></div>
       <details class="data-details"><summary>查看十年年度数据、品牌份额与来源</summary><div class="method-details"><p>出货量单位为百万台，份额单位为 %。年度同比采用来源发布值；公布数值经过四舍五入，合计与按总量计算的同比存在舍入差异。榜外品牌合并为“其他”。</p><div class="table-scroll"><table id="historyTable"></table></div><h3>品牌份额年度分布</h3><div class="table-scroll"><table id="historyBrandTable"></table></div><p>“—”表示当年未进入前五，并列名次沿用来源标注。</p><div id="historySources" class="source-index"></div></div></details>
     </section>
     <section id="competition" class="container report-section" data-reading-title="品牌竞争">
@@ -70,17 +78,17 @@
         <div class="chart-toolbar"><div class="segmented" aria-label="份额时间尺度"><button type="button" data-share-mode="weekly" aria-pressed="true">每周</button><button type="button" data-share-mode="monthly" aria-pressed="false">每月</button></div><div class="segmented" aria-label="份额图表类型"><button type="button" data-share-view="share" aria-pressed="true">份额河流</button><button type="button" data-share-view="rank" aria-pressed="false">名次轨迹</button></div><span class="chart-unit" id="shareUnit">份额 · %</span></div>
         <div class="brand-legend" id="shareLegend" aria-label="高亮品牌"></div>
         <div class="svg-wrap share-wrap" tabindex="0" aria-label="品牌份额图，手机上可横向滚动"><svg id="shareChart" viewBox="0 0 1080 380" role="img" aria-label="六大母品牌份额河流图"></svg></div>
-        <div class="timeline-controls"><button class="play-button" id="playTimeline" type="button" aria-label="播放品牌份额时间线">▶</button><div class="timeline-input"><label for="sharePeriod" id="periodLabel">2026 W38 · 09.14—09.20</label><input id="sharePeriod" type="range" min="0" max="25" value="25" aria-label="选择品牌份额统计期"></div><a class="source-link" id="shareSource" href="#methodology">本期原帖 ↗</a></div>
+        <div class="timeline-controls"><button class="play-button" id="playTimeline" type="button" aria-label="播放品牌份额时间线">▶</button><div class="timeline-input"><label for="sharePeriod" id="periodLabel">2026 W38 · 09.14—09.20</label><input id="sharePeriod" type="range" min="0" max="25" value="25" aria-label="选择品牌份额统计期"></div><a class="source-link" id="shareSource" href="#competition">本期原帖 ↗</a></div>
         <p class="chart-note">拖动时间轴查看当期数据，点击品牌高亮；手机上可左右滑动图表。其他份额 = 100% − 六大母品牌合计；保留原始四舍五入误差。vivo 含 iQOO，OPPO 含一加与 realme。</p>
       </div>
-      <div class="two-column"><article class="subbrand-card"><p class="eyebrow">INSIDE THE GROUP</p><h3>子品牌贡献，放回母品牌内部看。</h3><div id="subbrands"></div><p class="chart-note">条形宽度对应子品牌占母品牌的销量比例，数值另列全市场份额。</p></article><article class="analysis-card"><p class="eyebrow">WHAT THE DATA SAYS</p><h3 id="shareInsightTitle">周度数据里的变化</h3><div id="shareInsight"></div></article></div>
+      <div class="two-column"><article class="subbrand-card"><p class="eyebrow">集团内部结构</p><h3>子品牌贡献，放回母品牌内部看。</h3><div id="subbrands"></div><p class="chart-note">条形宽度对应子品牌占母品牌的销量比例，数值另列全市场份额。</p></article><article class="analysis-card"><p class="eyebrow">当期份额变化</p><h3 id="shareInsightTitle">周度数据里的变化</h3><div id="shareInsight"></div></article></div>
       <details class="data-details"><summary>查看品牌份额数据表与来源</summary><div class="table-scroll"><table id="shareTable"></table></div></details>
     </section>
     <section id="flagships" class="container report-section" data-reading-title="旗舰系列">
       <div class="section-heading" data-reveal><div><h2>六个旗舰系列的累计销量</h2></div><p>2026 W13—W37 · 累计销量，单位万台。<br>比较同一自然周；各系列累计起点不同。</p></div>
       <div class="series-intro"><span class="scope-badge">系列合计</span><p>按 RD 发布的系列累计口径统计，一条线对应一个系列。圆形节点标记成员调整，曲线在生效周分段；不同系列按相同自然周观察。</p></div>
       <div class="series-grid" id="seriesGrid"></div>
-      <div class="scope-story"><div><p class="eyebrow">A CHANGE IN SCOPE</p><h3>看见跳升之前，<br>先看是谁加入了统计。</h3></div><div class="scope-events" id="scopeEvents"></div></div>
+      <div class="scope-story"><div><p class="eyebrow">统计口径变动</p><h3>看见跳升之前，<br>先看是谁加入了统计。</h3></div><div class="scope-events" id="scopeEvents"></div></div>
       <p class="chart-note">每个系列采用独立纵轴，比较累计量请读数值。累计起点随上市时间而异。跨成员调整周的新增销量及增速留空。</p>
     </section>
     <section id="models" class="container report-section" data-reading-title="机型排名">
@@ -97,7 +105,7 @@
       <div class="section-heading" data-reveal><div><h2>上市首日与七天销量</h2></div><p>首日与七天分别看。<br>保留“约”“接近”及系列／单型号的区别。</p></div>
       <div class="launch-grid" id="launchGrid"></div>
       <p class="chart-note">样本包含系列与单型号，分别标注统计单位。原帖每 1K 台换算为 0.1 万台。</p>
-      <div class="two-column launch-bottom"><article class="chart-card"><p class="eyebrow">WITHIN A SERIES</p><h3>系列内部，谁占了多少？</h3><div id="mixCharts"></div><p class="chart-note">成员占比取自原帖标注的首销时点。</p></article><article class="chart-card"><p class="eyebrow">SAME WINDOW, CLEAR BASELINE</p><h3>上一代 = 100，比较才有含义。</h3><div id="comparisonCharts"></div><p class="chart-note">“为上一代的 115%”对应约 +15% 增幅。不同观察窗口分别保留；iPhone 全系列与 Pro 子系列作为两个不同基准。</p></article></div>
+      <div class="two-column launch-bottom"><article class="chart-card"><p class="eyebrow">系列内部占比</p><h3>系列内部，谁占了多少？</h3><div id="mixCharts"></div><p class="chart-note">成员占比取自原帖标注的首销时点。</p></article><article class="chart-card"><p class="eyebrow">同窗口代际对照</p><h3>上一代 = 100，比较才有含义。</h3><div id="comparisonCharts"></div><p class="chart-note">“为上一代的 115%”对应约 +15% 增幅。不同观察窗口分别保留；iPhone 全系列与 Pro 子系列作为两个不同基准。</p></article></div>
     </section>
     <section id="context" class="container report-section" data-reading-title="市场背景">
       <div class="section-heading" data-reveal><div><h2>2026 年前两个季度出货量同比下降</h2></div><p>IDC 中国市场出货量。<br>与 RD 的 SO 观察分别展示。</p></div>
@@ -113,15 +121,15 @@
       <p class="section-intro">苹果、荣耀和 vivo 的六组同容量样本均提高了官方首发价。DRAM 和 NAND 采购成本上涨会增加定价压力。终端涨价的时间与幅度还受采购协议、库存、硬件升级和产品定位影响。</p>
       <div class="insight-grid cost-summary" id="costSummary"></div>
       <div class="chart-card">
-        <div class="chart-toolbar"><div><p class="eyebrow">SAME CAPACITY, DIFFERENT GENERATION</p><h3>同档容量，新一代贵了多少？</h3></div><label class="select-box">对照 <select id="costPairScope" aria-label="筛选新机涨价对照"><option value="featured">四组代表样本</option><option value="all">全部六组样本</option></select></label></div>
+        <div class="chart-toolbar"><div><p class="eyebrow">同容量代际对比</p><h3>同档容量，新一代贵了多少？</h3></div><label class="select-box">对照 <select id="costPairScope" aria-label="筛选新机涨价对照"><option value="featured">四组代表样本</option><option value="all">全部六组样本</option></select></label></div>
         <div class="price-pair-key"><span><i class="price-point previous"></i>上一代</span><span><i class="price-point current"></i>2026 新一代</span><span>人民币 · 元 · 官方首发价</span></div>
         <p class="chart-scroll-hint">窄屏可左右滑动图表 →</p><div class="svg-wrap price-change-wrap" tabindex="0" aria-label="两代手机价格对照，窄屏上可横向滚动"><svg id="priceChangeChart" viewBox="0 0 1080 360" role="img" aria-label="同档容量新机价格对照"></svg></div>
         <p id="costSelection" class="chart-note" aria-live="polite">点击对照点查看两代报价及来源。</p>
         <p class="chart-note">比较中国大陆官方首发价。苹果样本固定存储容量，安卓样本同时固定运存和存储容量。六组为人工匹配样本，统计范围限于所列版本。</p>
       </div>
-      <article class="analysis-card cost-reading"><p class="eyebrow">READ THE PRICE CHANGE</p><h3>同样多付一千元，对不同价位的影响不同。</h3><p>两个 iPhone Pro 样本均涨 1000 元，对应约 10%—11%；vivo X500 的 12GB+256GB 版本涨 1100 元，约 25%。同样是千元左右的差额，原价更低的 vivo 样本相对涨幅更大。</p><p>vivo 同为 12GB 运存时，256GB 升到 512GB 的首发加价，从 X300 的 600 元变为 X500 的 500 元。两档售价都上调，容量升级的加价却缩小了 100 元。</p></article>
+      <article class="analysis-card cost-reading"><p class="eyebrow">涨价结构拆解</p><h3>同样多付一千元，对不同价位的影响不同。</h3><p>两个 iPhone Pro 样本均涨 1000 元，对应约 10%—11%；vivo X500 的 12GB+256GB 版本涨 1100 元，约 25%。同样是千元左右的差额，原价更低的 vivo 样本相对涨幅更大。</p><p>vivo 同为 12GB 运存时，256GB 升到 512GB 的首发加价，从 X300 的 600 元变为 X500 的 500 元。两档售价都上调，容量升级的加价却缩小了 100 元。</p></article>
       <details class="data-details"><summary>查看六组同容量价格、发布日与报价来源</summary><div class="table-scroll"><table id="costPairTable"></table></div></details>
-      <div class="two-column cost-evidence"><article class="chart-card"><p class="eyebrow">UPSTREAM PRESSURE</p><h3>季度合约价预测显示上游仍有涨价压力</h3><div class="contract-key"><span><i style="background:var(--site-brand-apple)"></i>传统 DRAM</span><span><i style="background:var(--site-brand-xiaomi)"></i>整体 NAND</span></div><p class="chart-scroll-hint">窄屏可左右滑动图表 →</p><div class="svg-wrap contract-wrap"><svg id="contractChart" viewBox="0 0 570 320" role="img" aria-label="2026存储合同价环比预测区间"></svg></div><p class="chart-note">TrendForce 各季发布时的环比预测，涵盖传统 DRAM（不含 HBM）与整体 NAND。Q1 同期预计手机 LPDDR4X/5X 合约价环比约涨 90%。各区间以发布时点为准，季度结算价格需另行核对。</p><div id="contractSources" class="research-links"></div></article><article class="analysis-card"><p class="eyebrow">HOW THE COST TRAVELS</p><h3>采购与库存影响提价时机</h3><ol class="cost-mechanism"><li><strong>采购和库存决定生效时间。</strong>长期协议和旧库存可能延后涨价压力，RD 的 7 月观察记录了这一机制。</li><li><strong>成本也可能反映在优惠和配置上。</strong>厂商可减少优惠、调整起步容量或收缩低价产品，改变同配置的购买成本。</li><li><strong>存储与其他硬件成本同时变化。</strong>要估算存储对价差的贡献，需要两代采购价和物料成本明细。</li></ol><p class="market-forecast"><strong>全球背景：</strong>IDC 在 8 月预测 2026 全球手机均价同比上涨 27.6%，同时出货量下降 16.7%。全球均价会随低价机占比和各机型售价共同变化。</p><div id="costMacroSources" class="research-links"></div></article></div>
+      <div class="two-column cost-evidence"><article class="chart-card"><p class="eyebrow">上游成本压力</p><h3>季度合约价预测显示上游仍有涨价压力</h3><div class="contract-key"><span><i style="background:var(--site-brand-apple)"></i>传统 DRAM</span><span><i style="background:var(--site-brand-xiaomi)"></i>整体 NAND</span></div><p class="chart-scroll-hint">窄屏可左右滑动图表 →</p><div class="svg-wrap contract-wrap"><svg id="contractChart" viewBox="0 0 570 320" role="img" aria-label="2026存储合同价环比预测区间"></svg></div><p class="chart-note">TrendForce 各季发布时的环比预测，涵盖传统 DRAM（不含 HBM）与整体 NAND。Q1 同期预计手机 LPDDR4X/5X 合约价环比约涨 90%。各区间以发布时点为准，季度结算价格需另行核对。</p><div id="contractSources" class="research-links"></div></article><article class="analysis-card"><p class="eyebrow">成本传导机制</p><h3>采购与库存影响提价时机</h3><ol class="cost-mechanism"><li><strong>采购和库存决定生效时间。</strong>长期协议和旧库存可能延后涨价压力，RD 的 7 月观察记录了这一机制。</li><li><strong>成本也可能反映在优惠和配置上。</strong>厂商可减少优惠、调整起步容量或收缩低价产品，改变同配置的购买成本。</li><li><strong>存储与其他硬件成本同时变化。</strong>要估算存储对价差的贡献，需要两代采购价和物料成本明细。</li></ol><p class="market-forecast"><strong>全球背景：</strong>IDC 在 8 月预测 2026 全球手机均价同比上涨 27.6%，同时出货量下降 16.7%。全球均价会随低价机占比和各机型售价共同变化。</p><div id="costMacroSources" class="research-links"></div></article></div>
       <details class="data-details cost-scenario"><summary>交互演算：一笔存储成本上涨，可能传到售价多少？</summary><div class="scenario-grid"><label>原存储成本 <output id="memoryCostValue">400 元</output><input id="memoryCost" type="range" min="100" max="1500" step="50" value="400" aria-label="假设原存储成本"></label><label>采购成本涨幅 <output id="memoryIncreaseValue">100%</output><input id="memoryIncrease" type="range" min="0" max="200" step="5" value="100" aria-label="假设存储采购成本涨幅"></label><label>转给消费者的比例 <output id="passThroughValue">50%</output><input id="passThrough" type="range" min="0" max="100" step="5" value="50" aria-label="假设成本转嫁比例"></label><div class="scenario-result"><span>示例售价变化</span><strong id="scenarioDelta">+200 元</strong><p id="scenarioFormula"></p><p class="chart-note">情景假设其余成本和定价条件固定，示例原价为 4,500 元。</p></div></div></details>
       <details class="data-details"><summary>查看涨价分析资料、样本口径与研究方向</summary><div class="method-details"><p>本节整理日期为 2026.10.02。苹果与 vivo 使用两代官方发布稿；荣耀起售价与官方稿核对，起步配置由官方商城和 RD 原帖确认。动态商城价格不替代历史首发价。价格涨幅由上述报价计算。</p><p>RD 原帖还提及更大范围的在售机涨价、库存与硬件成本占比。本节将其作为第三方观察，未将未披露成本明细的占比、未来价格梯度或生产计划变化当作已实现数据。</p><p>后续需补充更多品牌、不同价位和同配置持续成交价，才能评估涨价覆盖率、补贴后负担以及需求变化。</p><div id="costSourceIndex" class="source-index"></div><a class="download-link" href="phone-market/cost-analysis.json" download="phone-market-cost-analysis.json">下载涨价分析资料 ↓</a></div></details>
     </section>
@@ -129,27 +137,54 @@
       <div class="section-heading" data-reveal><div><h2>带配置和优惠条件的报价记录</h2></div><p>来自 RD 原帖的精选价格记录。<br>按产品筛选，逐条查看配置和报价条件。</p></div>
       <div class="chart-card"><div class="price-toolbar"><label class="select-box">产品 <select id="priceModel" aria-label="筛选价格记录产品"><option value="all">全部产品</option></select></label><span class="chart-unit">人民币 · 元</span></div><div class="table-scroll"><table id="priceTable"></table></div><p class="chart-note">表内标明报价日期及补贴条件。比较价格变化时，请同时核对配置与渠道。</p></div>
     </section>
-    <section id="methodology" class="container report-section methodology" data-reading-title="来源与方法">
-      <div class="section-heading" data-reveal><div><h2>数据来源与整理方法</h2></div><a class="download-link" href="phone-market/data.json" download="phone-market-2026-10-02.json">下载 RD 数据 ↓</a></div>
-      <div class="method-grid"><article><span class="method-number">01</span><h3>来源与时间</h3><p>SO 部分采用 RD观测公布的第三方终端销量观察值，保留来源的约数精度；出货量部分采用 IDC 市场统计。两类指标各自对应不同的统计环节。</p><dl><div><dt>原帖收集截止</dt><dd>2026.10.01</dd></div><div><dt>份额与周排名截止</dt><dd>2026.09.20</dd></div><div><dt>主要系列销量截止</dt><dd>2026.09.13</dd></div><div><dt>报告整理日期</dt><dd>2026.10.02</dd></div></dl></article><article><span class="method-number">02</span><h3>统计层级</h3><p>母品牌、子品牌、全系列、子系列、单型号及配置版本分别处理。系列按来源名称汇总；原帖提供的成员关系记录生效周，系列合计与分型号数据分别计算。</p><p>系列总量与内部单型号不重复加总。累计销量按原帖口径保存；各图明确范围，缺失点留空，不使用预测填补。</p></article><article><span class="method-number">03</span><h3>数据标准化</h3><p id="auditSummary">对环比符号、周次、单位和别名进行核对。品牌份额统一为 ISO 周；缺失销量单位与低置信度排名暂不纳入可视化。</p><p>每个观测点保留来源与统计时间，点击图表可返回原帖。价格、首销与代际比较各有观察窗口；缺少后续记录时，不将旧时点的表现延伸为当前结论。</p></article></div>
-      <details class="data-details"><summary>查看处理记录、来源索引与进一步研究方向</summary><div class="method-details"><h3>数据标准化记录</h3><ul id="auditList"></ul><h3>后续值得验证的三个问题</h3><ol><li>周度份额变化能否持续到月度？需要更多后续观察。</li><li>系列成员固定后，原有型号的新增销量如何变化？需要同口径分型号销量。</li><li>价格与销量是否存在稳定关联？需要同配置、同渠道、同时间窗的连续价格数据。</li></ol><h3>RD 原帖来源索引</h3><p>以下索引涵盖本页数据与处理记录，可按统计期在图表中进一步定位。</p><div class="source-index" id="sourceIndex"></div></div></details>
+    <section id="ba-playbook" class="container report-section" data-reading-title="经营决策建议">
+      <div class="section-heading" data-reveal><div><p class="eyebrow">经营分析视角 · So What</p><h2>基于这 26 周数据，如果负责手机品牌或渠道经营分析，我会推哪 3 个动作？</h2></div><p>把外部周度观测与上游涨价信号，转化为定价、品牌协同与备货节奏三条可执行判断。</p></div>
+      <div class="method-grid">
+        <article>
+          <span class="method-number">01</span>
+          <h3>分价位带转嫁成本，避免中端机“硬涨千元”伤量</h3>
+          <p>同样提价约 1,000 元，对万元档 iPhone Pro 仅相当于 <strong>10%–11%</strong>，但对原价更低的 vivo X500（12GB+256GB 涨 1,100 元）高达约 <strong>25%</strong>；同时 vivo 的 256GB→512GB 升级加价反而从 600 元缩窄至 500 元。</p>
+          <p><strong>建议动作：</strong>高端旗舰可直接用首发价消化存储涨价；中端走量机型在出货量同比下滑（2026 Q1 −3.3%、Q2 −4.3%）的存量市场切忌一刀切硬涨，应优先靠<strong>收窄渠道优惠、调整起步容量档位、拉大中高配毛利差</strong>来稳住份额。</p>
+        </article>
+        <article>
+          <span class="method-number">02</span>
+          <h3>拆分母子品牌净增量，剔除“扩编”看真实动销</h3>
+          <p>头部六大母品牌份额差距已明显收窄，集团内部子品牌（iQOO、一加、realme、REDMI）在不同周期对母品牌的贡献波动显著，且部分旗舰系列存在成员变动带来的统计跳升。</p>
+          <p><strong>建议动作：</strong>复盘大区与产品线业绩时，把<strong>同口径分型号流速</strong>与<strong>子品牌净增量</strong>纳入常规看板，核查子品牌起量究竟是抢下外部份额，还是仅靠低价分流主品牌中端机型，据此重配营销与渠道返点。</p>
+        </article>
+        <article>
+          <span class="method-number">03</span>
+          <h3>联动周度 SO 与合约价预测，前置调整备货与锁价</h3>
+          <p>IDC 季度出货量反映渠道压货，RD 周度观测反映终端真实消化；在 2026 全年存储合约价持续上行背景下，旧库存与采购长约决定了成本传导的滞后窗口。</p>
+          <p><strong>建议动作：</strong>建立<strong>周度 SO 流速 × 渠道库存天数 × 上游季度合约价</strong>联动预警：新品上市首 7 天对照上一代同窗口基准（上一代 = 100），流速不及预期即刻压减后续备料，避免高价存储变成跌价库存；爆款机型则在下一季度合约价落地前优先锁定存储配额。</p>
+        </article>
+      </div>
     </section>
     <section class="container related-research" aria-labelledby="relatedResearchTitle">
-      <div class="section-heading" data-reveal><div><p class="eyebrow">RELATED RESEARCH</p><h2 id="relatedResearchTitle">相关研究</h2></div><p>运行内存和闪存的供需变化如何传到终端？</p></div>
-      <a class="related-card" href="memory_chip_price_analysis.html#prices">
-        <div>
-          <p class="eyebrow">存储芯片研究 / 2026.10</p>
-          <h3>同样的容量，新机为什么更贵？</h3>
-          <p>从 12GB 与 256GB 的分工讲起，沿着数据的旅程看内存、闪存与成本传导，再读 2026 年季度合约价预测。</p>
-        </div>
-        <div class="related-meta"><span>季度合约价 · 来源与方法</span><span class="related-link">阅读存储报告 ↗</span></div>
-      </a>
-
+      <div class="section-heading" data-reveal><div><p class="eyebrow">继续阅读 · 实战经营分析案例</p><h2 id="relatedResearchTitle">相关作品</h2></div><p>查看大厂人力与业务协同治理实战，或一线实体门店的 P&amp;L 经营分析复盘。</p></div>
+      <div class="related-grid">
+        <a class="related-card" href="beike_agent_retention.html">
+          <div>
+            <p class="eyebrow">核心经营分析案例 · 成都链家</p>
+            <h3>破解经纪人流失：从“多招补缺”到新人破冰</h3>
+            <p>打通五部门孤立数据建日度监测，用队列分析锁定第 3/6 月新人断崖，完整复盘跨部门绩效博弈与业绩分边落地。</p>
+          </div>
+          <div class="related-meta"><span>12.0% → 4.5% · 省约 5,400 万</span><span class="related-link">阅读贝壳案例 ↗</span></div>
+        </a>
+        <a class="related-card" href="coffee_operations_analysis.html">
+          <div>
+            <p class="eyebrow">咖啡店经营分析 · 2024.10—2026.09</p>
+            <h3>从经营日报到备料决策</h3>
+            <p>开店前比对成都商圈与铺位，开店后用日报将出品损耗率从 6.6% 降至 2.7%，并复盘定价与甜品外包决策。</p>
+          </div>
+          <div class="related-meta"><span>24 个月台账 · 定价与降损</span><span class="related-link">阅读门店报告 ↗</span></div>
+        </a>
+      </div>
     </section>
-    <footer class="site-container site-footer"><span>林成哲 · 研究与观察</span><div><a href="../index.html">返回简历 ↗</a> · <a href="memory_chip_price_analysis.html">存储芯片报告 ↗</a> · <a href="#main">回到顶部 ↑</a></div></footer>
   </main>
+  <footer class="site-container site-footer"><span>林成哲 · 研究与观察</span><div><a href="../index.html">返回简历 ↗</a> · <a href="beike_agent_retention.html">贝壳流失案例 ↗</a> · <a href="coffee_operations_analysis.html">咖啡店经营报告 ↗</a> · <a href="#main">回到顶部 ↑</a></div></footer>
   <dialog id="readingDialog" class="site-dialog" aria-labelledby="readingDialogTitle"><div class="site-dialog-top"><span class="site-eyebrow">报告目录</span><button type="button" id="readingClose" class="site-icon-button">关闭 ×</button></div><h2 id="readingDialogTitle">中国手机市场观察</h2><nav id="readingNav" class="site-reading-nav" aria-label="完整章节目录"></nav><div class="site-dialog-actions"><a class="site-link" href="../index.html">返回简历 ↗</a><button type="button" id="reportPrint" class="site-icon-button">打印报告</button></div></dialog>
-  <dialog id="sourceDialog"><div class="dialog-top"><span class="eyebrow">来源与证据</span><button type="button" id="closeDialog" aria-label="关闭来源详情">×</button></div><h2 id="dialogTitle">来源详情</h2><p id="dialogDescription"></p><blockquote id="dialogQuote"></blockquote><a class="primary-link" id="dialogLink" href="#" target="_blank" rel="noopener noreferrer">查看 RD 原帖 ↗</a></dialog>
+  <dialog id="sourceDialog"><div class="dialog-top"><span class="eyebrow">来源与证据</span><button type="button" id="closeDialog" aria-label="关闭来源详情">×</button></div><h2 id="dialogTitle">来源详情</h2><p id="dialogDescription"></p><blockquote id="dialogQuote"></blockquote><a class="primary-link" id="dialogLink" href="#competition" target="_blank" rel="noopener noreferrer">查看 RD 原帖 ↗</a></dialog>
   <noscript><p class="container notice">开启 JavaScript 可探索交互图表。统计口径、IDC 背景和方法说明仍可阅读；结构化报告数据可通过页面底部的下载链接获取。</p></noscript>
 </body>
 </html>
