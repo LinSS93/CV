@@ -1,38 +1,49 @@
 :root {
   color-scheme: light;
-  --site-bg: #edf3f9;
-  --site-bg-deep: #e1ecf7;
-  --site-panel: #f9fcff;
-  --site-raised: #e9f1fa;
-  --site-line: #cbd9e9;
-  --site-line-strong: #91a6bf;
-  --site-text: #102039;
-  --site-muted: #425570;
-  --site-faint: #52657e;
-  --site-accent: #1847b5;
-  --site-accent-hover: #123990;
+  --site-bg: #f4f7fb;
+  --site-bg-deep: #e7eef8;
+  --site-panel: #ffffff;
+  --site-raised: #eff3fa;
+  --site-line: #dde5f0;
+  --site-line-strong: #a3b3c9;
+  --site-text: #0a1426;
+  --site-muted: #42516a;
+  --site-faint: #56667e;
+  --site-accent: #2346d6;
+  --site-accent-hover: #1a35a8;
   --site-on-accent: #fff;
-  --site-positive: #137668;
+  --site-positive: #0f7a69;
   --site-warning: #b24c36;
-  --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --site-accent-2: #6a4cf0;
+  --site-accent-3: #0e9fc0;
+  --site-gradient: linear-gradient(115deg, #2346d6 0%, #6a4cf0 55%, #0ea5c6 100%);
+  --site-gradient-text: linear-gradient(120deg, #0a1426 0%, #1d3aa8 55%, #5b46e6 100%);
+  --site-night: radial-gradient(110% 85% at 100% 0%, #4061ff3d, transparent 56%), radial-gradient(80% 70% at 0% 100%, #06b6d424, transparent 62%), linear-gradient(150deg, #0a1226 0%, #101c3d 58%, #0b1530 100%);
+  --site-night-line: #2b4170;
+  --site-night-text: #c9d8f2;
+  --site-night-dots: radial-gradient(circle at 1px 1px, #ffffff12 1px, transparent 1.6px);
+  --site-ring: linear-gradient(140deg, #9db6ff99, #ffffff0d 38%, #ffffff08 62%, #3fd2f080);
+  --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --site-font-heading: var(--site-font);
-  --site-font-mono: "SFMono-Regular", "Cascadia Mono", "Consolas", "Liberation Mono", monospace;
+  --site-font-mono: "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", "Consolas", "Liberation Mono", monospace;
   --site-chart-dram: #245ce2;
   --site-chart-nand: #137668;
   --site-chart-hbm: #8051b0;
-  --site-accent-soft: #e2ecff;
+  --site-accent-soft: #e7ecff;
   --site-font-min: 14px;
   --site-font-body: 16px;
   --site-font-line-height: 1.75;
-  --site-radius-card: 18px;
-  --site-radius-feature: 26px;
+  --site-radius-card: 20px;
+  --site-radius-feature: 28px;
   --site-radius-control: 12px;
   --site-radius-pill: 999px;
-  --site-elevation: 0 18px 42px -18px var(--site-shadow), 0 1px 0 #ffffffcc inset;
-  --site-panel-frost: linear-gradient(160deg, #ffffff, var(--site-panel) 58%, var(--site-raised));
-  --site-hero-glow: radial-gradient(ellipse 68% 58% at 86% 6%, #4a82ff26, transparent 70%), radial-gradient(ellipse 52% 48% at 10% 0%, #38bdf81c, transparent 66%);
-  --site-content-width: 1280px;
-  --site-header-height: 76px;
+  --site-elevation: 0 1px 2px #0a142608, 0 14px 34px -18px #1b2d5a33;
+  --site-elevation-hover: 0 2px 4px #0a14260a, 0 24px 48px -20px #1b2d5a4d;
+  --site-panel-frost: linear-gradient(180deg, #ffffff, #fbfcfe);
+  --site-hero-glow: radial-gradient(ellipse 58% 52% at 88% 0%, #5b7cff2b, transparent 70%), radial-gradient(ellipse 42% 42% at 4% 4%, #22d3ee1c, transparent 70%), radial-gradient(ellipse 36% 36% at 52% 0%, #a78bfa17, transparent 72%);
+  --site-hero-dots: radial-gradient(circle at 1px 1px, #2346d624 1px, transparent 1.5px);
+  --site-content-width: 1240px;
+  --site-header-height: 68px;
   --site-space-card: 24px;
   --site-motion-duration: .25s;
   --site-motion-ease: cubic-bezier(.2,.8,.2,1);
@@ -47,24 +58,25 @@
   --site-brand-honor: #8851a8;
   --site-brand-unknown: #60718a;
   --site-heat-low-rgb: 236, 241, 251;
-  --site-heat-high-rgb: 36, 92, 226;
+  --site-heat-high-rgb: 36, 72, 214;
   --site-heat-on-high: #fff;
   --site-heat-on-low: #243a50;
-  --site-mix-first: #245ce2;
-  --site-mix-second: #668bec;
-  --site-mix-third: #b6c9fb;
-  --site-shadow: #24466f19;
-  --site-backdrop: #10203988;
+  --site-mix-first: #2346d6;
+  --site-mix-second: #6683ec;
+  --site-mix-third: #b6c6fb;
+  --site-shadow: #1b2d5a1f;
+  --site-backdrop: #0a1426a6;
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --site-motion-duration: 0s; }
 }
 
-/* C3: Solid surfaces on phones and with reduced effects. */
+/* C3: Solid surfaces and a single cheap shadow on phones and with reduced effects. */
 @media (max-width: 800px), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
   :root {
     --site-panel-frost: var(--site-panel);
-    --site-elevation: none;
+    --site-elevation: 0 1px 2px #0a14260d;
+    --site-elevation-hover: var(--site-elevation);
   }
 }
 @media print {

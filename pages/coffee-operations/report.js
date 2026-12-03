@@ -2,32 +2,32 @@
   'use strict';
 
   // C10: Desensitized monthly operating ledger derived from confirmed Excel records.
-  // Columns: [month, grossIndex (24m avg gross = 100), platformFeePctOfGross (%), surplusMarginOfIncome (%)]
+  // Columns: [month, revenue index (24m avg ledger income = 100), platform fee % of gross revenue, surplus margin % of ledger income]
   const months = [
-    ['2024-10', 110.4, 0.0, 23.7],
-    ['2024-11', 72.3, 0.0, -0.1],
-    ['2024-12', 68.3, 0.0, -3.9],
-    ['2025-01', 66.2, 0.0, -5.9],
-    ['2025-02', 67.0, 1.3, -7.6],
-    ['2025-03', 78.2, 2.2, 1.8],
-    ['2025-04', 88.7, 4.0, 5.5],
-    ['2025-05', 96.4, 5.6, 9.1],
-    ['2025-06', 100.7, 5.9, 11.3],
-    ['2025-07', 103.1, 5.4, 13.6],
-    ['2025-08', 105.5, 4.9, 15.9],
-    ['2025-09', 101.5, 4.6, 14.8],
-    ['2025-10', 148.0, 3.0, 33.1],
-    ['2025-11', 94.8, 4.9, 11.3],
-    ['2025-12', 91.7, 5.2, 9.0],
-    ['2026-01', 93.7, 5.6, 9.8],
-    ['2026-02', 87.9, 5.6, 6.3],
-    ['2026-03', 106.3, 5.7, 16.8],
-    ['2026-04', 111.6, 6.0, 13.9],
-    ['2026-05', 117.2, 6.3, 20.8],
-    ['2026-06', 124.6, 6.5, 23.4],
-    ['2026-07', 124.0, 6.8, 23.0],
-    ['2026-08', 122.4, 6.9, 22.3],
-    ['2026-09', 119.7, 7.0, 21.5],
+    ['2024-10', 95.5, 0.0, 9.2],
+    ['2024-11', 76.4, 0.0, -9.6],
+    ['2024-12', 72.2, 0.0, -14.5],
+    ['2025-01', 70.0, 0.0, -17.1],
+    ['2025-02', 70.0, 1.3, -18.5],
+    ['2025-03', 80.9, 2.2, -12.4],
+    ['2025-04', 90.0, 4.0, -6.6],
+    ['2025-05', 96.2, 5.6, -3.0],
+    ['2025-06', 100.2, 5.9, 0.0],
+    ['2025-07', 103.2, 5.4, -1.5],
+    ['2025-08', 106.1, 4.9, 5.7],
+    ['2025-09', 102.3, 4.6, 3.5],
+    ['2025-10', 151.7, 3.0, 25.8],
+    ['2025-11', 95.3, 4.9, 3.1],
+    ['2025-12', 91.8, 5.2, 4.0],
+    ['2026-01', 93.6, 5.6, 4.5],
+    ['2026-02', 87.8, 5.6, 0.9],
+    ['2026-03', 106.0, 5.7, 6.7],
+    ['2026-04', 110.9, 6.0, 9.4],
+    ['2026-05', 116.1, 6.3, 26.5],
+    ['2026-06', 123.2, 6.5, 28.5],
+    ['2026-07', 122.3, 6.8, 28.2],
+    ['2026-08', 120.5, 6.9, 27.6],
+    ['2026-09', 117.8, 7.0, 27.9],
   ];
 
   const formatSignedPct = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value).toFixed(1)}%`;
@@ -71,7 +71,7 @@
         const multiple = `${(grossIdx / 100).toFixed(2)}×`;
         return `<tr><th scope="row">${date.replace('-', '.')}</th><td>${grossIdx.toFixed(1)}</td><td>${multiple}</td><td>${feePct > 0 ? feePct.toFixed(1) + '%' : '0.0%'}</td><td>${formatPct(marginPct)}</td></tr>`;
       }).join('') +
-      '<tr><th scope="row">24 个月全周期</th><td><strong>100.0</strong></td><td><strong>1.00×</strong></td><td><strong>4.6%</strong></td><td><strong>14.0%</strong></td></tr>' +
+      '<tr><th scope="row">24 个月全周期</th><td><strong>100.0</strong></td><td><strong>1.00×</strong></td><td><strong>4.6%</strong></td><td><strong>7.9%</strong></td></tr>' +
       '</tbody>';
   }
 
@@ -89,7 +89,7 @@
 
   function renderChart() {
     const values = months.map(month => month[columns[metric]]);
-    const step = metric === 'index' ? 50 : 10;
+    const step = metric === 'index' ? 20 : 10;
     const maximum = Math.ceil(Math.max(...values) / step) * step;
     const minimum = Math.min(0, Math.floor(Math.min(...values) / step) * step);
     const range = maximum - minimum;
@@ -115,12 +115,35 @@
   renderChart();
   monthCard.hidden = false;
 
+  const categoryCard = document.getElementById('coffee-category-bars');
+  const categoryToggle = document.getElementById('coffee-category-toggle');
+  if (categoryCard && categoryToggle) {
+    const categoryData = {
+      volume: [48.8, 26.5, 12.0, 7.5, 2.6, 2.6],
+      margin: [47.4, 26.2, 12.4, 7.1, 3.8, 3.1],
+    };
+    const categoryMax = { volume: 48.8, margin: 47.4 };
+    const categoryRows = [...categoryCard.querySelectorAll('li')];
+    const categoryButtons = [...categoryToggle.querySelectorAll('[data-coffee-cat]')];
+    const renderCategory = metric => {
+      categoryRows.forEach((row, index) => {
+        const value = categoryData[metric][index];
+        row.querySelector('strong').textContent = `${value.toFixed(1)}%`;
+        row.querySelector('i').style.setProperty('--bar', `${(value / categoryMax[metric] * 100).toFixed(2)}%`);
+      });
+      categoryButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.coffeeCat === metric)));
+    };
+    categoryButtons.forEach(button => button.addEventListener('click', () => renderCategory(button.dataset.coffeeCat)));
+    categoryToggle.hidden = false;
+    renderCategory('volume');
+  }
+
   const lossInput = document.getElementById('coffee-loss-input');
   const percent = document.getElementById('coffee-loss-percent');
   const cost = document.getElementById('coffee-loss-cost');
   const equation = document.getElementById('coffee-loss-equation');
   const baseLoss = 3.8;
-  const juneMargin = 23.4;
+  const juneMargin = 28.5;
   lossInput.addEventListener('input', () => {
     const rate = Number(lossInput.value);
     const shareOfSurplus = rate / juneMargin * 100;
